@@ -328,7 +328,6 @@
       .day-card, .advice-card, .progress-box, .table-card { background: white; border: 1px solid #ccc; }
       .task { background: #f8fafc; border: 1px solid #ddd; }
     }
-  
     .cloud-panel {
       display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
       gap:12px; margin:18px 0; padding:14px 16px; border:1px solid var(--border);
@@ -456,8 +455,8 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>Kimyasal Tepkimelerde Enerji</td><td>~2,0s</td><td>1,3s</td><td><strong>1,5s</strong></td><td>27.12 Paz</td><td>29.12 Sal (1,5s)</td></tr>
-            <tr><td>Kimyasal Tepkimelerde Hız</td><td>~2,5s</td><td>1,7s</td><td><strong>2,0s</strong></td><td>31.12 Per</td><td>01.01 Cum (1,5s)</td></tr>
+            <tr><td>Kimyasal Tepkimelerde Enerji</td><td>~2,0s</td><td>1,3s</td><td><strong>1,5s</strong></td><td>29.12 Sal</td><td>31.12 Per (1,5s)</td></tr>
+            <tr><td>Kimyasal Tepkimelerde Hız</td><td>~2,5s</td><td>1,7s</td><td><strong>2,0s</strong></td><td>01.01 Cum</td><td>02.01 Cmt (1,5s)</td></tr>
             <tr><td>Kimyasal Tepkimelerde Denge</td><td>~3,5s</td><td>2,3s</td><td><strong>2,7s</strong></td><td>03.01 Paz</td><td>06.01 Çar (2,0s)</td></tr>
             <tr><td>Asit-Baz Dengesi</td><td>~4,0s</td><td>2,7s</td><td><strong>3,1s</strong></td><td>09.01 Cmt</td><td>10.01 Paz (2,0s)</td></tr>
             <tr><td>Çözünürlük Dengesi (KÇÇ)</td><td>~2,5s</td><td>1,7s</td><td><strong>2,0s</strong></td><td>12.01 Sal</td><td>13.01 Çar (1,5s)</td></tr>
@@ -526,8 +525,7 @@
             date: '26.12 Cmt', meta: 'Deneme · 16:00 sonrası · 6s', kind: 'exam', tag: 'TYT Deneme',
             tasks: [
               { id: 'v3_1_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.2, spd: '1.25x', full: true, text: 'İtme ve Momentum — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_1_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.8, text: 'Parabol eksik kapatma (Orijinal AYT Mat)' },
-              { id: 'v3_1_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'Üçgenler rutin (345 Geometri — 11/27 yanlış)' }
+              { id: 'v3_1_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2.8, text: 'Trigonometri 1–2 eksik kapatma (Apotemi Trigonometri Fasikülü)' }
             ]
           },
           {
@@ -535,38 +533,37 @@
             tasks: [
               { id: 'v3_2_1', subj: 'ANALİZ', cls: 's-anl', type: 'anl', hrs: 2, text: 'Biriken 16 denemeden 1–4. denemelerin toplu analizi (12 kaldı)' },
               { id: 'v3_2_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'İtme ve Momentum ertesi gün soru (345 kolay–orta)' },
-              { id: 'v3_2_3', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, spd: '1.5x', full: true, text: 'Kimyasal Tepkimelerde Enerji — TÜM videolar (Ferrum)' },
-              { id: 'v3_2_4', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1, text: 'Sinir Sistemi (Paraf Sistemler)' }
+              { id: 'v3_2_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2.5, text: 'Trigonometri 1–2 devam & bitiriş (Apotemi Trigonometri Fasikülü)' }
             ]
           },
           {
             date: '28.12 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif Gün',
             tasks: [
-              { id: 'v3_3_1', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.5, text: 'Üçgenler / Dörtgenler hafif soru (345)' },
-              { id: 'v3_3_2', subj: 'TYT BİYO', cls: 's-bio', type: 'tyt', hrs: 0.5, text: 'Hücre ve Organeller hızlı tekrar (Dr. Biyo)' }
+              { id: 'v3_3_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.5, text: 'Limit eksik kapatma — az az (Apotemi LTİ)' },
+              { id: 'v3_3_2', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.5, text: 'Üçgenler / Dörtgenler hafif soru (345)' }
             ]
           },
           {
             date: '29.12 Sal', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
             tasks: [
-              { id: 'v3_4_1', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Tepkimelerde Enerji soru çözümü (345)' },
-              { id: 'v3_4_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.5, text: 'Limit kalan yarım kısmı bitir (Apotemi LTİ)' },
-              { id: 'v3_4_3', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1, text: 'Sinir Sistemi bitiriş + testler (Paraf Sistemler)' }
+              { id: 'v3_4_1', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, spd: '1.5x', full: true, text: 'Kimyasal Tepkimelerde Enerji — TÜM videolar (Ferrum)' },
+              { id: 'v3_4_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1, text: 'Limit eksik kapatma — az az (Apotemi LTİ)' },
+              { id: 'v3_4_3', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, text: 'Sinir Sistemi konu + testler (Paraf Sistemler)' }
             ]
           },
           {
             date: '30.12 Çar', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
             tasks: [
               { id: 'v3_5_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.2, spd: '1.25x', full: true, text: 'Kuvvet, Tork ve Denge — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_5_2', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.8, text: 'Doğrunun Analitiği (Apotemi Analitik)' }
+              { id: 'v3_5_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.8, text: 'Limit kalan kısım bitiriş (Apotemi LTİ)' }
             ]
           },
           {
             date: '31.12 Per', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: 'Yılbaşı Akşamı',
             tasks: [
               { id: 'v3_6_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'Kuvvet, Tork ve Denge ertesi gün soru (345 kolay–orta)' },
-              { id: 'v3_6_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2, spd: '1.5x', full: true, text: 'Kimyasal Tepkimelerde Hız — TÜM videolar (Ferrum)' },
-              { id: 'v3_6_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.5, text: '345 Geometri hafif rutin' }
+              { id: 'v3_6_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Tepkimelerde Enerji ertesi gün soru (345)' },
+              { id: 'v3_6_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'Doğrunun Analitiği (Apotemi Analitik)' }
             ]
           },
           {
@@ -574,8 +571,8 @@
             tasks: [
               { id: 'v3_7_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 3, text: 'Türev 1. kısım — okul paraleli (Apotemi LTİ)' },
               { id: 'v3_7_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 2, spd: '1.25x', full: true, text: 'Kütle / Ağırlık Merkezi — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_7_3', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Tepkimelerde Hız ertesi gün soru (345)' },
-              { id: 'v3_7_4', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 2, full: true, text: 'Endokrin Sistem ve Hormonlar — TÜM konu (Paraf Sistemler)' },
+              { id: 'v3_7_3', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2, spd: '1.5x', full: true, text: 'Kimyasal Tepkimelerde Hız — TÜM videolar (Ferrum)' },
+              { id: 'v3_7_4', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Endokrin Sistem ve Hormonlar — TÜM konu (Paraf Sistemler)' },
               { id: 'v3_7_5', subj: 'TYT FİZ', cls: 's-fiz', type: 'tyt', hrs: 1.5, spd: '1.25x', full: true, text: 'Dalgalar tekrar — TÜM konu (Özcan Aykın)' }
             ]
           },
@@ -585,7 +582,7 @@
               { id: 'v3_8_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 3, text: 'Türev — artan/azalan, ekstremum, max-min (Apotemi LTİ)' },
               { id: 'v3_8_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'Kütle Merkezi ertesi gün soru (345)' },
               { id: 'v3_8_3', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 2, spd: '1.25x', full: true, text: 'Basit Makineler — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_8_4', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Organik / Fonksiyonel Gruplar (BS + 345)' },
+              { id: 'v3_8_4', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Tepkimelerde Hız ertesi gün soru (345)' },
               { id: 'v3_8_5', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Duyu Organları — TÜM konu (Paraf Sistemler)' },
               { id: 'v3_8_6', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'Barış GEO branş (1 TYT) + analiz' }
             ]
@@ -610,7 +607,7 @@
           {
             date: '04.01 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif Gün',
             tasks: [
-              { id: 'v3_10_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.5, text: 'Barış PKOB (1 branş)' },
+              { id: 'v3_10_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.5, text: 'Logaritma tekrar — 1–2 test (Orijinal Log-Dizi Fasikülü)' },
               { id: 'v3_10_2', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 0.5, text: 'Apotemi Sosyal / BS Türkçe (yarım branş)' }
             ]
           },
@@ -679,7 +676,8 @@
             date: '12.01 Sal', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
             tasks: [
               { id: 'v3_18_1', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2, spd: '1.5x', full: true, text: 'Çözünürlük Dengesi (KÇÇ) — TÜM videolar (Ferrum)' },
-              { id: 'v3_18_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2, text: 'Türev seçme sorular (Orijinal AYT Mat)' }
+              { id: 'v3_18_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, text: 'Türev seçme sorular (Orijinal AYT Mat)' },
+              { id: 'v3_18_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.8, text: 'Diziler tekrar — 1–2 test (Orijinal Log-Dizi Fasikülü)' }
             ]
           },
           {
@@ -751,7 +749,8 @@
           {
             date: '21.01 Per', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
             tasks: [
-              { id: 'v3_27_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2, text: 'Trigo 2 / Logaritma / Diziler karma tekrar (Orijinal)' },
+              { id: 'v3_27_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, text: 'Logaritma & Diziler tekrar — 2 test (Orijinal Log-Dizi Fasikülü)' },
+              { id: 'v3_27_4', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.8, text: 'Trigonometri 1–2 işaretli sorular (Apotemi Fasikülü)' },
               { id: 'v3_27_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1, text: '11. Sınıf Kimya işaretli yanlışlara dönüş' },
               { id: 'v3_27_3', subj: 'TYT FİZ', cls: 's-fiz', type: 'tyt', hrs: 1, text: 'Özcan Aykın TYT Fizik (2 branş)' }
             ]
@@ -769,13 +768,13 @@
       }
     ];
 
+    let checks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    let currentFilter = 'all';
     // Supabase bağlantısı: yalnızca tarayıcıda kullanılabilen publishable key.
     const SUPABASE_URL = 'https://agzjsglaeadgotykdvan.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_wYq7iDfGOPeZ8rziLLisCA_5O63M6cK';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    let checks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    let currentFilter = 'all';
     let currentUser = null;
     let progressChannel = null;
     let syncBusy = false;
@@ -933,6 +932,8 @@
         .subscribe();
     }
 
+
+
     function switchTab(id, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -1072,6 +1073,7 @@
       });
     })();
   </script>
+
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
