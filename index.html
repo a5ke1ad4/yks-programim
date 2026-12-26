@@ -1070,6 +1070,291 @@
     }
     .advice-list strong { color: var(--text); font-weight: 600; }
 
+    /* 27-day goal calendar & streak */
+    .cal-strip {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .cal-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 16px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .cal-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .cal-title {
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .cal-readout {
+      color: var(--text-2);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      white-space: nowrap;
+      min-height: 16px;
+    }
+
+    .cal-stats {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .cal-stats strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(27, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .cal-cell {
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: #1c2028;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 140ms var(--ease), border-color 140ms var(--ease), opacity 140ms var(--ease);
+    }
+    .cal-cell.l1 { background: rgba(56, 168, 121, 0.28); }
+    .cal-cell.l2 { background: rgba(56, 168, 121, 0.58); }
+    .cal-cell.l3 { background: var(--done); }
+    .cal-cell.today { border-color: var(--text); }
+    .cal-cell:hover { transform: translateY(-1px); border-color: var(--text-2); }
+
+    /* Today / focused day highlight & overdue link */
+    .day-block {
+      transition: background 240ms var(--ease);
+    }
+    .day-block.is-today {
+      background: rgba(255, 255, 255, 0.022);
+      border-radius: var(--radius);
+      padding-left: 16px;
+      padding-right: 16px;
+      margin-left: -16px;
+      margin-right: -16px;
+      border-bottom-color: transparent;
+    }
+    .day-block.flash {
+      background: rgba(236, 238, 242, 0.065);
+      border-radius: var(--radius);
+    }
+    .day-today-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-left: 6px;
+    }
+    .day-overdue-btn {
+      margin-top: 6px;
+      align-self: flex-start;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--warn);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-align: left;
+    }
+    .day-overdue-btn:hover { color: #f0bc73; }
+
+    /* Task row wrapper & inline editor */
+    .task-item {
+      border-radius: var(--radius-sm);
+    }
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 0 4px 0 0;
+      margin: 0 -12px;
+      border-radius: var(--radius-sm);
+      transition: background 140ms var(--ease);
+    }
+    .task-row:hover { background: var(--surface); }
+    .task-row .task {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      padding: 10px 6px 10px 12px;
+      background: transparent;
+    }
+    .task-row .task:hover { background: transparent; }
+
+    .task-edit-btn {
+      width: 32px;
+      height: 32px;
+      margin-top: 6px;
+      margin-right: 4px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity 140ms var(--ease), color 140ms var(--ease), background 140ms var(--ease);
+    }
+    .task-row:hover .task-edit-btn,
+    .task-row:focus-within .task-edit-btn,
+    .task-item.editing .task-edit-btn {
+      opacity: 1;
+    }
+    .task-edit-btn:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .task-editor {
+      margin: 4px 0 10px 30px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .editor-quick {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1fr 96px 152px;
+      gap: 8px;
+    }
+
+    .editor-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .editor-field label {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .editor-input, .editor-select {
+      height: 34px;
+      padding: 0 10px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      width: 100%;
+    }
+    .editor-input:focus, .editor-select:focus {
+      outline: none;
+      border-color: var(--border-strong);
+    }
+    .editor-input.num-input {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .editor-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-sm {
+      height: 32px;
+      padding: 0 12px;
+      font-size: 12.5px;
+      border-radius: 6px;
+    }
+    .btn-link-subtle {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .btn-link-subtle:hover { color: var(--text-2); }
+    .editor-err {
+      font-size: 12px;
+      color: var(--danger);
+      min-height: 0;
+    }
+
+    /* Optional SQL guide inside cloud drawer */
+    .sql-box {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+    }
+    .sql-box.visible { display: block; }
+    .sql-box-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    .sql-pre {
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-2);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
     /* Responsive */
     @media (max-width: 960px) {
       .subjects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1084,11 +1369,18 @@
       .overview-top { grid-template-columns: 1fr; gap: 16px; }
       .metrics-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
       .subjects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .cal-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; }
+      .cal-cell { height: 22px; }
       .search-wrap { flex: 1 1 100%; }
       .day-block { grid-template-columns: 1fr; gap: 10px; padding: 18px 0; }
+      .day-block.is-today { margin-left: -10px; margin-right: -10px; padding-left: 10px; padding-right: 10px; }
       .day-aside { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; padding-top: 0; }
-      .day-kind, .day-progress { margin-top: 0; }
-      .task { padding: 11px 8px; margin: 0 -8px; min-height: 44px; }
+      .day-kind, .day-progress, .day-overdue-btn { margin-top: 0; }
+      .task-row { margin: 0 -8px; }
+      .task-row .task { padding: 11px 4px 11px 8px; min-height: 44px; }
+      .task-edit-btn { opacity: 0.72; width: 38px; height: 38px; margin-top: 3px; }
+      .task-editor { margin-left: 0; }
+      .editor-grid { grid-template-columns: 1fr; }
       .week-mini-bar { display: none; }
     }
 
@@ -1098,7 +1390,7 @@
 
     @media print {
       html, body { background: #fff; color: #111; padding: 0; font-size: 11pt; }
-      .topbar, .page-tools, .cloud-drawer, .toolbar, .subbar, .active-filter-note, .chevron { display: none !important; }
+      .topbar, .page-tools, .cloud-drawer, .toolbar, .subbar, .active-filter-note, .chevron, .task-edit-btn, .task-editor, .day-overdue-btn, .cal-strip { display: none !important; }
       .container { max-width: none; padding: 0; }
       .tab-panel { display: block !important; page-break-after: always; }
       .week-section.collapsed .week-days { display: flex !important; }
@@ -1166,6 +1458,25 @@
         </div>
       </div>
       <div class="cloud-status" id="cloudStatus">İlerlemeyi cihazlar arasında eşitlemek için hesabınla giriş yap.</div>
+      <div class="sql-box" id="sqlBox">
+        <div class="sql-box-head">
+          <span>Taşıma ve düzenlemeleri bulutta eşitlemek için Supabase SQL Editor'da bir kez çalıştır:</span>
+          <button type="button" class="btn-ghost btn-sm" id="copySqlBtn" onclick="copyPlanStateSql()">SQL'i kopyala</button>
+        </div>
+        <pre class="sql-pre" id="planStateSql">create table if not exists public.user_plan_state (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  overrides jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.user_plan_state enable row level security;
+
+create policy "users_manage_own_plan_state"
+  on public.user_plan_state
+  for all
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);</pre>
+      </div>
     </section>
 
     <!-- TAB 1: PLAN -->
@@ -1205,10 +1516,26 @@
           </div>
         </div>
         <div class="subjects-grid" id="subjectStrip" aria-label="Ders bazlı ilerleme"></div>
+        <div class="cal-strip" aria-label="27 günlük hedef takvimi">
+          <div class="cal-head">
+            <div class="cal-title-wrap">
+              <span class="cal-title">27 günlük hedef takvimi</span>
+              <span class="cal-readout" id="calReadout"></span>
+            </div>
+            <div class="cal-stats">
+              <span><strong id="streakVal">0</strong> gün seri</span>
+              <span aria-hidden="true">·</span>
+              <span><strong id="completedDaysVal">0</strong> / 27 gün</span>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
       </div>
 
       <div class="toolbar">
         <div class="week-jumps">
+          <button type="button" class="jump-link" style="color:var(--text);font-weight:600;" onclick="jumpToToday()">Bugün</button>
+          <span aria-hidden="true">·</span>
           <button type="button" class="jump-link" onclick="jumpToWeek(0)">1. Hafta</button>
           <button type="button" class="jump-link" onclick="jumpToWeek(1)">2. Hafta</button>
           <button type="button" class="jump-link" onclick="jumpToWeek(2)">3. Hafta</button>
@@ -1624,10 +1951,149 @@
       }
     ];
 
-    let checks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const OVERRIDES_KEY = 'yks_program_overrides_v1';
+
+    function safeReadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    let checks = safeReadJson(STORAGE_KEY, {});
+    let overrides = safeReadJson(OVERRIDES_KEY, {});
     let currentSubject = null;
     let searchQuery = '';
+    let editingTaskId = null;
+    let editorError = '';
+    let hoveredCalIso = null;
     const collapsedWeeks = new Set();
+
+    // Parse "27.12 Paz" -> { iso: "2026-12-27", short: "27.12" }
+    function parsePlanDate(label) {
+      const m = String(label).match(/^(\d{2})\.(\d{2})/);
+      if (!m) return { iso: label, short: label };
+      const dd = m[1];
+      const mm = m[2];
+      const yyyy = mm === '12' ? '2026' : '2027';
+      return { iso: `${yyyy}-${mm}-${dd}`, short: `${dd}.${mm}` };
+    }
+
+    const ALL_DAYS = [];
+    const DAY_BY_ISO = {};
+    const TASK_ORIGIN_BY_ID = {};
+
+    PLAN.forEach((week, wIdx) => {
+      week.days.forEach(day => {
+        const parsed = parsePlanDate(day.date);
+        const entry = {
+          iso: parsed.iso,
+          shortDate: parsed.short,
+          date: day.date,
+          meta: day.meta,
+          kind: day.kind,
+          tag: day.tag,
+          weekIdx: wIdx
+        };
+        ALL_DAYS.push(entry);
+        DAY_BY_ISO[parsed.iso] = entry;
+        day.tasks.forEach(t => {
+          TASK_ORIGIN_BY_ID[t.id] = {
+            ...t,
+            origDateIso: parsed.iso,
+            origShortDate: parsed.short,
+            origDateLabel: day.date
+          };
+        });
+      });
+    });
+
+    function toLocalIso(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getTodayInfo() {
+      const now = new Date();
+      const todayIso = toLocalIso(now);
+      const firstIso = ALL_DAYS[0].iso;
+      const lastIso = ALL_DAYS[ALL_DAYS.length - 1].iso;
+      if (todayIso < firstIso) {
+        const startDate = new Date(2026, 11, 27);
+        const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diffDays = Math.round((startDate - todayMidnight) / 86400000);
+        return {
+          todayIso,
+          focusIso: firstIso,
+          focusLabel: diffDays === 1 ? 'Yarın başlıyor' : 'İlk gün',
+          isBeforeStart: true,
+          isAfterEnd: false
+        };
+      }
+      if (todayIso > lastIso) {
+        return {
+          todayIso,
+          focusIso: lastIso,
+          focusLabel: 'Son gün',
+          isBeforeStart: false,
+          isAfterEnd: true
+        };
+      }
+      return {
+        todayIso,
+        focusIso: todayIso,
+        focusLabel: 'Bugün',
+        isBeforeStart: false,
+        isAfterEnd: false
+      };
+    }
+
+    function getNextDayIso(iso) {
+      const idx = ALL_DAYS.findIndex(d => d.iso === iso);
+      if (idx === -1 || idx >= ALL_DAYS.length - 1) return null;
+      return ALL_DAYS[idx + 1].iso;
+    }
+
+    function buildEffectivePlan() {
+      const tasksByDate = {};
+      ALL_DAYS.forEach(d => { tasksByDate[d.iso] = []; });
+
+      Object.values(TASK_ORIGIN_BY_ID).forEach(orig => {
+        const ov = overrides[orig.id] || {};
+        const effIso = (ov.targetDate && DAY_BY_ISO[ov.targetDate]) ? ov.targetDate : orig.origDateIso;
+        const effText = (typeof ov.text === 'string' && ov.text.trim()) ? ov.text.trim() : orig.text;
+        const effHrs = (typeof ov.hrs === 'number' && Number.isFinite(ov.hrs) && ov.hrs >= 0.25 && ov.hrs <= 12) ? ov.hrs : orig.hrs;
+        const movedFrom = effIso !== orig.origDateIso ? orig.origShortDate : null;
+        const isEdited = !!(ov.targetDate || (typeof ov.text === 'string' && ov.text.trim() && ov.text.trim() !== orig.text) || (typeof ov.hrs === 'number' && ov.hrs !== orig.hrs));
+
+        tasksByDate[effIso].push({
+          ...orig,
+          effectiveDateIso: effIso,
+          text: effText,
+          hrs: effHrs,
+          movedFrom,
+          isEdited
+        });
+      });
+
+      return PLAN.map((week, wIdx) => ({
+        title: week.title,
+        note: week.note,
+        weekIdx: wIdx,
+        days: week.days.map(day => {
+          const parsed = parsePlanDate(day.date);
+          const info = DAY_BY_ISO[parsed.iso];
+          return {
+            ...info,
+            tasks: tasksByDate[parsed.iso] || []
+          };
+        })
+      }));
+    }
 
     // Supabase bağlantısı: yalnızca tarayıcıda kullanılabilen publishable key.
     const SUPABASE_URL = 'https://agzjsglaeadgotykdvan.supabase.co';
@@ -1636,7 +2102,10 @@
 
     let currentUser = null;
     let progressChannel = null;
+    let planStateChannel = null;
+    let planStateTableReady = true;
     let syncBusy = false;
+    let overridesSyncBusy = false;
 
     function formatHours(num) {
       const rounded = Math.round(num * 10) / 10;
@@ -1665,6 +2134,37 @@
       if (!el) return;
       el.textContent = message;
       el.className = 'cloud-status' + (type ? ' ' + type : '');
+    }
+
+    function showSqlBox(show) {
+      const el = document.getElementById('sqlBox');
+      if (el) el.classList.toggle('visible', !!show);
+    }
+
+    async function copyPlanStateSql() {
+      const pre = document.getElementById('planStateSql');
+      const btn = document.getElementById('copySqlBtn');
+      if (!pre || !btn) return;
+      try {
+        await navigator.clipboard.writeText(pre.textContent);
+        btn.textContent = 'Kopyalandı';
+        setTimeout(() => { btn.textContent = "SQL'i kopyala"; }, 1800);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        btn.textContent = 'Seçildi (Ctrl+C)';
+        setTimeout(() => { btn.textContent = "SQL'i kopyala"; }, 2000);
+      }
+    }
+
+    function isMissingTableError(error) {
+      if (!error) return false;
+      const code = String(error.code || '');
+      const msg = String(error.message || '').toLowerCase();
+      return code === '42P01' || code === 'PGRST205' || msg.includes('user_plan_state') && (msg.includes('not exist') || msg.includes('schema cache') || msg.includes('could not find'));
     }
 
     function updateCloudButton() {
@@ -1735,9 +2235,14 @@
       }
       currentUser = null;
       updateCloudButton();
+      showSqlBox(false);
       if (progressChannel) {
         await supabaseClient.removeChannel(progressChannel);
         progressChannel = null;
+      }
+      if (planStateChannel) {
+        await supabaseClient.removeChannel(planStateChannel);
+        planStateChannel = null;
       }
       document.getElementById('authFields').style.display = 'flex';
       document.getElementById('authActions').innerHTML =
@@ -1778,6 +2283,61 @@
       render();
     }
 
+    async function loadCloudOverrides() {
+      if (!currentUser) return;
+      const { data, error } = await supabaseClient
+        .from('user_plan_state')
+        .select('overrides')
+        .eq('user_id', currentUser.id)
+        .maybeSingle();
+
+      if (error) {
+        if (isMissingTableError(error)) {
+          planStateTableReady = false;
+          showSqlBox(true);
+          return;
+        }
+        throw error;
+      }
+
+      planStateTableReady = true;
+      showSqlBox(false);
+
+      if (!data && Object.keys(overrides).length > 0) {
+        await saveCloudOverrides(true);
+      } else if (data && data.overrides && typeof data.overrides === 'object') {
+        overrides = data.overrides;
+        localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
+        render();
+      }
+    }
+
+    async function saveCloudOverrides(silent = false) {
+      localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
+      if (!currentUser || !planStateTableReady) return;
+      overridesSyncBusy = true;
+      const { error } = await supabaseClient
+        .from('user_plan_state')
+        .upsert({
+          user_id: currentUser.id,
+          overrides,
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'user_id' });
+      overridesSyncBusy = false;
+
+      if (error) {
+        if (isMissingTableError(error)) {
+          planStateTableReady = false;
+          showSqlBox(true);
+          if (!silent) setCloudStatus('Taşıma/düzenleme yerelde kaydedildi. Bulut eşitlemesi için SQL tablosunu bir kez oluştur.', 'ok');
+          return;
+        }
+        if (!silent) setCloudStatus('Düzenleme eşitleme hatası: ' + error.message, 'error');
+      } else if (!silent) {
+        setCloudStatus('Düzenleme buluta kaydedildi.', 'ok');
+      }
+    }
+
     async function handleSignedIn(user) {
       currentUser = user;
       updateCloudButton();
@@ -1787,8 +2347,14 @@
       setCloudStatus('Hesap bağlandı. Bulut verileri yükleniyor...');
       try {
         await loadCloudProgress();
-        setCloudStatus('Bulut senkronizasyonu aktif · ' + user.email, 'ok');
+        await loadCloudOverrides();
+        if (planStateTableReady) {
+          setCloudStatus('Bulut senkronizasyonu aktif · ' + user.email, 'ok');
+        } else {
+          setCloudStatus('Tamamlama tikleri bulutta aktif · Taşıma/düzenleme için aşağıdaki SQL tablosunu oluştur.', 'ok');
+        }
         subscribeToProgress();
+        subscribeToPlanState();
       } catch (error) {
         setCloudStatus('Bulut yükleme hatası: ' + error.message, 'error');
       }
@@ -1822,6 +2388,40 @@
             setCloudStatus('Değişiklikler diğer cihazdan senkronize edildi.', 'ok');
           } catch (error) {
             setCloudStatus('Senkronizasyon hatası: ' + error.message, 'error');
+          }
+        })
+        .subscribe();
+    }
+
+    function subscribeToPlanState() {
+      if (!currentUser || !planStateTableReady) return;
+      if (planStateChannel) supabaseClient.removeChannel(planStateChannel);
+      planStateChannel = supabaseClient
+        .channel('plan-state-' + currentUser.id)
+        .on('postgres_changes', {
+          event: '*',
+          schema: 'public',
+          table: 'user_plan_state',
+          filter: 'user_id=eq.' + currentUser.id
+        }, async () => {
+          if (overridesSyncBusy) return;
+          try {
+            const { data, error } = await supabaseClient
+              .from('user_plan_state')
+              .select('overrides')
+              .eq('user_id', currentUser.id)
+              .maybeSingle();
+            if (error) throw error;
+            if (data && data.overrides && typeof data.overrides === 'object') {
+              overrides = data.overrides;
+              localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
+              render();
+              setCloudStatus('Taşıma/düzenlemeler diğer cihazdan senkronize edildi.', 'ok');
+            }
+          } catch (error) {
+            if (!isMissingTableError(error)) {
+              setCloudStatus('Düzenleme senkronizasyon hatası: ' + error.message, 'error');
+            }
           }
         })
         .subscribe();
@@ -1902,6 +2502,164 @@
       }
     }
 
+    function jumpToDay(iso) {
+      const dayInfo = DAY_BY_ISO[iso];
+      if (!dayInfo) return;
+      let needRender = false;
+      if (collapsedWeeks.has(dayInfo.weekIdx)) {
+        collapsedWeeks.delete(dayInfo.weekIdx);
+        needRender = true;
+      }
+      if (!document.getElementById('day-' + iso) && (currentSubject || searchQuery)) {
+        currentSubject = null;
+        searchQuery = '';
+        const input = document.getElementById('searchInput');
+        if (input) input.value = '';
+        document.getElementById('searchClear').classList.remove('visible');
+        needRender = true;
+      }
+      if (needRender) render();
+
+      const el = document.getElementById('day-' + iso);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 78;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+        el.classList.remove('flash');
+        void el.offsetWidth;
+        el.classList.add('flash');
+        setTimeout(() => el.classList.remove('flash'), 1100);
+      }
+    }
+
+    function jumpToToday() {
+      const info = getTodayInfo();
+      jumpToDay(info.focusIso);
+    }
+
+    function previewCalDay(text) {
+      const el = document.getElementById('calReadout');
+      if (el) el.textContent = text;
+    }
+
+    function openTaskEditor(taskId, ev) {
+      if (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+      editorError = '';
+      editingTaskId = editingTaskId === taskId ? null : taskId;
+      render();
+      if (editingTaskId) {
+        setTimeout(() => {
+          const input = document.getElementById('edit-text-' + editingTaskId);
+          if (input) input.focus();
+        }, 0);
+      }
+    }
+
+    function closeTaskEditor() {
+      editingTaskId = null;
+      editorError = '';
+      render();
+    }
+
+    function setTaskOverride(taskId, patch) {
+      const orig = TASK_ORIGIN_BY_ID[taskId];
+      if (!orig) return;
+      const next = { ...(overrides[taskId] || {}), ...patch };
+      if (!next.targetDate || next.targetDate === orig.origDateIso) delete next.targetDate;
+      if (typeof next.text !== 'string' || !next.text.trim() || next.text.trim() === orig.text) delete next.text;
+      else next.text = next.text.trim();
+      if (typeof next.hrs !== 'number' || !Number.isFinite(next.hrs) || Math.abs(next.hrs - orig.hrs) < 0.001) delete next.hrs;
+
+      if (Object.keys(next).length === 0) {
+        delete overrides[taskId];
+      } else {
+        overrides[taskId] = next;
+      }
+    }
+
+    async function moveTaskTomorrow(taskId) {
+      const orig = TASK_ORIGIN_BY_ID[taskId];
+      if (!orig) return;
+      const curIso = (overrides[taskId] && overrides[taskId].targetDate) ? overrides[taskId].targetDate : orig.origDateIso;
+      const nextIso = getNextDayIso(curIso);
+      if (!nextIso) return;
+      setTaskOverride(taskId, { targetDate: nextIso });
+      editingTaskId = null;
+      editorError = '';
+      render();
+      await saveCloudOverrides();
+      jumpToDay(nextIso);
+    }
+
+    async function saveTaskEditor(taskId) {
+      const textEl = document.getElementById('edit-text-' + taskId);
+      const hrsEl = document.getElementById('edit-hrs-' + taskId);
+      const dateEl = document.getElementById('edit-date-' + taskId);
+      if (!textEl || !hrsEl || !dateEl) return;
+
+      const textVal = textEl.value.trim();
+      const hrsVal = parseFloat(String(hrsEl.value).replace(',', '.'));
+      const dateVal = dateEl.value;
+
+      if (!textVal) {
+        editorError = 'Görev başlığı boş olamaz.';
+        const errEl = document.getElementById('edit-err-' + taskId);
+        if (errEl) errEl.textContent = editorError;
+        return;
+      }
+      if (!Number.isFinite(hrsVal) || hrsVal < 0.25 || hrsVal > 12) {
+        editorError = 'Süre 0,25 ile 12 saat arasında olmalı.';
+        const errEl = document.getElementById('edit-err-' + taskId);
+        if (errEl) errEl.textContent = editorError;
+        return;
+      }
+
+      const prevIso = (overrides[taskId] && overrides[taskId].targetDate) || TASK_ORIGIN_BY_ID[taskId].origDateIso;
+      setTaskOverride(taskId, {
+        text: textVal,
+        hrs: Math.round(hrsVal * 10) / 10,
+        targetDate: dateVal
+      });
+      editingTaskId = null;
+      editorError = '';
+      render();
+      await saveCloudOverrides();
+      if (dateVal !== prevIso) {
+        jumpToDay(dateVal);
+      }
+    }
+
+    async function revertTask(taskId) {
+      delete overrides[taskId];
+      editingTaskId = null;
+      editorError = '';
+      render();
+      await saveCloudOverrides();
+    }
+
+    async function moveOverdueToToday(fromIso) {
+      const todayInfo = getTodayInfo();
+      const effPlan = buildEffectivePlan();
+      let sourceDay = null;
+      effPlan.forEach(w => w.days.forEach(d => { if (d.iso === fromIso) sourceDay = d; }));
+      if (!sourceDay) return;
+
+      let moved = 0;
+      sourceDay.tasks.forEach(t => {
+        if (!checks[t.id]) {
+          setTaskOverride(t.id, { targetDate: todayInfo.focusIso });
+          moved++;
+        }
+      });
+      if (moved === 0) return;
+      editingTaskId = null;
+      render();
+      await saveCloudOverrides();
+      jumpToDay(todayInfo.focusIso);
+    }
+
     function openResetConfirm() {
       document.getElementById('resetTriggerBtn').style.display = 'none';
       document.getElementById('resetConfirmBox').classList.add('open');
@@ -1915,6 +2673,7 @@
     async function confirmResetProgress() {
       closeResetConfirm();
       checks = {};
+      editingTaskId = null;
       localStorage.removeItem(STORAGE_KEY);
       render();
 
@@ -1972,10 +2731,64 @@
       return { days: diff, label: '22 Oca hedef' };
     }
 
+    function computeCalendarAndStreak(effPlan, todayInfo) {
+      const dayEntries = [];
+      effPlan.forEach(w => w.days.forEach(d => {
+        let dTotal = 0, dDone = 0, dCnt = 0, dDoneCnt = 0;
+        d.tasks.forEach(t => {
+          dTotal += t.hrs;
+          dCnt++;
+          if (checks[t.id]) {
+            dDone += t.hrs;
+            dDoneCnt++;
+          }
+        });
+        const ratio = dTotal > 0 ? Math.min(1, dDone / dTotal) : 0;
+        let level = 'l0';
+        if (dDoneCnt > 0 && ratio >= 0.999) level = 'l3';
+        else if (ratio >= 0.5) level = 'l2';
+        else if (dDoneCnt > 0) level = 'l1';
+
+        dayEntries.push({
+          iso: d.iso,
+          date: d.date,
+          shortDate: d.shortDate,
+          totalHrs: dTotal,
+          doneHrs: dDone,
+          totalCnt: dCnt,
+          doneCnt: dDoneCnt,
+          ratio,
+          level,
+          isFocus: d.iso === todayInfo.focusIso
+        });
+      }));
+
+      const completedDays = dayEntries.filter(d => d.totalCnt > 0 && d.doneCnt === d.totalCnt).length;
+
+      // Consecutive streak of worked days (at least 1 completed task)
+      let currentStreak = 0;
+      let startIdx = dayEntries.findIndex(d => d.iso === todayInfo.todayIso);
+      if (startIdx === -1) {
+        if (todayInfo.isAfterEnd) startIdx = dayEntries.length - 1;
+        else startIdx = -1;
+      } else if (dayEntries[startIdx].doneCnt === 0) {
+        // Don't break streak if today hasn't started yet
+        startIdx = startIdx - 1;
+      }
+      for (let i = startIdx; i >= 0; i--) {
+        if (dayEntries[i].doneCnt > 0) currentStreak++;
+        else break;
+      }
+
+      return { dayEntries, completedDays, currentStreak };
+    }
+
     function render() {
       const container = document.getElementById('planContainer');
       const q = normalizeTr(searchQuery);
       const activeSubjObj = currentSubject ? SUBJECT_GROUPS.find(s => s.key === currentSubject) : null;
+      const todayInfo = getTodayInfo();
+      const effPlan = buildEffectivePlan();
 
       let totalHrs = 0, doneHrs = 0, totalCnt = 0, doneCnt = 0;
       let visibleTotalCnt = 0;
@@ -1983,7 +2796,7 @@
       const subjStats = SUBJECT_GROUPS.map(g => ({ ...g, total: 0, done: 0, count: 0 }));
 
       // First pass: calculate full stats accurately regardless of filters
-      PLAN.forEach(week => {
+      effPlan.forEach(week => {
         week.days.forEach(day => {
           day.tasks.forEach(t => {
             totalHrs += t.hrs;
@@ -2015,11 +2828,21 @@
           </button>`;
       }).join('');
 
-      // Second pass: render filtered plan
+      // Render 27-day calendar strip & streak
+      const calData = computeCalendarAndStreak(effPlan, todayInfo);
+      document.getElementById('streakVal').textContent = calData.currentStreak;
+      document.getElementById('completedDaysVal').textContent = calData.completedDays;
+      document.getElementById('calGrid').innerHTML = calData.dayEntries.map(d => {
+        const summary = `${d.date} · ${formatHours(d.doneHrs)} / ${formatHours(d.totalHrs)}s`;
+        return `<button type="button" class="cal-cell ${d.level} ${d.isFocus ? 'today' : ''}" aria-label="${escapeHtml(summary)}" title="${escapeHtml(summary)}" onclick="jumpToDay('${d.iso}')" onmouseenter="previewCalDay('${escapeHtml(summary)}')" onfocus="previewCalDay('${escapeHtml(summary)}')" onmouseleave="previewCalDay('')" onblur="previewCalDay('')"></button>`;
+      }).join('');
+
+      // Icons
       const checkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
       const chevSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+      const editSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 
-      const html = PLAN.map((week, wIdx) => {
+      const html = effPlan.map((week, wIdx) => {
         let weekTotalHrs = 0;
         let weekDoneHrs = 0;
         week.days.forEach(d => d.tasks.forEach(t => {
@@ -2032,9 +2855,11 @@
         const daysHtml = week.days.map(day => {
           let dayTotal = 0;
           let dayDone = 0;
+          let dayUnchecked = 0;
           day.tasks.forEach(t => {
             dayTotal += t.hrs;
             if (checks[t.id]) dayDone += t.hrs;
+            else dayUnchecked++;
           });
 
           const visibleTasks = day.tasks.filter(t => {
@@ -2049,34 +2874,81 @@
           if (visibleTasks.length === 0) return '';
           visibleTotalCnt += visibleTasks.length;
 
-          const dayComplete = dayTotal > 0 && dayDone >= dayTotal - 0.001;
+          const dayComplete = day.tasks.length > 0 && dayUnchecked === 0;
           const kindClass = day.kind ? day.kind : '';
+          const isFocusDay = day.iso === todayInfo.focusIso;
+          const isPastOverdue = day.iso < todayInfo.todayIso && dayUnchecked > 0;
 
           const tasksHtml = visibleTasks.map(t => {
             const isDone = !!checks[t.id];
+            const isEditing = editingTaskId === t.id;
             const metaParts = [`<span class="subj-label ${t.cls}">${escapeHtml(t.subj)}</span>`];
             if (t.spd) metaParts.push(`<span class="mono">${escapeHtml(t.spd)}</span>`);
             if (t.full) metaParts.push(`<span>Tek gün</span>`);
+            if (t.movedFrom) metaParts.push(`<span>${escapeHtml(t.movedFrom)}'den taşındı</span>`);
+
+            let editorHtml = '';
+            if (isEditing) {
+              const nextIso = getNextDayIso(t.effectiveDateIso);
+              const dateOpts = ALL_DAYS.map(opt =>
+                `<option value="${opt.iso}" ${opt.iso === t.effectiveDateIso ? 'selected' : ''}>${escapeHtml(opt.date)}</option>`
+              ).join('');
+              editorHtml = `
+                <div class="task-editor">
+                  <div class="editor-quick">
+                    <button type="button" class="btn-ghost btn-sm" ${nextIso ? '' : 'disabled style="opacity:0.4;cursor:default;"'} onclick="moveTaskTomorrow('${t.id}')">Ertesi güne taşı</button>
+                  </div>
+                  <div class="editor-grid">
+                    <div class="editor-field">
+                      <label for="edit-text-${t.id}">Görev başlığı</label>
+                      <input type="text" class="editor-input" id="edit-text-${t.id}" value="${escapeHtml(t.text)}" />
+                    </div>
+                    <div class="editor-field">
+                      <label for="edit-hrs-${t.id}">Süre (s)</label>
+                      <input type="number" step="0.1" min="0.25" max="12" class="editor-input num-input" id="edit-hrs-${t.id}" value="${t.hrs}" />
+                    </div>
+                    <div class="editor-field">
+                      <label for="edit-date-${t.id}">Gün</label>
+                      <select class="editor-select mono" id="edit-date-${t.id}">${dateOpts}</select>
+                    </div>
+                  </div>
+                  <div class="editor-err" id="edit-err-${t.id}">${escapeHtml(editorError)}</div>
+                  <div class="editor-actions">
+                    <div class="editor-btns">
+                      <button type="button" class="btn-primary btn-sm" onclick="saveTaskEditor('${t.id}')">Kaydet</button>
+                      <button type="button" class="btn-ghost btn-sm" onclick="closeTaskEditor()">Vazgeç</button>
+                    </div>
+                    ${t.isEdited ? `<button type="button" class="btn-link-subtle" onclick="revertTask('${t.id}')">Orijinale döndür</button>` : ''}
+                  </div>
+                </div>`;
+            }
 
             return `
-              <label class="task ${isDone ? 'done' : ''}">
-                <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleTask('${t.id}')" />
-                <span class="check-box">${checkSvg}</span>
-                <span class="task-content">
-                  <span class="task-text">${escapeHtml(t.text)}</span>
-                  <span class="task-meta">${metaParts.join('<span aria-hidden="true">·</span>')}</span>
-                </span>
-                <span class="task-hrs">${formatHours(t.hrs)}s</span>
-              </label>`;
+              <div class="task-item ${isEditing ? 'editing' : ''}">
+                <div class="task-row">
+                  <label class="task ${isDone ? 'done' : ''}">
+                    <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleTask('${t.id}')" />
+                    <span class="check-box">${checkSvg}</span>
+                    <span class="task-content">
+                      <span class="task-text">${escapeHtml(t.text)}</span>
+                      <span class="task-meta">${metaParts.join('<span aria-hidden="true">·</span>')}</span>
+                    </span>
+                    <span class="task-hrs">${formatHours(t.hrs)}s</span>
+                  </label>
+                  <button type="button" class="task-edit-btn" title="Taşı veya düzenle" aria-label="Görevi taşı veya düzenle" onclick="openTaskEditor('${t.id}', event)">${editSvg}</button>
+                </div>
+                ${editorHtml}
+              </div>`;
           }).join('');
 
           return `
-            <div class="day-block">
+            <div class="day-block ${isFocusDay ? 'is-today' : ''}" id="day-${day.iso}">
               <div class="day-aside">
-                <div class="day-date">${escapeHtml(day.date)}</div>
+                <div class="day-date">${escapeHtml(day.date)}${isFocusDay ? `<span class="day-today-tag">· ${escapeHtml(todayInfo.focusLabel)}</span>` : ''}</div>
                 <div class="day-note">${escapeHtml(day.meta)}</div>
                 ${day.tag ? `<div class="day-kind ${kindClass}">${escapeHtml(day.tag)}</div>` : ''}
                 <div class="day-progress ${dayComplete ? 'complete' : ''}">${formatHours(dayDone)} / ${formatHours(dayTotal)}s${dayComplete ? ' · bitti' : ''}</div>
+                ${isPastOverdue ? `<button type="button" class="day-overdue-btn" onclick="moveOverdueToToday('${day.iso}')">${dayUnchecked} kalanı bugüne taşı</button>` : ''}
               </div>
               <div class="task-list">${tasksHtml}</div>
             </div>`;
@@ -2155,6 +3027,7 @@
         if (event === 'SIGNED_OUT') {
           currentUser = null;
           updateCloudButton();
+          showSqlBox(false);
           setCloudStatus('Çıkış yapıldı. Bu cihazdaki yerel ilerleme korunuyor.');
         }
       });
