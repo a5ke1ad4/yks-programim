@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yks-programim-shell-v3';
+const CACHE_NAME = 'yks-programim-shell-v2';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
