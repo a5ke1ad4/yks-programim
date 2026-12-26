@@ -3,409 +3,1234 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Kişisel YKS çalışma programı ve görev takip uygulaması" />
+  <meta property="og:title" content="YKS Programım" />
+  <meta property="og:description" content="Kişisel YKS çalışma programı ve görev takip uygulaması" />
+  <meta name="theme-color" content="#0e1013" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <title>15 Tatile Kadar Program · Tek Konu + Toplu Analiz (27 Ara – 22 Oca)</title>
+  <title>YKS Programım · 27 Aralık – 22 Ocak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #263349;
-      --border: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #22c55e;
-      --yellow: #f59e0b;
-      --orange: #f97316;
-      --purple: #a78bfa;
-      --pink: #f472b6;
-      --radius: 12px;
+      --bg: #0e1013;
+      --surface: #15181d;
+      --surface-hover: #1b1f26;
+      --surface-inset: #101317;
+      --border: #252a33;
+      --border-strong: #323946;
+      --divider: #1f242d;
+
+      --text: #eceef2;
+      --text-2: #a9b1be;
+      --muted: #767f8e;
+
+      --accent: #eceef2;
+      --done: #38a879;
+      --done-soft: rgba(56, 168, 121, 0.14);
+      --danger: #dc6a6a;
+      --warn: #d8a258;
+
+      --c-mat: #83b2ec;
+      --c-fiz: #e0a76b;
+      --c-kim: #b0a4e3;
+      --c-bio: #7ec099;
+      --c-geo: #d99ab1;
+      --c-anl: #de909a;
+      --c-tyt: #9da6b5;
+
+      --radius: 10px;
+      --radius-sm: 7px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    html {
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding: 24px 16px 80px;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
     }
 
-    .container { max-width: 1120px; margin: 0 auto; }
+    body {
+      min-height: 100vh;
+      line-height: 1.5;
+      font-size: 15px;
+      letter-spacing: 0.005em;
+      padding-bottom: 84px;
+    }
 
-    header {
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid #83b2ec;
+      outline-offset: 2px;
+    }
+
+    /* Top bar: strict 3-zone single row */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(14, 16, 19, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      position: relative;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 18px 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 160ms var(--ease);
+    }
+    .nav-btn:hover { color: var(--text-2); }
+    .nav-btn.active { color: var(--text); font-weight: 600; }
+    .nav-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1.5px;
+      background: var(--text);
+    }
+
+    .topbar-action {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .topbar-action:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 0;
+    }
+
+    /* Intro header */
+    .page-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--divider);
+      margin-bottom: 24px;
     }
 
-    h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
-    .subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+    h1 {
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      text-wrap: balance;
+      color: var(--text);
+    }
 
-    .tabs {
+    .page-meta {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
     }
 
-    .tab-btn {
-      cursor: pointer;
-      padding: 9px 16px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      border-radius: 10px;
+    .page-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
       background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      transition: 0.15s;
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 150ms var(--ease), border-color 150ms var(--ease), background 150ms var(--ease);
     }
-    .tab-btn:hover { color: var(--text); background: var(--surface); }
-    .tab-btn.active { background: var(--surface); color: var(--accent); border-color: var(--border); }
+    .tool-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+    .tool-btn.danger:hover {
+      color: var(--danger);
+      border-color: rgba(220, 106, 106, 0.45);
+    }
+    .tool-btn.connected {
+      color: var(--done);
+      border-color: rgba(56, 168, 121, 0.35);
+    }
 
+    .confirm-inline {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+    .confirm-inline.open { display: inline-flex; }
+    .confirm-yes {
+      background: rgba(220, 106, 106, 0.14);
+      border: 1px solid rgba(220, 106, 106, 0.45);
+      color: #f09595;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .confirm-yes:hover { background: rgba(220, 106, 106, 0.22); }
+    .confirm-no {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      height: 32px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .confirm-no:hover { color: var(--text); }
+
+    /* Collapsible cloud drawer */
+    .cloud-drawer {
+      display: none;
+      margin-bottom: 24px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .cloud-drawer.open { display: block; }
+
+    .cloud-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cloud-fields {
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 240px;
+    }
+
+    .cloud-fields input {
+      flex: 1;
+      min-width: 180px;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-inset);
+      color: var(--text);
+      font-size: 13.5px;
+      transition: border-color 150ms var(--ease);
+    }
+    .cloud-fields input::placeholder { color: var(--muted); }
+    .cloud-fields input:focus { border-color: var(--border-strong); outline: none; }
+
+    .cloud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border: 1px solid var(--text);
+      height: 38px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 150ms var(--ease);
+    }
+    .btn-primary:hover { opacity: 0.9; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-2);
+      border: 1px solid var(--border);
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .cloud-user {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .cloud-status {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .cloud-status.ok { color: var(--done); }
+    .cloud-status.error { color: var(--danger); }
+
+    /* Tab panels */
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    .progress-box {
+    /* Overview & Progress Hub (single surface, hairline-divided) */
+    .overview {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 16px;
+      padding: 24px 26px 20px;
+      margin-bottom: 18px;
     }
 
-    .progress-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+    .overview-top {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--divider);
     }
 
-    .progress-stats { font-size: 0.92rem; font-weight: 600; }
-    .progress-stats span { color: var(--green); }
+    .pct-block {
+      display: flex;
+      flex-direction: column;
+      min-width: 112px;
+    }
+
+    .pct-value {
+      font-family: var(--font-mono);
+      font-size: clamp(2.1rem, 3.6vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pct-caption {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .overview-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
 
     .bar-track {
       width: 100%;
-      height: 10px;
-      background: var(--bg);
+      height: 6px;
+      background: var(--surface-inset);
       border-radius: 999px;
       overflow: hidden;
     }
+
     .bar-fill {
       height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--green));
-      transition: width 0.25s ease;
+      width: 100%;
+      background: var(--done);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 280ms var(--ease);
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+    /* Subject breakdown strip */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 16px;
     }
 
-    .speed-strip {
+    .subj-stat {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .subj-stat:hover {
+      background: var(--surface-hover);
+      border-color: var(--border);
+    }
+    .subj-stat.active {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .subj-stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .subj-stat-name {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .subj-stat-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .subj-bar {
+      width: 100%;
+      height: 3px;
+      background: var(--surface-inset);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .subj-bar-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 260ms var(--ease);
+    }
+
+    /* Filter & search toolbar */
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--divider);
     }
-    .speed-pill {
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    .segmented::-webkit-scrollbar { display: none; }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 150ms var(--ease), background 150ms var(--ease);
+    }
+    .seg-btn:hover { color: var(--text-2); }
+    .seg-btn.active {
+      background: var(--surface-hover);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .seg-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .seg-btn.active .seg-count { color: var(--text-2); }
+
+    .search-wrap {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 8px;
+      min-width: 220px;
+      flex: 0 1 280px;
     }
-    .speed-pill strong { color: var(--accent); }
-    .speed-pill.fiz strong { color: #fdba74; }
-    .speed-pill.kim strong { color: #c4b5fd; }
-    .speed-pill.anl strong { color: #f9a8d4; }
 
-    button {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      transition: 0.15s;
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
     }
-    button:hover { border-color: var(--accent); }
-    button.active-filter { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 32px 0 34px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 13px;
+      transition: border-color 150ms var(--ease);
+    }
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus { border-color: var(--border-strong); outline: none; }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 26px;
+      height: 26px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      border-radius: 4px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .search-clear.visible { display: flex; }
+    .search-clear:hover { color: var(--text); background: var(--surface-hover); }
+
+    /* Quiet sub-toolbar: pacing notes + week jump */
+    .subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0 20px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--divider);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .week-jumps {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .jump-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 150ms var(--ease);
+    }
+    .jump-link:hover { color: var(--text); }
+
+    .pacing-notes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+    .pacing-notes strong { color: var(--text-2); font-weight: 500; }
+
+    .active-filter-note {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin: 12px 0 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text-2);
+    }
+    .active-filter-note.visible { display: flex; }
+    .active-filter-note button {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Week sections */
+    .week-section {
+      margin-top: 28px;
+    }
+
+    .week-head {
+      width: 100%;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 150ms var(--ease);
+    }
+    .week-head:hover { border-color: var(--border-strong); }
+
+    .week-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .chevron {
+      color: var(--muted);
+      transition: transform 180ms var(--ease);
+      display: flex;
+      flex-shrink: 0;
+    }
+    .week-section.collapsed .chevron { transform: rotate(-90deg); }
 
     .week-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin: 26px 0 12px;
-      padding-left: 10px;
-      border-left: 4px solid var(--accent);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
     }
-    .week-title .whrs { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
 
-    .day-card {
+    .week-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .week-mini-bar {
+      width: 56px;
+      height: 3px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 12px;
-    }
-    .day-card.camp { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.04); }
-    .day-card.light { border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.03); }
-    .day-card.exam { border-color: rgba(167, 139, 250, 0.45); }
-
-    .day-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(51, 65, 85, 0.6);
-    }
-
-    .day-name { font-weight: 700; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .day-meta { font-size: 0.82rem; color: var(--muted); }
-
-    .badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 8px;
       border-radius: 999px;
-      border: 1px solid transparent;
+      overflow: hidden;
     }
-    .b-camp { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
-    .b-light { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
-    .b-exam { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.35); }
+    .week-mini-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--done);
+      transform-origin: left center;
+      transition: transform 240ms var(--ease);
+    }
 
-    .task-list { display: flex; flex-direction: column; gap: 8px; }
+    .week-days {
+      display: flex;
+      flex-direction: column;
+    }
+    .week-section.collapsed .week-days { display: none; }
+
+    /* Day block — hairline list, NO nested card boxes */
+    .day-block {
+      display: grid;
+      grid-template-columns: 186px 1fr;
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--divider);
+      align-items: start;
+    }
+    .day-block:last-child { border-bottom: none; }
+
+    .day-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 8px;
+    }
+
+    .day-date {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .day-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .day-kind {
+      font-size: 12px;
+      color: var(--text-2);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .day-kind.camp { color: var(--done); }
+    .day-kind.light { color: var(--warn); }
+    .day-kind.exam { color: var(--c-kim); }
+
+    .day-progress {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .day-progress.complete { color: var(--done); }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+    }
 
     .task {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(51, 65, 85, 0.45);
+      gap: 14px;
+      padding: 10px 12px;
+      margin: 0 -12px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
-      transition: 0.15s;
+      transition: background 140ms var(--ease);
     }
-    .task:hover { border-color: var(--accent); }
-    .task.done { opacity: 0.52; }
-    .task.done .task-text { text-decoration: line-through; }
+    .task:hover { background: var(--surface); }
 
+    /* Custom accessible checkbox */
     .task input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
       margin-top: 2px;
-      accent-color: var(--green);
-      cursor: pointer;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      background: transparent;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .task:hover .check-box { border-color: var(--text-2); }
+    .task input:checked + .check-box {
+      background: var(--done);
+      border-color: var(--done);
+      color: #0b1410;
+    }
+    .task input:focus-visible + .check-box {
+      outline: 2px solid #83b2ec;
+      outline-offset: 2px;
+    }
+
+    .task-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .task-text {
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.45;
+      transition: color 150ms var(--ease);
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .subj-label { font-weight: 600; }
+    .s-mat { color: var(--c-mat); }
+    .s-fiz { color: var(--c-fiz); }
+    .s-kim { color: var(--c-kim); }
+    .s-bio { color: var(--c-bio); }
+    .s-geo { color: var(--c-geo); }
+    .s-anl { color: var(--c-anl); }
+    .s-tyt { color: var(--c-tyt); }
+
+    .task-hrs {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      padding-top: 2px;
       flex-shrink: 0;
     }
 
-    .task-body { flex: 1; font-size: 0.88rem; }
-    .task-subj {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 5px;
-      margin-right: 6px;
-      vertical-align: middle;
-    }
-    .s-mat { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
-    .s-fiz { background: rgba(249, 115, 22, 0.18); color: #fdba74; }
-    .s-kim { background: rgba(167, 139, 250, 0.18); color: #ddd6fe; }
-    .s-bio { background: rgba(34, 197, 94, 0.18); color: #86efac; }
-    .s-geo { background: rgba(244, 114, 182, 0.18); color: #fbcfe8; }
-    .s-tyt { background: rgba(148, 163, 184, 0.22); color: #e2e8f0; }
-    .s-anl { background: rgba(236, 72, 153, 0.22); color: #f9a8d4; }
-
-    .spd {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 5px;
-      margin-left: 6px;
-      background: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-
-    .tag-full {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 5px;
-      margin-left: 5px;
-      background: rgba(34, 197, 94, 0.14);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.3);
-    }
-
-    .task-hrs {
-      font-size: 0.78rem;
+    .task.done .task-text {
       color: var(--muted);
-      font-weight: 700;
-      white-space: nowrap;
-      padding-top: 2px;
+      text-decoration: line-through;
+      text-decoration-color: rgba(118, 127, 142, 0.55);
+    }
+    .task.done .subj-label,
+    .task.done .task-meta,
+    .task.done .task-hrs {
+      opacity: 0.45;
     }
 
-    /* Tables */
-    .table-card {
-      background: var(--surface);
+    /* Empty state */
+    .empty-state {
+      padding: 56px 24px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius);
+      margin-top: 20px;
+    }
+    .empty-state p {
+      font-size: 14.5px;
+      color: var(--text-2);
+      margin-bottom: 14px;
+    }
+
+    /* Tables (Tab 2) */
+    .data-section {
+      margin-bottom: 36px;
+    }
+    .data-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .data-head h2 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .data-head span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 16px;
-      overflow-x: auto;
+      background: var(--surface);
     }
-    .table-card h3 { font-size: 1rem; margin-bottom: 10px; }
-    table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.84rem; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 13.5px;
+    }
     th {
       text-align: left;
-      padding: 8px;
+      padding: 11px 16px;
+      font-size: 12px;
+      font-weight: 500;
       color: var(--muted);
-      font-size: 0.74rem;
-      text-transform: uppercase;
       border-bottom: 1px solid var(--border);
+      white-space: nowrap;
     }
-    td { padding: 8px; border-bottom: 1px solid rgba(51, 65, 85, 0.5); }
-    tr.total-row td { font-weight: 700; color: var(--accent); border-top: 1px solid var(--border); border-bottom: none; }
+    td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--divider);
+      color: var(--text-2);
+      vertical-align: middle;
+    }
+    td:first-child { color: var(--text); font-weight: 500; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--surface-hover); }
+    th.num, td.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    td.strong { color: var(--text); font-weight: 600; }
+    tr.total-row td {
+      color: var(--text);
+      font-weight: 600;
+      border-top: 1px solid var(--border);
+      border-bottom: none;
+      background: rgba(255, 255, 255, 0.015);
+    }
 
-    /* Advice cards */
+    /* Advice grid (Tab 3) */
     .advice-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
-    .advice-card {
+
+    .advice-col {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 22px;
     }
-    .advice-card h3 { font-size: 1rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-    .advice-card ul { padding-left: 18px; font-size: 0.88rem; color: #e2e8f0; }
-    .advice-card li { margin-bottom: 8px; }
-    .advice-card.buy { border-color: rgba(34, 197, 94, 0.45); }
-    .advice-card.keep { border-color: rgba(56, 189, 248, 0.45); }
-    .advice-card.drop { border-color: rgba(249, 115, 22, 0.45); }
+
+    .advice-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .k-buy { color: var(--done); }
+    .k-keep { color: var(--c-mat); }
+    .k-drop { color: var(--warn); }
+
+    .advice-col h3 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .advice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+    .advice-list strong { color: var(--text); font-weight: 600; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .subjects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .advice-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 780px) {
+      .topbar-inner { padding: 0 16px; gap: 16px; }
+      .topbar-action span.label { display: none; }
+      .container { padding: 24px 16px 0; }
+      .overview { padding: 18px; }
+      .overview-top { grid-template-columns: 1fr; gap: 16px; }
+      .metrics-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .subjects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .search-wrap { flex: 1 1 100%; }
+      .day-block { grid-template-columns: 1fr; gap: 10px; padding: 18px 0; }
+      .day-aside { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; padding-top: 0; }
+      .day-kind, .day-progress { margin-top: 0; }
+      .task { padding: 11px 8px; margin: 0 -8px; min-height: 44px; }
+      .week-mini-bar { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
 
     @media print {
-      body { background: white; color: black; padding: 0; }
-      .tabs, .filters, button { display: none !important; }
+      html, body { background: #fff; color: #111; padding: 0; font-size: 11pt; }
+      .topbar, .page-tools, .cloud-drawer, .toolbar, .subbar, .active-filter-note, .chevron { display: none !important; }
+      .container { max-width: none; padding: 0; }
       .tab-panel { display: block !important; page-break-after: always; }
-      .day-card, .advice-card, .progress-box, .table-card { background: white; border: 1px solid #ccc; }
-      .task { background: #f8fafc; border: 1px solid #ddd; }
+      .week-section.collapsed .week-days { display: flex !important; }
+      .overview, .table-wrap, .advice-col { background: #fff; border-color: #d4d4d8; }
+      .day-block, .week-head, td, th { border-color: #e4e4e7; color: #111; }
+      .check-box { border-color: #555; }
+      .task-text, h1, .week-title, .day-date, .pct-value, .metric-val, td.strong { color: #111; }
+      .subj-label, .task-meta, .day-note, .metric-label, .page-meta, .task-hrs { color: #444; }
     }
-    .cloud-panel {
-      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-      gap:12px; margin:18px 0; padding:14px 16px; border:1px solid var(--border);
-      border-radius:14px; background:var(--card);
-    }
-    .cloud-fields { display:flex; flex:1; flex-wrap:wrap; gap:8px; min-width:260px; }
-    .cloud-fields input {
-      flex:1; min-width:180px; padding:10px 12px; border:1px solid var(--border);
-      border-radius:8px; background:var(--bg); color:var(--text); font:inherit;
-    }
-    .cloud-actions { display:flex; flex-wrap:wrap; gap:8px; }
-    .cloud-status { width:100%; font-size:.82rem; color:var(--muted); }
-    .cloud-status.ok { color:var(--green); }
-    .cloud-status.error { color:#ef7777; }
-    .cloud-user { font-size:.9rem; font-weight:600; overflow-wrap:anywhere; }
-    @media (max-width:600px) {
-      .cloud-panel { align-items:stretch; }
-      .cloud-actions button { flex:1; }
-    }
-
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>15 Tatile Kadar Program · Tek Konu + Toplu Analiz</h1>
-        <div class="subtitle">27 Aralık 2026 – 22 Ocak 2027 · 27 Gün · Konular bölünmeden tek günde + ertesi gün 345 + 16 deneme toplu analiz</div>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button onclick="resetProgress()">↺ İşaretleri Sıfırla</button>
-        <button onclick="window.print()">🖨️ PDF / Yazdır</button>
-      </div>
-    </header>
-
-    <section class="cloud-panel" aria-label="Bulut hesabı">
-      <div class="cloud-fields" id="authFields">
-        <input id="authEmail" type="email" autocomplete="email" placeholder="E-posta adresin" aria-label="E-posta adresin">
-        <input id="authPassword" type="password" autocomplete="current-password" placeholder="Şifre (en az 6 karakter)" aria-label="Şifre">
-      </div>
-      <div class="cloud-actions" id="authActions">
-        <button type="button" onclick="signIn()">Giriş yap</button>
-        <button type="button" onclick="signUp()">Kayıt ol</button>
-      </div>
-      <div class="cloud-status" id="cloudStatus">Bulut senkronizasyonu için hesabınla giriş yap.</div>
-    </section>
-
-
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('plan', this)">📅 Gün Gün Program</button>
-      <button class="tab-btn" onclick="switchTab('durations', this)">⏱️ Video Süre Hesabı</button>
-      <button class="tab-btn" onclick="switchTab('advice', this)">📚 Kaynak &amp; Deneme Kararları</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" onclick="event.preventDefault(); window.scrollTo({top:0, behavior:'smooth'});">YKS Programım</a>
+      <nav class="nav" aria-label="Bölümler">
+        <button type="button" class="nav-btn active" onclick="switchTab('plan', this)">Program</button>
+        <button type="button" class="nav-btn" onclick="switchTab('durations', this)">Video Süreleri</button>
+        <button type="button" class="nav-btn" onclick="switchTab('advice', this)">Kaynaklar</button>
+      </nav>
+      <button type="button" class="topbar-action" onclick="window.print()" aria-label="PDF veya Yazdır">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span class="label">Yazdır</span>
+      </button>
     </div>
+  </header>
+
+  <main id="top" class="container">
+    <div class="page-head">
+      <div>
+        <h1>15 Tatile Kadar Çalışma Programı</h1>
+        <div class="page-meta">
+          <span class="mono">27 Ara 2026 – 22 Oca 2027</span>
+          <span aria-hidden="true">·</span>
+          <span>27 gün</span>
+          <span aria-hidden="true">·</span>
+          <span>Tek konu + ertesi gün 345</span>
+          <span aria-hidden="true">·</span>
+          <span>16 deneme toplu analiz</span>
+        </div>
+      </div>
+      <div class="page-tools">
+        <button type="button" class="tool-btn" id="cloudToggleBtn" onclick="toggleCloudDrawer()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span id="cloudBtnLabel">Bulut Eşitleme</span>
+        </button>
+        <button type="button" class="tool-btn danger" id="resetTriggerBtn" onclick="openResetConfirm()">Sıfırla</button>
+        <span class="confirm-inline" id="resetConfirmBox">
+          <span>İşaretleri sıfırla?</span>
+          <button type="button" class="confirm-yes" onclick="confirmResetProgress()">Evet</button>
+          <button type="button" class="confirm-no" onclick="closeResetConfirm()">Vazgeç</button>
+        </span>
+      </div>
+    </div>
+
+    <section class="cloud-drawer" id="cloudDrawer" aria-label="Bulut hesabı">
+      <div class="cloud-row">
+        <div class="cloud-fields" id="authFields">
+          <input id="authEmail" type="email" autocomplete="email" placeholder="E-posta adresin" aria-label="E-posta adresin" />
+          <input id="authPassword" type="password" autocomplete="current-password" placeholder="Şifre (en az 6 karakter)" aria-label="Şifre" />
+        </div>
+        <div class="cloud-actions" id="authActions">
+          <button type="button" class="btn-primary" onclick="signIn()">Giriş yap</button>
+          <button type="button" class="btn-ghost" onclick="signUp()">Kayıt ol</button>
+        </div>
+      </div>
+      <div class="cloud-status" id="cloudStatus">İlerlemeyi cihazlar arasında eşitlemek için hesabınla giriş yap.</div>
+    </section>
 
     <!-- TAB 1: PLAN -->
     <section id="tab-plan" class="tab-panel active">
-      <div class="speed-strip">
-        <div class="speed-pill fiz"><strong>Özcan Aykın:</strong> 1.25x · Tüm konu tek gün → Ertesi gün 345</div>
-        <div class="speed-pill kim"><strong>Ferrum:</strong> 1.5x · Tüm konu tek gün → Ertesi gün 345</div>
-        <div class="speed-pill anl"><strong>Toplu Analiz (100+ TYT):</strong> 16 deneme → 03.01'de 8 + 10/17.01'de 4'er (0 kalan!)</div>
+      <div class="overview" aria-label="İlerleme özeti">
+        <div class="overview-top">
+          <div class="pct-block">
+            <div class="pct-value" id="donePct">%0</div>
+            <div class="pct-caption">genel tamamlanma</div>
+          </div>
+          <div class="overview-right">
+            <div class="metrics-row">
+              <div class="metric">
+                <span class="metric-label">Tamamlanan</span>
+                <span class="metric-val" id="doneMetric">0 / 132s</span>
+                <span class="metric-sub" id="doneBlocksSub">0 / 84 blok</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Kalan yük</span>
+                <span class="metric-val" id="leftMetric">132s</span>
+                <span class="metric-sub" id="leftBlocksSub">84 blok kaldı</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Kalan gün</span>
+                <span class="metric-val" id="daysLeftMetric">27 gün</span>
+                <span class="metric-sub" id="daysLeftSub">22 Oca hedef</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Günlük ortalama</span>
+                <span class="metric-val" id="paceMetric">4,9s</span>
+                <span class="metric-sub">kalan süreye göre</span>
+              </div>
+            </div>
+            <div class="bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+              <div class="bar-fill" id="barFill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="subjects-grid" id="subjectStrip" aria-label="Ders bazlı ilerleme"></div>
       </div>
 
-      <div class="progress-box">
-        <div class="progress-top">
-          <div class="progress-stats">
-            Tamamlanan: <span id="doneHours">0</span> / <span id="totalHours">132</span> saat
-            (<span id="doneCount">0</span> / <span id="totalCount">0</span> blok)
-          </div>
-          <div class="progress-stats" id="donePct">%0</div>
+      <div class="toolbar">
+        <div class="week-jumps">
+          <button type="button" class="jump-link" onclick="jumpToWeek(0)">1. Hafta</button>
+          <button type="button" class="jump-link" onclick="jumpToWeek(1)">2. Hafta</button>
+          <button type="button" class="jump-link" onclick="jumpToWeek(2)">3. Hafta</button>
+          <button type="button" class="jump-link" onclick="jumpToWeek(3)">4. Hafta</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="jump-link" id="collapseToggle" onclick="toggleAllWeeks()">Haftaları daralt</button>
         </div>
-        <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
-        <div class="filters">
-          <button class="active-filter" onclick="setFilter('all', this)">Tümü</button>
-          <button onclick="setFilter('todo', this)">Sadece Kalanlar</button>
-          <button onclick="setFilter('ayt', this)">Sadece AYT</button>
-          <button onclick="setFilter('anl', this)">Toplu Deneme Analizi</button>
-          <button onclick="setFilter('tyt', this)">Sadece TYT / Geo</button>
+
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input type="search" class="search-input" id="searchInput" placeholder="Konu, kaynak veya tarih ara..." aria-label="Görevlerde ara" oninput="onSearchInput(this.value)" />
+          <button type="button" class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="Aramayı temizle">×</button>
         </div>
+      </div>
+
+
+
+      <div class="active-filter-note" id="activeFilterNote">
+        <span id="activeFilterText"></span>
+        <button type="button" onclick="resetFilters()">Filtreleri temizle</button>
       </div>
 
       <div id="planContainer"></div>
@@ -413,113 +1238,146 @@
 
     <!-- TAB 2: VIDEO DURATIONS -->
     <section id="tab-durations" class="tab-panel">
-      <div class="table-card">
-        <h3>⏱️ Özcan Aykın – AYT Fizik (1.25x Hız + %15 Not Payı · Tek Gün = Tüm Konu)</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Konu</th>
-              <th>Ham Video</th>
-              <th>1.25x</th>
-              <th>Not Paylı</th>
-              <th>Konu Günü</th>
-              <th>345 Ertesi Gün</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>İş ve Enerji</td><td>~3,0s</td><td>2,4s</td><td><strong>2,8s</strong></td><td>27.12 Paz</td><td>28.12 Pzt (1,0s)</td></tr>
-            <tr><td>İtme ve Momentum</td><td>~3,5s</td><td>2,8s</td><td><strong>3,2s</strong></td><td>30.12 Çar</td><td>31.12 Per (1,5s)</td></tr>
-            <tr><td>Kuvvet, Tork ve Denge</td><td>~3,5s</td><td>2,8s</td><td><strong>3,2s</strong></td><td>01.01 Cum</td><td>02.01 Cmt (1,5s)</td></tr>
-            <tr><td>Kütle / Ağırlık Merkezi</td><td>~2,2s</td><td>1,8s</td><td><strong>2,0s</strong></td><td>02.01 Cmt</td><td>03.01 Paz (1,0s)</td></tr>
-            <tr><td>Basit Makineler</td><td>~2,2s</td><td>1,8s</td><td><strong>2,0s</strong></td><td>05.01 Sal</td><td>06.01 Çar (1,0s)</td></tr>
-            <tr><td>Elektrik Alan ve Potansiyel</td><td>~4,0s</td><td>3,2s</td><td><strong>3,7s</strong></td><td>07.01 Per</td><td>08.01 Cum (1,5s)</td></tr>
-            <tr><td>Paralel Levhalar ve Sığa</td><td>~2,5s</td><td>2,0s</td><td><strong>2,3s</strong></td><td>09.01 Cmt</td><td>10.01 Paz (1,0s)</td></tr>
-            <tr><td>Manyetik Alan ve Kuvvet</td><td>~4,0s</td><td>3,2s</td><td><strong>3,7s</strong></td><td>10.01 Paz</td><td>11.01 Pzt (1,0s)</td></tr>
-            <tr><td>İndüksiyon, AC, Transf. (sarı)</td><td>~2,5s</td><td>2,0s</td><td><strong>2,3s</strong></td><td>14.01 Per</td><td>15.01 Cum (1,0s)</td></tr>
-            <tr><td>Düzgün Çembersel Hareket (12)</td><td>~4,0s</td><td>3,2s</td><td><strong>3,5–3,7s</strong></td><td>17.01 Paz</td><td>19.01 Sal (1,5s)</td></tr>
-            <tr class="total-row"><td>15 Tatile Kadar Toplam</td><td>~31,4s</td><td>25,2s</td><td>~28,7s</td><td colspan="2">Tümü bölünmeden tek günde + ertesi gün 345!</td></tr>
-          </tbody>
-        </table>
+      <div class="data-section">
+        <div class="data-head">
+          <h2>Özcan Aykın — AYT Fizik</h2>
+          <span>1.25x hız + %15 not payı · Tek gün konu, ertesi gün 345</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Konu</th>
+                <th class="num">Ham Video</th>
+                <th class="num">1.25x</th>
+                <th class="num">Not Paylı</th>
+                <th>Konu Günü</th>
+                <th>345 Ertesi Gün</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>İş ve Enerji</td><td class="num">~3,0s</td><td class="num">2,4s</td><td class="num strong">2,8s</td><td class="mono">27.12 Paz</td><td>28.12 Pzt (1,0s)</td></tr>
+              <tr><td>İtme ve Momentum</td><td class="num">~3,5s</td><td class="num">2,8s</td><td class="num strong">3,2s</td><td class="mono">30.12 Çar</td><td>31.12 Per (1,5s)</td></tr>
+              <tr><td>Kuvvet, Tork ve Denge</td><td class="num">~3,5s</td><td class="num">2,8s</td><td class="num strong">3,2s</td><td class="mono">01.01 Cum</td><td>02.01 Cmt (1,5s)</td></tr>
+              <tr><td>Kütle / Ağırlık Merkezi</td><td class="num">~2,2s</td><td class="num">1,8s</td><td class="num strong">2,0s</td><td class="mono">02.01 Cmt</td><td>03.01 Paz (1,0s)</td></tr>
+              <tr><td>Basit Makineler</td><td class="num">~2,2s</td><td class="num">1,8s</td><td class="num strong">2,0s</td><td class="mono">05.01 Sal</td><td>06.01 Çar (1,0s)</td></tr>
+              <tr><td>Elektrik Alan ve Potansiyel</td><td class="num">~4,0s</td><td class="num">3,2s</td><td class="num strong">3,7s</td><td class="mono">07.01 Per</td><td>08.01 Cum (1,5s)</td></tr>
+              <tr><td>Paralel Levhalar ve Sığa</td><td class="num">~2,5s</td><td class="num">2,0s</td><td class="num strong">2,3s</td><td class="mono">09.01 Cmt</td><td>10.01 Paz (1,0s)</td></tr>
+              <tr><td>Manyetik Alan ve Kuvvet</td><td class="num">~4,0s</td><td class="num">3,2s</td><td class="num strong">3,7s</td><td class="mono">10.01 Paz</td><td>11.01 Pzt (1,0s)</td></tr>
+              <tr><td>İndüksiyon, AC, Transf.</td><td class="num">~2,5s</td><td class="num">2,0s</td><td class="num strong">2,3s</td><td class="mono">14.01 Per</td><td>15.01 Cum (1,0s)</td></tr>
+              <tr><td>Düzgün Çembersel Hareket (12)</td><td class="num">~4,0s</td><td class="num">3,2s</td><td class="num strong">3,5–3,7s</td><td class="mono">17.01 Paz</td><td>19.01 Sal (1,5s)</td></tr>
+              <tr class="total-row"><td>15 Tatile Kadar Toplam</td><td class="num">~31,4s</td><td class="num">25,2s</td><td class="num">~28,7s</td><td colspan="2">Bölünmeden tek günde + ertesi gün 345</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      <div class="table-card">
-        <h3>⏱️ Ferrum – AYT Kimya (1.5x Hız + %15 Not Payı · Tek Gün = Tüm Konu)</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Konu</th>
-              <th>Ham Video</th>
-              <th>1.5x</th>
-              <th>Not Paylı</th>
-              <th>Konu Günü</th>
-              <th>345 Ertesi Gün</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Kimyasal Tepkimelerde Enerji</td><td>~2,0s</td><td>1,3s</td><td><strong>1,5s</strong></td><td>29.12 Sal</td><td>31.12 Per (1,5s)</td></tr>
-            <tr><td>Kimyasal Tepkimelerde Hız</td><td>~2,5s</td><td>1,7s</td><td><strong>2,0s</strong></td><td>01.01 Cum</td><td>02.01 Cmt (1,5s)</td></tr>
-            <tr><td>Kimyasal Tepkimelerde Denge</td><td>~3,5s</td><td>2,3s</td><td><strong>2,7s</strong></td><td>03.01 Paz</td><td>06.01 Çar (2,0s)</td></tr>
-            <tr><td>Asit-Baz Dengesi</td><td>~4,0s</td><td>2,7s</td><td><strong>3,1s</strong></td><td>09.01 Cmt</td><td>10.01 Paz (2,0s)</td></tr>
-            <tr><td>Çözünürlük Dengesi (KÇÇ)</td><td>~2,5s</td><td>1,7s</td><td><strong>2,0s</strong></td><td>12.01 Sal</td><td>13.01 Çar (1,5s)</td></tr>
-            <tr class="total-row"><td>11. Sınıf Toplam</td><td>~14,5s</td><td>9,7s</td><td>11,3s</td><td colspan="2">Tümü bölünmeden tek günde + ertesi gün 345!</td></tr>
-          </tbody>
-        </table>
+      <div class="data-section">
+        <div class="data-head">
+          <h2>Ferrum — AYT Kimya</h2>
+          <span>1.5x hız + %15 not payı · Tek gün konu, ertesi gün 345</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Konu</th>
+                <th class="num">Ham Video</th>
+                <th class="num">1.5x</th>
+                <th class="num">Not Paylı</th>
+                <th>Konu Günü</th>
+                <th>345 Ertesi Gün</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Kimyasal Tepkimelerde Enerji</td><td class="num">~2,0s</td><td class="num">1,3s</td><td class="num strong">1,5s</td><td class="mono">29.12 Sal</td><td>31.12 Per (1,5s)</td></tr>
+              <tr><td>Kimyasal Tepkimelerde Hız</td><td class="num">~2,5s</td><td class="num">1,7s</td><td class="num strong">2,0s</td><td class="mono">01.01 Cum</td><td>02.01 Cmt (1,5s)</td></tr>
+              <tr><td>Kimyasal Tepkimelerde Denge</td><td class="num">~3,5s</td><td class="num">2,3s</td><td class="num strong">2,7s</td><td class="mono">03.01 Paz</td><td>06.01 Çar (2,0s)</td></tr>
+              <tr><td>Asit-Baz Dengesi</td><td class="num">~4,0s</td><td class="num">2,7s</td><td class="num strong">3,1s</td><td class="mono">09.01 Cmt</td><td>10.01 Paz (2,0s)</td></tr>
+              <tr><td>Çözünürlük Dengesi (KÇÇ)</td><td class="num">~2,5s</td><td class="num">1,7s</td><td class="num strong">2,0s</td><td class="mono">12.01 Sal</td><td>13.01 Çar (1,5s)</td></tr>
+              <tr class="total-row"><td>11. Sınıf Toplam</td><td class="num">~14,5s</td><td class="num">9,7s</td><td class="num">11,3s</td><td colspan="2">Bölünmeden tek günde + ertesi gün 345</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      <div class="table-card">
-        <h3>📊 16 Birikmiş Deneme Toplu Analiz Takvimi (100+ TYT Hızı)</h3>
-        <table>
-          <thead>
-            <tr><th>Tarih</th><th>Adet</th><th>Süre</th><th>Kalan Deneme</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>03.01 Paz</td><td>1–8. denemeler (8 adet)</td><td>2,5 saat</td><td>8 kaldı</td></tr>
-            <tr><td>10.01 Paz</td><td>9–12. denemeler (4 adet)</td><td>1,5 saat</td><td>4 kaldı</td></tr>
-            <tr><td>17.01 Paz</td><td>13–16. denemeler (4 adet)</td><td>1,5 saat</td><td><strong>0 kaldı! 🎉</strong></td></tr>
-            <tr class="total-row"><td>Toplam</td><td>16 deneme</td><td>5,5 saat</td><td>~20 dk / deneme</td></tr>
-          </tbody>
-        </table>
+      <div class="data-section">
+        <div class="data-head">
+          <h2>16 Birikmiş Deneme Toplu Analiz Takvimi</h2>
+          <span>100+ TYT hızına göre ayarlandı</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarih</th>
+                <th>Adet</th>
+                <th class="num">Süre</th>
+                <th class="num">Kalan Deneme</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">03.01 Paz</td><td>1–8. denemeler (8 adet)</td><td class="num">2,5s</td><td class="num">8 kaldı</td></tr>
+              <tr><td class="mono">10.01 Paz</td><td>9–12. denemeler (4 adet)</td><td class="num">1,5s</td><td class="num">4 kaldı</td></tr>
+              <tr><td class="mono">17.01 Paz</td><td>13–16. denemeler (4 adet)</td><td class="num">1,5s</td><td class="num strong">0 kaldı</td></tr>
+              <tr class="total-row"><td>Toplam</td><td>16 deneme</td><td class="num">5,5s</td><td class="num">~20 dk / deneme</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- TAB 3: ADVICE -->
     <section id="tab-advice" class="tab-panel">
       <div class="advice-grid">
-        <div class="advice-card buy">
-          <h3>🟢 Almanı Önerdiğim Eksikler</h3>
-          <ul>
-            <li><strong>AYT Biyoloji Soru Bankası (ACİL):</strong> Elinde sadece <em>Paraf Sistemler Fasikülü</em> var. Okuldaki <em>Enerji Dönüşümleri, Genden Proteine, Ekoloji</em> ve ileride <em>Bitki</em> için <strong>Biyotik AYT Biyoloji SB</strong> al.</li>
-            <li><strong>AYT Fizik 2. Soru Bankası (ŞİMDİ DEĞİL):</strong> 15 tatile kadar <em>Özcan Aykın Kitabı + 345</em> fazlasıyla yeter. 15 tatilde veya Şubat’ta <strong>Bilgi Sarmal</strong> ya da <strong>3D AYT Fizik SB</strong> ekle.</li>
+        <div class="advice-col">
+          <div class="advice-kicker k-buy">Öncelikli eksik</div>
+          <h3>Alınması Önerilenler</h3>
+          <ul class="advice-list">
+            <li><strong>AYT Biyoloji Soru Bankası (Acil):</strong> Elinde sadece <em>Paraf Sistemler Fasikülü</em> var. Okuldaki <em>Enerji Dönüşümleri, Genden Proteine, Ekoloji</em> ve ileride <em>Bitki</em> için <strong>Biyotik AYT Biyoloji SB</strong> al.</li>
+            <li><strong>AYT Fizik 2. Soru Bankası (Şimdi değil):</strong> 15 tatile kadar <em>Özcan Aykın Kitabı + 345</em> fazlasıyla yeter. 15 tatilde veya Şubat’ta <strong>Bilgi Sarmal</strong> ya da <strong>3D AYT Fizik SB</strong> ekle.</li>
           </ul>
         </div>
-        <div class="advice-card keep">
-          <h3>🔵 Öncelikli Çöz (Altın Set)</h3>
-          <ul>
+        <div class="advice-col">
+          <div class="advice-kicker k-keep">Altın set</div>
+          <h3>Öncelikli Çöz</h3>
+          <ul class="advice-list">
             <li><strong>Barış GEO TYT-AYT (20):</strong> Raporunda en çok net kaçan yer Geometri (Üçgen 11/27, Dörtgen 8/27, Katı 6/27).</li>
-            <li><strong>Barış PKOB TYT-AYT (19)</strong> &amp; <strong>Anıl Hoca AYT İlk 10 (20)</strong></li>
+            <li><strong>Barış PKOB TYT-AYT (19)</strong> ve <strong>Anıl Hoca AYT İlk 10 (20)</strong></li>
             <li><strong>Özcan Aykın TYT (30) &amp; AYT (14) Fizik</strong> <em>(AYT’ye 11 bitince başla)</em></li>
             <li><strong>Apotemi Sosyal (15) · BS Türkçe (15) · Orijinal Problemler (11)</strong></li>
           </ul>
         </div>
-        <div class="advice-card drop">
-          <h3>🟠 Düşük Öncelik / Atlanabilir</h3>
-          <ul>
-            <li><strong>3D TYT Mat SB:</strong> Çözmeme kararın %100 doğru.</li>
-            <li><strong>Hız ve Renk Türkçe &amp; Mat:</strong> Mevcut netine göre hafif; <em>BS Türkçe</em>’ye öncelik ver.</li>
+        <div class="advice-col">
+          <div class="advice-kicker k-drop">Düşük öncelik</div>
+          <h3>Atlanabilir Kaynaklar</h3>
+          <ul class="advice-list">
+            <li><strong>3D TYT Mat SB:</strong> Çözmeme kararın doğru; mevcut netine göre zaman maliyeti yüksek.</li>
+            <li><strong>Hız ve Renk Türkçe &amp; Mat:</strong> Mevcut seviyene göre hafif; <em>BS Türkçe</em>’ye öncelik ver.</li>
             <li><strong>Bilgi Arşivi Sosyal &amp; Anıl Hoca TYT İlk 12:</strong> Gerekirse kenarda kalsın.</li>
           </ul>
         </div>
       </div>
     </section>
-  </div>
+  </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const STORAGE_KEY = 'yks_program_v3_single_topic';
 
+    const SUBJECT_GROUPS = [
+      { key: 'fiz', label: 'Fizik', color: 'var(--c-fiz)', match: t => t.cls === 's-fiz' },
+      { key: 'kim', label: 'Kimya', color: 'var(--c-kim)', match: t => t.cls === 's-kim' },
+      { key: 'mat', label: 'Matematik', color: 'var(--c-mat)', match: t => t.cls === 's-mat' },
+      { key: 'bio', label: 'Biyoloji', color: 'var(--c-bio)', match: t => t.cls === 's-bio' },
+      { key: 'tytgeo', label: 'Geo / TYT', color: 'var(--c-geo)', match: t => t.cls === 's-geo' || t.cls === 's-tyt' },
+      { key: 'anl', label: 'Analiz', color: 'var(--c-anl)', match: t => t.cls === 's-anl' }
+    ];
+
     const PLAN = [
       {
-        title: '1. Hafta · 27 Aralık – 3 Ocak (Yılbaşı Kampı Dahil)',
+        title: '1. Hafta · 27 Aralık – 3 Ocak',
+        note: 'Yılbaşı kampı dahil',
         hoursLabel: '49 saat',
         days: [
           {
@@ -530,7 +1388,7 @@
             ]
           },
           {
-            date: '28.12 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif Gün',
+            date: '28.12 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif gün',
             tasks: [
               { id: 'v3_ie_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'İş ve Enerji ertesi gün soru (345 kolay–orta)' }
             ]
@@ -551,7 +1409,7 @@
             ]
           },
           {
-            date: '31.12 Per', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: 'Yılbaşı Akşamı',
+            date: '31.12 Per', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: 'Yılbaşı akşamı',
             tasks: [
               { id: 'v3_2_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'İtme ve Momentum ertesi gün soru (345 kolay–orta)' },
               { id: 'v3_6_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Tepkimelerde Enerji ertesi gün soru (345)' },
@@ -559,7 +1417,7 @@
             ]
           },
           {
-            date: '01.01 Cum', meta: 'Boş Gün · 10s', kind: 'camp', tag: 'Yılbaşı Kampı 1/3',
+            date: '01.01 Cum', meta: 'Boş gün · 10s', kind: 'camp', tag: 'Yılbaşı kampı 1/3',
             tasks: [
               { id: 'v3_7_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2.5, text: 'Türev 1. kısım — okul paraleli (Apotemi LTİ)' },
               { id: 'v3_5_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.2, spd: '1.25x', full: true, text: 'Kuvvet, Tork ve Denge — TÜM videolar (Özcan Aykın)' },
@@ -569,7 +1427,7 @@
             ]
           },
           {
-            date: '02.01 Cmt', meta: 'Boş Gün · 10s', kind: 'camp', tag: 'Yılbaşı Kampı 2/3',
+            date: '02.01 Cmt', meta: 'Boş gün · 10s', kind: 'camp', tag: 'Yılbaşı kampı 2/3',
             tasks: [
               { id: 'v3_8_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2.5, text: 'Türev — artan/azalan, ekstremum, max-min (Apotemi LTİ)' },
               { id: 'v3_6_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'Kuvvet, Tork ve Denge ertesi gün soru (345 kolay–orta)' },
@@ -580,7 +1438,7 @@
             ]
           },
           {
-            date: '03.01 Paz', meta: 'Boş Gün · 10s', kind: 'camp', tag: 'Toplu Analiz 1/3 (8\'li) · Kamp 3/3',
+            date: '03.01 Paz', meta: 'Boş gün · 10s', kind: 'camp', tag: "Toplu analiz 1/3 (8'li) · Kamp 3/3",
             tasks: [
               { id: 'v3_9_1', subj: 'ANALİZ', cls: 's-anl', type: 'anl', hrs: 2.5, text: 'Biriken 1–8. denemelerin toplu analizi (8 adet · 100+ TYT · 8 kaldı)' },
               { id: 'v3_8_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'Kütle / Ağırlık Merkezi ertesi gün soru (345)' },
@@ -594,10 +1452,11 @@
       },
       {
         title: '2. Hafta · 4 Ocak – 10 Ocak',
+        note: '',
         hoursLabel: '37 saat',
         days: [
           {
-            date: '04.01 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif Gün',
+            date: '04.01 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif gün',
             tasks: [
               { id: 'v3_10_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.5, text: 'Logaritma tekrar — 1–2 test (Orijinal Log-Dizi Fasikülü)' },
               { id: 'v3_10_2', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 0.5, text: 'Apotemi Sosyal / BS Türkçe (yarım branş)' }
@@ -635,7 +1494,7 @@
             ]
           },
           {
-            date: '09.01 Cmt', meta: 'Boş Gün · 10s', kind: 'camp', tag: 'Hafta Sonu Kampı 1/2',
+            date: '09.01 Cmt', meta: 'Boş gün · 10s', kind: 'camp', tag: 'Hafta sonu kampı 1/2',
             tasks: [
               { id: 'v3_14_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 2.3, spd: '1.25x', full: true, text: 'Paralel Levhalar ve Sığa — TÜM videolar (Özcan Aykın)' },
               { id: 'v3_15_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 3.1, spd: '1.5x', full: true, text: 'Asit-Baz Dengesi — TÜM videolar (Ferrum)' },
@@ -644,7 +1503,7 @@
             ]
           },
           {
-            date: '10.01 Paz', meta: 'Boş Gün · 10s', kind: 'camp', tag: 'Toplu Analiz 2/3 · Kamp 2/2',
+            date: '10.01 Paz', meta: 'Boş gün · 10s', kind: 'camp', tag: 'Toplu analiz 2/3 · Kamp 2/2',
             tasks: [
               { id: 'v3_16_1', subj: 'ANALİZ', cls: 's-anl', type: 'anl', hrs: 1.5, text: 'Biriken 9–12. denemelerin toplu analizi (4 adet · 100+ TYT · 4 kaldı)' },
               { id: 'v3_15_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'Paralel Levhalar ve Sığa ertesi gün soru (345)' },
@@ -658,10 +1517,11 @@
       },
       {
         title: '3. Hafta · 11 Ocak – 17 Ocak',
+        note: '',
         hoursLabel: '29 saat',
         days: [
           {
-            date: '11.01 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif Gün',
+            date: '11.01 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif gün',
             tasks: [
               { id: 'v3_17_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'Manyetik Alan ve Kuvvet ertesi gün hafif soru (345)' }
             ]
@@ -698,7 +1558,7 @@
             ]
           },
           {
-            date: '16.01 Cmt', meta: 'Muhtemel Deneme · ~6s', kind: 'exam', tag: 'Muhtemel Deneme',
+            date: '16.01 Cmt', meta: 'Muhtemel deneme · ~6s', kind: 'exam', tag: 'Muhtemel deneme',
             tasks: [
               { id: 'v3_22_1', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 1.5, text: 'Günün denemesi / kısa bakış' },
               { id: 'v3_22_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2, text: 'İntegral — belirli integral ve özellikler (Apotemi LTİ)' },
@@ -707,9 +1567,9 @@
             ]
           },
           {
-            date: '17.01 Paz', meta: 'Muhtemel Deneme · ~6s', kind: 'exam', tag: 'Toplu Analiz 3/3 🎉',
+            date: '17.01 Paz', meta: 'Muhtemel deneme · ~6s', kind: 'exam', tag: 'Toplu analiz 3/3',
             tasks: [
-              { id: 'v3_23_1', subj: 'ANALİZ', cls: 's-anl', type: 'anl', hrs: 1.5, text: 'Biriken 13–16. denemelerin toplu analizi (4 adet · 100+ TYT · 0 kaldı!)' },
+              { id: 'v3_23_1', subj: 'ANALİZ', cls: 's-anl', type: 'anl', hrs: 1.5, text: 'Biriken 13–16. denemelerin toplu analizi (4 adet · 100+ TYT · 0 kaldı)' },
               { id: 'v3_23_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.5, spd: '1.25x', full: true, text: 'Düzgün Çembersel Hareket — TÜM videolar (Özcan Aykın)' },
               { id: 'v3_23_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1, text: 'İntegral kısa pekiştirme (Apotemi LTİ)' }
             ]
@@ -717,11 +1577,12 @@
         ]
       },
       {
-        title: '4. Hafta · 18 Ocak – 22 Ocak (Karne Haftası)',
+        title: '4. Hafta · 18 Ocak – 22 Ocak',
+        note: 'Karne haftası',
         hoursLabel: '17 saat',
         days: [
           {
-            date: '18.01 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif Gün',
+            date: '18.01 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif gün',
             tasks: [
               { id: 'v3_24_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1, text: 'Anıl Hoca AYT İlk 10 (1 deneme) + analiz' }
             ]
@@ -729,7 +1590,7 @@
           {
             date: '19.01 Sal', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
             tasks: [
-              { id: 'v3_25_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'Düzgün Çemberesel Hareket soru (345)' },
+              { id: 'v3_25_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'Düzgün Çembersel Hareket soru (345)' },
               { id: 'v3_25_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2.5, text: 'İntegral — değişken değiştirme (Apotemi LTİ)' }
             ]
           },
@@ -751,7 +1612,7 @@
             ]
           },
           {
-            date: '22.01 Cum', meta: 'Karne Günü · 17:00 sonrası · 4s', kind: 'camp', tag: 'Karne Günü',
+            date: '22.01 Cum', meta: 'Karne günü · 17:00 sonrası · 4s', kind: 'camp', tag: 'Karne günü',
             tasks: [
               { id: 'v3_28_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'İlk AYT Fizik Branş Denemesi (Özcan Aykın)' },
               { id: 'v3_28_2', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1, text: 'Canlılarda Enerji Dönüşümleri okul tekrarı' },
@@ -764,7 +1625,10 @@
     ];
 
     let checks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    let currentFilter = 'all';
+    let currentSubject = null;
+    let searchQuery = '';
+    const collapsedWeeks = new Set();
+
     // Supabase bağlantısı: yalnızca tarayıcıda kullanılabilen publishable key.
     const SUPABASE_URL = 'https://agzjsglaeadgotykdvan.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_wYq7iDfGOPeZ8rziLLisCA_5O63M6cK';
@@ -774,11 +1638,46 @@
     let progressChannel = null;
     let syncBusy = false;
 
+    function formatHours(num) {
+      const rounded = Math.round(num * 10) / 10;
+      return String(rounded).replace('.', ',');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeTr(str) {
+      return String(str).toLocaleLowerCase('tr-TR');
+    }
+
+    function toggleCloudDrawer() {
+      const drawer = document.getElementById('cloudDrawer');
+      drawer.classList.toggle('open');
+    }
+
     function setCloudStatus(message, type = '') {
       const el = document.getElementById('cloudStatus');
       if (!el) return;
       el.textContent = message;
       el.className = 'cloud-status' + (type ? ' ' + type : '');
+    }
+
+    function updateCloudButton() {
+      const btn = document.getElementById('cloudToggleBtn');
+      const label = document.getElementById('cloudBtnLabel');
+      if (!btn || !label) return;
+      if (currentUser) {
+        btn.classList.add('connected');
+        label.textContent = 'Bulut aktif';
+      } else {
+        btn.classList.remove('connected');
+        label.textContent = 'Bulut Eşitleme';
+      }
     }
 
     function getAuthValues() {
@@ -835,13 +1734,14 @@
         return;
       }
       currentUser = null;
+      updateCloudButton();
       if (progressChannel) {
         await supabaseClient.removeChannel(progressChannel);
         progressChannel = null;
       }
       document.getElementById('authFields').style.display = 'flex';
       document.getElementById('authActions').innerHTML =
-        '<button type="button" onclick="signIn()">Giriş yap</button><button type="button" onclick="signUp()">Kayıt ol</button>';
+        '<button type="button" class="btn-primary" onclick="signIn()">Giriş yap</button><button type="button" class="btn-ghost" onclick="signUp()">Kayıt ol</button>';
       setCloudStatus('Çıkış yapıldı. Bu cihazdaki yerel ilerleme korunuyor.');
     }
 
@@ -854,7 +1754,6 @@
 
       if (error) throw error;
 
-      // İlk girişte bulut boşsa bu cihazdaki mevcut işaretleri bir kez aktar.
       if ((!data || data.length === 0) && Object.keys(checks).length > 0) {
         const rows = Object.entries(checks)
           .filter(([, completed]) => !!completed)
@@ -881,9 +1780,10 @@
 
     async function handleSignedIn(user) {
       currentUser = user;
+      updateCloudButton();
       document.getElementById('authFields').style.display = 'none';
       document.getElementById('authActions').innerHTML =
-        '<span class="cloud-user">' + user.email + '</span><button type="button" onclick="signOut()">Çıkış yap</button>';
+        '<span class="cloud-user">' + escapeHtml(user.email) + '</span><button type="button" class="btn-ghost" onclick="signOut()">Çıkış yap</button>';
       setCloudStatus('Hesap bağlandı. Bulut verileri yükleniyor...');
       try {
         await loadCloudProgress();
@@ -927,20 +1827,108 @@
         .subscribe();
     }
 
-
-
     function switchTab(id, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('tab-' + id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function setFilter(f, btn) {
-      currentFilter = f;
-      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active-filter'));
-      btn.classList.add('active-filter');
+    function toggleSubject(key) {
+      currentSubject = currentSubject === key ? null : key;
       render();
+    }
+
+    function onSearchInput(val) {
+      searchQuery = val.trim();
+      document.getElementById('searchClear').classList.toggle('visible', searchQuery.length > 0);
+      render();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('searchClear').classList.remove('visible');
+      render();
+      input.focus();
+    }
+
+    function resetFilters() {
+      currentSubject = null;
+      searchQuery = '';
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      document.getElementById('searchClear').classList.remove('visible');
+      render();
+    }
+
+    function toggleWeek(idx) {
+      if (collapsedWeeks.has(idx)) {
+        collapsedWeeks.delete(idx);
+      } else {
+        collapsedWeeks.add(idx);
+      }
+      const el = document.getElementById('week-' + idx);
+      if (el) el.classList.toggle('collapsed', collapsedWeeks.has(idx));
+      updateCollapseLabel();
+    }
+
+    function toggleAllWeeks() {
+      if (collapsedWeeks.size < PLAN.length) {
+        PLAN.forEach((_, i) => collapsedWeeks.add(i));
+      } else {
+        collapsedWeeks.clear();
+      }
+      render();
+    }
+
+    function updateCollapseLabel() {
+      const btn = document.getElementById('collapseToggle');
+      if (!btn) return;
+      btn.textContent = collapsedWeeks.size >= PLAN.length ? 'Haftaları aç' : 'Haftaları daralt';
+    }
+
+    function jumpToWeek(idx) {
+      if (collapsedWeeks.has(idx)) {
+        collapsedWeeks.delete(idx);
+        render();
+      }
+      const target = document.getElementById('week-' + idx);
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    function openResetConfirm() {
+      document.getElementById('resetTriggerBtn').style.display = 'none';
+      document.getElementById('resetConfirmBox').classList.add('open');
+    }
+
+    function closeResetConfirm() {
+      document.getElementById('resetTriggerBtn').style.display = '';
+      document.getElementById('resetConfirmBox').classList.remove('open');
+    }
+
+    async function confirmResetProgress() {
+      closeResetConfirm();
+      checks = {};
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+
+      if (currentUser) {
+        const { error } = await supabaseClient
+          .from('task_progress')
+          .delete()
+          .eq('user_id', currentUser.id);
+        if (error) {
+          setCloudStatus('Bulut sıfırlama hatası: ' + error.message, 'error');
+        } else {
+          setCloudStatus('Tüm ilerleme bu hesap için sıfırlandı.', 'ok');
+        }
+      }
     }
 
     async function toggleTask(id) {
@@ -968,88 +1956,191 @@
       }
     }
 
-    async function resetProgress() {
-      if (!confirm('Tüm işaretli kutucukları sıfırlamak istediğine emin misin?')) return;
-      checks = {};
-      localStorage.removeItem(STORAGE_KEY);
-      render();
-
-      if (currentUser) {
-        const { error } = await supabaseClient
-          .from('task_progress')
-          .delete()
-          .eq('user_id', currentUser.id);
-        if (error) {
-          setCloudStatus('Bulut sıfırlama hatası: ' + error.message, 'error');
-        } else {
-          setCloudStatus('Tüm ilerleme bu hesap için sıfırlandı.', 'ok');
-        }
+    function computeDaysRemaining() {
+      const start = new Date(2026, 11, 27);
+      const end = new Date(2027, 0, 22);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const msDay = 86400000;
+      if (today < start) {
+        return { days: 27, label: '27 Ara başlangıç' };
       }
+      if (today > end) {
+        return { days: 0, label: 'program tamamlandı' };
+      }
+      const diff = Math.floor((end - today) / msDay) + 1;
+      return { days: diff, label: '22 Oca hedef' };
     }
 
     function render() {
       const container = document.getElementById('planContainer');
-      let totalHrs = 0, doneHrs = 0, totalCnt = 0, doneCnt = 0;
+      const q = normalizeTr(searchQuery);
+      const activeSubjObj = currentSubject ? SUBJECT_GROUPS.find(s => s.key === currentSubject) : null;
 
-      const html = PLAN.map(week => {
-        const daysHtml = week.days.map(day => {
-          const visibleTasks = day.tasks.filter(t => {
+      let totalHrs = 0, doneHrs = 0, totalCnt = 0, doneCnt = 0;
+      let visibleTotalCnt = 0;
+
+      const subjStats = SUBJECT_GROUPS.map(g => ({ ...g, total: 0, done: 0, count: 0 }));
+
+      // First pass: calculate full stats accurately regardless of filters
+      PLAN.forEach(week => {
+        week.days.forEach(day => {
+          day.tasks.forEach(t => {
             totalHrs += t.hrs;
             totalCnt++;
             if (checks[t.id]) { doneHrs += t.hrs; doneCnt++; }
-            if (currentFilter === 'todo') return !checks[t.id];
-            if (currentFilter === 'ayt') return t.type === 'ayt';
-            if (currentFilter === 'anl') return t.type === 'anl';
-            if (currentFilter === 'tyt') return t.type === 'tyt';
+            const sg = subjStats.find(s => s.match(t));
+            if (sg) {
+              sg.total += t.hrs;
+              sg.count++;
+              if (checks[t.id]) sg.done += t.hrs;
+            }
+          });
+        });
+      });
+
+      // Render subject breakdown strip
+      document.getElementById('subjectStrip').innerHTML = subjStats.map(s => {
+        const ratio = s.total ? Math.min(1, s.done / s.total) : 0;
+        const isActive = currentSubject === s.key;
+        return `
+          <button type="button" class="subj-stat ${isActive ? 'active' : ''}" onclick="toggleSubject('${s.key}')" aria-pressed="${isActive}">
+            <div class="subj-stat-top">
+              <span class="subj-stat-name" style="color:${s.color}">${s.label}</span>
+              <span class="subj-stat-num">${formatHours(s.done)}/${formatHours(s.total)}s</span>
+            </div>
+            <div class="subj-bar">
+              <div class="subj-bar-fill" style="background:${s.color}; transform:scaleX(${ratio.toFixed(4)})"></div>
+            </div>
+          </button>`;
+      }).join('');
+
+      // Second pass: render filtered plan
+      const checkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+      const chevSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+
+      const html = PLAN.map((week, wIdx) => {
+        let weekTotalHrs = 0;
+        let weekDoneHrs = 0;
+        week.days.forEach(d => d.tasks.forEach(t => {
+          weekTotalHrs += t.hrs;
+          if (checks[t.id]) weekDoneHrs += t.hrs;
+        }));
+        const weekRatio = weekTotalHrs ? Math.min(1, weekDoneHrs / weekTotalHrs) : 0;
+        const weekPct = weekTotalHrs ? Math.round(weekRatio * 100) : 0;
+
+        const daysHtml = week.days.map(day => {
+          let dayTotal = 0;
+          let dayDone = 0;
+          day.tasks.forEach(t => {
+            dayTotal += t.hrs;
+            if (checks[t.id]) dayDone += t.hrs;
+          });
+
+          const visibleTasks = day.tasks.filter(t => {
+            if (activeSubjObj && !activeSubjObj.match(t)) return false;
+            if (q) {
+              const hay = normalizeTr(`${day.date} ${day.tag} ${t.subj} ${t.text}`);
+              if (!hay.includes(q)) return false;
+            }
             return true;
           });
 
           if (visibleTasks.length === 0) return '';
+          visibleTotalCnt += visibleTasks.length;
 
-          const tagBadge = day.tag
-            ? `<span class="badge ${day.kind === 'camp' ? 'b-camp' : day.kind === 'light' ? 'b-light' : 'b-exam'}">${day.tag}</span>`
-            : '';
+          const dayComplete = dayTotal > 0 && dayDone >= dayTotal - 0.001;
+          const kindClass = day.kind ? day.kind : '';
 
-          const tasksHtml = visibleTasks.map(t => `
-            <label class="task ${checks[t.id] ? 'done' : ''}">
-              <input type="checkbox" ${checks[t.id] ? 'checked' : ''} onchange="toggleTask('${t.id}')" />
-              <div class="task-body">
-                <span class="task-subj ${t.cls}">${t.subj}</span>
-                <span class="task-text">${t.text}</span>
-                ${t.spd ? `<span class="spd">${t.spd}</span>` : ''}
-                ${t.full ? `<span class="tag-full">TEK GÜN</span>` : ''}
-              </div>
-              <div class="task-hrs">${t.hrs}s</div>
-            </label>`).join('');
+          const tasksHtml = visibleTasks.map(t => {
+            const isDone = !!checks[t.id];
+            const metaParts = [`<span class="subj-label ${t.cls}">${escapeHtml(t.subj)}</span>`];
+            if (t.spd) metaParts.push(`<span class="mono">${escapeHtml(t.spd)}</span>`);
+            if (t.full) metaParts.push(`<span>Tek gün</span>`);
+
+            return `
+              <label class="task ${isDone ? 'done' : ''}">
+                <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleTask('${t.id}')" />
+                <span class="check-box">${checkSvg}</span>
+                <span class="task-content">
+                  <span class="task-text">${escapeHtml(t.text)}</span>
+                  <span class="task-meta">${metaParts.join('<span aria-hidden="true">·</span>')}</span>
+                </span>
+                <span class="task-hrs">${formatHours(t.hrs)}s</span>
+              </label>`;
+          }).join('');
 
           return `
-            <div class="day-card ${day.kind}">
-              <div class="day-head">
-                <div class="day-name">${day.date} ${tagBadge}</div>
-                <div class="day-meta">${day.meta}</div>
+            <div class="day-block">
+              <div class="day-aside">
+                <div class="day-date">${escapeHtml(day.date)}</div>
+                <div class="day-note">${escapeHtml(day.meta)}</div>
+                ${day.tag ? `<div class="day-kind ${kindClass}">${escapeHtml(day.tag)}</div>` : ''}
+                <div class="day-progress ${dayComplete ? 'complete' : ''}">${formatHours(dayDone)} / ${formatHours(dayTotal)}s${dayComplete ? ' · bitti' : ''}</div>
               </div>
               <div class="task-list">${tasksHtml}</div>
             </div>`;
         }).join('');
 
         if (!daysHtml) return '';
+        const isFiltering = !!currentSubject || !!q;
+        const isCollapsed = !isFiltering && collapsedWeeks.has(wIdx);
+
         return `
-          <div class="week-title">
-            <span>${week.title}</span>
-            <span class="whrs">${week.hoursLabel}</span>
-          </div>
-          ${daysHtml}`;
+          <section class="week-section ${isCollapsed ? 'collapsed' : ''}" id="week-${wIdx}">
+            <button type="button" class="week-head" onclick="toggleWeek(${wIdx})" aria-expanded="${!isCollapsed}">
+              <span class="week-head-left">
+                <span class="chevron">${chevSvg}</span>
+                <span class="week-title">${escapeHtml(week.title)}${week.note ? ` <span style="color:var(--muted);font-weight:400;font-size:13.5px;">· ${escapeHtml(week.note)}</span>` : ''}</span>
+              </span>
+              <span class="week-meta">
+                <span>${formatHours(weekDoneHrs)} / ${formatHours(weekTotalHrs)}s</span>
+                <span class="week-mini-bar"><span class="week-mini-fill" style="display:block;transform:scaleX(${weekRatio.toFixed(4)})"></span></span>
+                <span>%${weekPct}</span>
+              </span>
+            </button>
+            <div class="week-days">${daysHtml}</div>
+          </section>`;
       }).join('');
 
-      container.innerHTML = html || '<div class="day-card" style="text-align:center;color:var(--muted);">Bu filtrede gösterilecek görev yok. 🎉</div>';
+      container.innerHTML = html || `
+        <div class="empty-state">
+          <p>Bu filtrede eşleşen görev bulunamadı.</p>
+          <button type="button" class="btn-ghost" onclick="resetFilters()">Filtreleri temizle</button>
+        </div>`;
 
-      const pct = totalHrs ? Math.round((doneHrs / totalHrs) * 100) : 0;
-      document.getElementById('doneHours').textContent = Math.round(doneHrs * 10) / 10;
-      document.getElementById('totalHours').textContent = Math.round(totalHrs * 10) / 10;
-      document.getElementById('doneCount').textContent = doneCnt;
-      document.getElementById('totalCount').textContent = totalCnt;
+      // Update overview metrics
+      const ratio = totalHrs ? Math.min(1, doneHrs / totalHrs) : 0;
+      const pct = totalHrs ? Math.round(ratio * 100) : 0;
+      const leftHrs = Math.max(0, totalHrs - doneHrs);
+      const leftCnt = Math.max(0, totalCnt - doneCnt);
+      const rem = computeDaysRemaining();
+      const pace = rem.days > 0 ? leftHrs / rem.days : 0;
+
       document.getElementById('donePct').textContent = '%' + pct;
-      document.getElementById('barFill').style.width = pct + '%';
+      document.getElementById('doneMetric').textContent = `${formatHours(doneHrs)} / ${formatHours(totalHrs)}s`;
+      document.getElementById('doneBlocksSub').textContent = `${doneCnt} / ${totalCnt} blok`;
+      document.getElementById('leftMetric').textContent = `${formatHours(leftHrs)}s`;
+      document.getElementById('leftBlocksSub').textContent = leftCnt === 0 ? 'hepsi tamamlandı' : `${leftCnt} blok kaldı`;
+      document.getElementById('daysLeftMetric').textContent = `${rem.days} gün`;
+      document.getElementById('daysLeftSub').textContent = rem.label;
+      document.getElementById('paceMetric').textContent = `${formatHours(pace)}s`;
+      document.getElementById('barFill').style.transform = `scaleX(${ratio.toFixed(4)})`;
+      document.getElementById('progressBar').setAttribute('aria-valuenow', String(pct));
+
+      // Active filter indicator bar
+      const parts = [];
+      if (activeSubjObj) parts.push(`Ders: ${activeSubjObj.label}`);
+      if (q) parts.push(`Arama: "${searchQuery}"`);
+      const noteEl = document.getElementById('activeFilterNote');
+      if (parts.length > 0) {
+        noteEl.classList.add('visible');
+        document.getElementById('activeFilterText').textContent = `${parts.join(' · ')} — ${visibleTotalCnt} blok gösteriliyor`;
+      } else {
+        noteEl.classList.remove('visible');
+      }
+
+      updateCollapseLabel();
     }
 
     render();
@@ -1060,9 +2151,10 @@
       if (session && session.user) {
         await handleSignedIn(session.user);
       }
-      supabaseClient.auth.onAuthStateChange((event, session) => {
+      supabaseClient.auth.onAuthStateChange((event) => {
         if (event === 'SIGNED_OUT') {
           currentUser = null;
+          updateCloudButton();
           setCloudStatus('Çıkış yapıldı. Bu cihazdaki yerel ilerleme korunuyor.');
         }
       });
