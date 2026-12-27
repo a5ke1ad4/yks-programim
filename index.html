@@ -33,6 +33,10 @@
       --accent: #eceef2;
       --done: #38a879;
       --done-soft: rgba(56, 168, 121, 0.14);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.13);
+      --combo: #f59e0b;
+      --combo-soft: rgba(245, 158, 11, 0.14);
       --danger: #dc6a6a;
       --warn: #d8a258;
 
@@ -1382,15 +1386,775 @@
       .task-editor { margin-left: 0; }
       .editor-grid { grid-template-columns: 1fr; }
       .week-mini-bar { display: none; }
+      .game-strip { flex-direction: column; align-items: stretch; gap: 10px; }
+      .game-stats-right { justify-content: space-between; flex-wrap: wrap; }
+      .reward-form { grid-template-columns: 1fr; }
+      .badges-grid { grid-template-columns: 1fr; }
+      .focus-modal { padding: 22px 18px; }
+      .task-focus-btn { opacity: 0.72; width: 38px; height: 38px; margin-top: 3px; }
+      .day-celebrate-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Gamification & Dopamine Layer */
+    .game-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--divider);
+    }
+    .game-level-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+    .lvl-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 7px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-soft);
+      border: 1px solid rgba(234, 179, 8, 0.28);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .lvl-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .lvl-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    .lvl-rank {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lvl-xp {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .xp-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-inset);
+      overflow: hidden;
+      border: 1px solid var(--divider);
+    }
+    .xp-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--combo), var(--gold));
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 280ms var(--ease);
+    }
+    .game-stats-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+    .g-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1px;
+    }
+    .g-stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .g-stat-val {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .g-stat-val.gold { color: var(--gold); }
+    .g-stat-val.combo { color: var(--combo); }
+    .g-stat-btn {
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      margin: -4px -6px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      transition: background 140ms var(--ease);
+    }
+    .g-stat-btn:hover { background: var(--surface-hover); }
+    .g-stat.is-active .g-stat-val.combo {
+      animation: comboPop 260ms var(--ease);
+    }
+    @keyframes comboPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    .tool-btn.sound-off { color: var(--muted); opacity: 0.72; }
+    .task-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      margin-top: 6px;
+      margin-right: 4px;
+    }
+    .task-actions .task-edit-btn {
+      margin-top: 0;
+      margin-right: 0;
+    }
+    .task-focus-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity 140ms var(--ease), color 140ms var(--ease), background 140ms var(--ease);
+    }
+    .task-row:hover .task-focus-btn,
+    .task-row:focus-within .task-focus-btn,
+    .task-item.editing .task-focus-btn,
+    .task-focus-btn.has-bonus {
+      opacity: 1;
+    }
+    .task-focus-btn:hover {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .task-focus-btn.has-bonus {
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    /* Running Focus Indicator in Toolbar */
+    .jump-link.focus-btn {
+      color: var(--gold);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .jump-link.focus-btn.running {
+      color: var(--combo);
+    }
+
+    /* Floating XP & Spark FX */
+    #fxLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      overflow: hidden;
+    }
+    .xp-float {
+      position: fixed;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      font-variant-numeric: tabular-nums;
+      transform: translate(-50%, 0);
+      animation: xpRise 900ms var(--ease) forwards;
+    }
+    .xp-float.combo { color: var(--combo); font-size: 13px; }
+    @keyframes xpRise {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.92); }
+      18% { opacity: 1; transform: translate(-50%, -8px) scale(1.04); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(0.98); }
+    }
+    .spark {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--gold);
+      transform: translate(-50%, -50%);
+      animation: sparkOut 420ms var(--ease) forwards;
+    }
+    .spark.green { background: var(--done); }
+    @keyframes sparkOut {
+      0% { opacity: 1; transform: translate(-50%, -50%) translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.25); }
+    }
+
+    .day-block.just-cleared {
+      animation: dayClearFlash 900ms var(--ease);
+    }
+    @keyframes dayClearFlash {
+      0% { box-shadow: inset 0 0 0 1px rgba(234, 179, 8, 0.65); background: rgba(234, 179, 8, 0.06); }
+      100% { box-shadow: inset 0 0 0 1px rgba(234, 179, 8, 0); background: transparent; }
+    }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      width: min(92vw, 420px);
+    }
+    .game-toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #1a1e25;
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      border-radius: var(--radius);
+      color: var(--text);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+      width: 100%;
+      animation: toastIn 260ms var(--ease);
+    }
+    .game-toast.out {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .toast-body { flex: 1; min-width: 0; }
+    .toast-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .toast-sub { font-size: 12px; color: var(--text-2); margin-top: 1px; }
+    .toast-bonus { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--gold); white-space: nowrap; }
+
+    /* Focus Timer Modal */
+    .game-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 13, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .game-overlay.open { display: flex; }
+    .focus-modal {
+      width: min(100%, 440px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 26px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      animation: toastIn 220ms var(--ease);
+    }
+    .focus-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .focus-kicker {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .focus-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.38;
+    }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      transition: background 140ms var(--ease), color 140ms var(--ease);
+    }
+    .modal-close:hover { background: var(--surface-hover); color: var(--text); }
+
+    .focus-presets {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .preset-btn {
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-inset);
+      color: var(--text-2);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 140ms var(--ease), color 140ms var(--ease), background 140ms var(--ease);
+    }
+    .preset-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .preset-btn.active {
+      background: var(--gold-soft);
+      border-color: rgba(234, 179, 8, 0.4);
+      color: var(--gold);
+    }
+
+    .focus-ring-wrap {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 4px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .focus-ring-svg {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+    .ring-bg { fill: none; stroke: var(--surface-inset); stroke-width: 7; }
+    .ring-fg {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 250ms linear, stroke 200ms var(--ease);
+    }
+    .ring-fg.done { stroke: var(--done); }
+    .focus-time-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      z-index: 1;
+    }
+    .focus-clock {
+      font-family: var(--font-mono);
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .focus-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .focus-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-gold {
+      height: 40px;
+      padding: 0 18px;
+      border: 1px solid rgba(234, 179, 8, 0.5);
+      border-radius: var(--radius-sm);
+      background: var(--gold);
+      color: #111317;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 140ms var(--ease), transform 120ms var(--ease);
+    }
+    .btn-gold:hover { opacity: 0.92; }
+    .btn-gold:active { transform: scale(0.98); }
+    .btn-gold:disabled { opacity: 0.4; cursor: default; }
+
+    .focus-custom-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .focus-custom-row input {
+      width: 68px;
+      height: 32px;
+      padding: 0 8px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    /* End-of-day Celebration Modal */
+    .day-celebrate-card {
+      width: min(100%, 420px);
+      background: var(--surface);
+      border: 1px solid rgba(234, 179, 8, 0.42);
+      border-radius: 14px;
+      padding: 28px 24px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      animation: toastIn 260ms var(--ease);
+    }
+    .celebrate-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--done);
+    }
+    .celebrate-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .celebrate-sub {
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+    .day-celebrate-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 14px 0;
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+    }
+    .cel-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cel-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .cel-val.green { color: var(--done); }
+    .cel-label { font-size: 11px; color: var(--muted); }
+    .celebrate-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Rewards & Badges Tab */
+    .rewards-overview {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .rewards-balance {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .balance-num {
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .balance-unit { font-size: 13px; color: var(--text-2); }
+    .rewards-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+    .rewards-meta-right strong {
+      font-family: var(--font-mono);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reward-form {
+      display: grid;
+      grid-template-columns: 1.5fr 0.65fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .reward-form input {
+      height: 40px;
+      padding: 0 12px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .reward-form input:focus {
+      outline: none;
+      border-color: var(--border-strong);
+    }
+    .reward-form input.cost-input { font-family: var(--font-mono); }
+    .reward-err {
+      font-size: 12px;
+      color: var(--danger);
+      min-height: 16px;
+      margin-bottom: 8px;
+    }
+
+    .reward-list {
+      border-top: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+    }
+    .reward-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .reward-info { flex: 1; min-width: 0; }
+    .reward-title { font-size: 14px; font-weight: 600; color: var(--text); }
+    .reward-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .reward-prog-bar {
+      height: 3px;
+      width: 140px;
+      max-width: 100%;
+      background: var(--surface-inset);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .reward-prog-fill {
+      height: 100%;
+      background: var(--gold);
+      transform-origin: left center;
+    }
+    .reward-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .reward-cost {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+    .reward-cost.locked { color: var(--muted); }
+    .reward-del {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reward-del:hover { color: var(--danger); background: var(--surface-hover); }
+
+    .claim-list {
+      margin-top: 10px;
+      border-top: 1px solid var(--divider);
+    }
+    .claim-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--divider);
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    .claim-left { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
+    .claim-name { color: var(--text); font-weight: 500; }
+    .claim-date { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .badge-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 160ms var(--ease);
+    }
+    .badge-card.unlocked {
+      border-color: rgba(234, 179, 8, 0.36);
+      background: linear-gradient(180deg, rgba(234, 179, 8, 0.055), var(--surface));
+    }
+    .badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .badge-card.unlocked .badge-icon {
+      background: var(--gold-soft);
+      border-color: rgba(234, 179, 8, 0.35);
+      color: var(--gold);
+    }
+    .badge-body { flex: 1; min-width: 0; }
+    .badge-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+    .badge-card.unlocked .badge-title { color: var(--text); }
+    .badge-bonus {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-card.unlocked .badge-bonus { color: var(--gold); }
+    .badge-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .badge-prog-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .badge-prog-bar {
+      flex: 1;
+      height: 3px;
+      background: var(--surface-inset);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .badge-prog-fill {
+      height: 100%;
+      background: var(--gold);
+      transform-origin: left center;
+    }
+    .badge-card.unlocked .badge-prog-fill { background: var(--done); }
+    .badge-prog-txt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+      #fxLayer { display: none !important; }
     }
 
     @media print {
       html, body { background: #fff; color: #111; padding: 0; font-size: 11pt; }
-      .topbar, .page-tools, .cloud-drawer, .toolbar, .subbar, .active-filter-note, .chevron, .task-edit-btn, .task-editor, .day-overdue-btn, .cal-strip { display: none !important; }
+      .topbar, .page-tools, .cloud-drawer, .toolbar, .subbar, .active-filter-note, .chevron, .task-actions, .task-edit-btn, .task-focus-btn, .task-editor, .day-overdue-btn, .cal-strip, .game-strip, #fxLayer, .toast-stack, .game-overlay { display: none !important; }
       .container { max-width: none; padding: 0; }
       .tab-panel { display: block !important; page-break-after: always; }
       .week-section.collapsed .week-days { display: flex !important; }
@@ -1410,6 +2174,7 @@
         <button type="button" class="nav-btn active" onclick="switchTab('plan', this)">Program</button>
         <button type="button" class="nav-btn" onclick="switchTab('durations', this)">Video Süreleri</button>
         <button type="button" class="nav-btn" onclick="switchTab('advice', this)">Kaynaklar</button>
+        <button type="button" class="nav-btn" id="navRewardsBtn" onclick="switchTab('rewards', this)">Başarım</button>
       </nav>
       <button type="button" class="topbar-action" onclick="window.print()" aria-label="PDF veya Yazdır">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -1433,13 +2198,17 @@
         </div>
       </div>
       <div class="page-tools">
+        <button type="button" class="tool-btn" id="soundToggleBtn" onclick="toggleSound()" aria-pressed="true" title="Ses efektlerini aç veya kapat">
+          <svg id="soundIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="soundBtnLabel">Ses</span>
+        </button>
         <button type="button" class="tool-btn" id="cloudToggleBtn" onclick="toggleCloudDrawer()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
           <span id="cloudBtnLabel">Bulut Eşitleme</span>
         </button>
         <button type="button" class="tool-btn danger" id="resetTriggerBtn" onclick="openResetConfirm()">Sıfırla</button>
         <span class="confirm-inline" id="resetConfirmBox">
-          <span>İşaretleri sıfırla?</span>
+          <span>Her şeyi sıfırla?</span>
           <button type="button" class="confirm-yes" onclick="confirmResetProgress()">Evet</button>
           <button type="button" class="confirm-no" onclick="closeResetConfirm()">Vazgeç</button>
         </span>
@@ -1515,6 +2284,36 @@ create policy "users_manage_own_plan_state"
             </div>
           </div>
         </div>
+        <div class="game-strip" aria-label="Seviye, kombo ve puan durumu">
+          <div class="game-level-wrap">
+            <span class="lvl-badge" id="lvlBadge">S1</span>
+            <div class="lvl-info">
+              <div class="lvl-top">
+                <span class="lvl-rank" id="lvlRank">Başlangıç</span>
+                <span class="lvl-xp" id="lvlXpText">0 / 600 XP</span>
+              </div>
+              <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+            </div>
+          </div>
+          <div class="game-stats-right">
+            <div class="g-stat" id="comboStatBox">
+              <span class="g-stat-label">Kombo</span>
+              <span class="g-stat-val combo" id="comboVal">x1.0</span>
+            </div>
+            <div class="g-stat">
+              <span class="g-stat-label">Puan</span>
+              <button type="button" class="g-stat-btn" onclick="openRewardsTab()" title="Ödül mağazasını aç">
+                <span class="g-stat-val gold" id="coinsVal">0</span>
+              </button>
+            </div>
+            <div class="g-stat">
+              <span class="g-stat-label">Rozet</span>
+              <button type="button" class="g-stat-btn" onclick="openRewardsTab()" title="Rozetleri gör">
+                <span class="g-stat-val" id="badgesCountVal">0 / 28</span>
+              </button>
+            </div>
+          </div>
+        </div>
         <div class="subjects-grid" id="subjectStrip" aria-label="Ders bazlı ilerleme"></div>
         <div class="cal-strip" aria-label="26 günlük hedef takvimi">
           <div class="cal-head">
@@ -1535,6 +2334,11 @@ create policy "users_manage_own_plan_state"
       <div class="toolbar">
         <div class="week-jumps">
           <button type="button" class="jump-link" style="color:var(--text);font-weight:600;" onclick="jumpToToday()">Bugün</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="jump-link focus-btn" id="toolbarFocusBtn" onclick="openFocusModal(null)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span id="toolbarFocusLabel">Odak</span>
+          </button>
           <span aria-hidden="true">·</span>
           <button type="button" class="jump-link" onclick="jumpToWeek(0)">1. Hafta</button>
           <button type="button" class="jump-link" onclick="jumpToWeek(1)">2. Hafta</button>
@@ -1686,7 +2490,118 @@ create policy "users_manage_own_plan_state"
         </div>
       </div>
     </section>
+
+    <!-- TAB 4: REWARDS & BADGES -->
+    <section id="tab-rewards" class="tab-panel">
+      <div class="rewards-overview">
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Harcanabilir ödül puanı</div>
+          <div class="rewards-balance">
+            <span class="balance-num" id="shopBalanceNum">0</span>
+            <span class="balance-unit">puan</span>
+          </div>
+        </div>
+        <div class="rewards-meta-right">
+          <span><strong id="shopLevelVal">Sev. 1</strong> · <span id="shopRankVal">Başlangıç</span></span>
+          <span aria-hidden="true">·</span>
+          <span>Toplam <strong id="shopTotalXp">0</strong> XP</span>
+          <span aria-hidden="true">·</span>
+          <span><strong id="shopFocusSessions">0</strong> odak oturumu</span>
+        </div>
+      </div>
+
+      <div class="data-section">
+        <div class="data-head">
+          <h2>Kişisel Ödül Mağazası</h2>
+          <span>1 saat = 100 XP · 50 puan · kombo &amp; odak ile +%50–100</span>
+        </div>
+        <form class="reward-form" onsubmit="event.preventDefault(); addCustomReward();">
+          <input type="text" id="newRewardTitle" placeholder="Ödül adı (ör. 1 bölüm anime)" aria-label="Ödül adı" maxlength="60" />
+          <input type="number" id="newRewardCost" class="cost-input" placeholder="Puan" aria-label="Puan maliyeti" min="10" max="5000" step="5" />
+          <input type="text" id="newRewardNote" placeholder="Kısa not (isteğe bağlı)" aria-label="Ödül notu" maxlength="80" />
+          <button type="submit" class="btn-gold">Ödül ekle</button>
+        </form>
+        <div class="reward-err" id="rewardErr"></div>
+        <div class="reward-list" id="rewardList"></div>
+
+        <div id="claimLogSection" style="margin-top:22px;">
+          <div class="data-head" style="margin-bottom:8px;">
+            <h2 style="font-size:14.5px;">Harcanan Ödüller</h2>
+            <span>Son kullanımlar · yanlışlıkla aldıysan geri alabilirsin</span>
+          </div>
+          <div class="claim-list" id="claimLogList"></div>
+        </div>
+      </div>
+
+      <div class="data-section">
+        <div class="data-head">
+          <h2>Başarım Rozetleri &amp; Özel Görevler</h2>
+          <span id="badgesSummaryMeta">0 / 28 açıldı</span>
+        </div>
+        <div class="badges-grid" id="badgesGrid"></div>
+      </div>
+    </section>
   </main>
+
+  <!-- Focus Timer Modal -->
+  <div class="game-overlay" id="focusOverlay" role="dialog" aria-modal="true" aria-labelledby="focusTaskTitle" onclick="if(event.target===this) closeFocusModal()">
+    <div class="focus-modal">
+      <div class="focus-head">
+        <div>
+          <div class="focus-kicker" id="focusKicker">Odak oturumu · +%50 bonus</div>
+          <div class="focus-title" id="focusTaskTitle">Serbest odak bloğu</div>
+        </div>
+        <button type="button" class="modal-close" aria-label="Kapat" onclick="closeFocusModal()">×</button>
+      </div>
+      <div class="focus-presets" role="group" aria-label="Süre seçimi">
+        <button type="button" class="preset-btn active" data-preset="25" onclick="selectFocusPreset('25')">25 dk</button>
+        <button type="button" class="preset-btn" data-preset="50" onclick="selectFocusPreset('50')">50 dk</button>
+        <button type="button" class="preset-btn" data-preset="task" id="presetTaskBtn" onclick="selectFocusPreset('task')">Görev</button>
+        <button type="button" class="preset-btn" data-preset="stopwatch" onclick="selectFocusPreset('stopwatch')">Sayaç</button>
+      </div>
+      <div class="focus-ring-wrap">
+        <svg class="focus-ring-svg" width="210" height="210" viewBox="0 0 210 210" aria-hidden="true">
+          <circle class="ring-bg" cx="105" cy="105" r="94" />
+          <circle class="ring-fg" id="focusRingFg" cx="105" cy="105" r="94" stroke-dasharray="590.6" stroke-dashoffset="0" />
+        </svg>
+        <div class="focus-time-center">
+          <div class="focus-clock" id="focusClock">25:00</div>
+          <div class="focus-sub" id="focusSub">hazır</div>
+        </div>
+      </div>
+      <div class="focus-custom-row" id="focusCustomRow">
+        <label for="focusCustomMin">Özel dakika:</label>
+        <input type="number" id="focusCustomMin" min="1" max="240" value="25" onchange="applyCustomFocusMin(this.value)" />
+      </div>
+      <div class="focus-controls">
+        <button type="button" class="btn-gold" id="focusStartBtn" onclick="toggleFocusTimer()">Başlat</button>
+        <button type="button" class="btn-ghost" onclick="resetFocusTimer()">Sıfırla</button>
+        <button type="button" class="btn-primary" id="focusCompleteBtn" onclick="completeFocusSession()">Bitir &amp; Bonus al</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- End-of-day Celebration Modal -->
+  <div class="game-overlay" id="celebrateOverlay" role="dialog" aria-modal="true" aria-labelledby="celebrateTitle" onclick="if(event.target===this) closeCelebrateModal()">
+    <div class="day-celebrate-card">
+      <div class="celebrate-kicker">Gün %100 tamamlandı</div>
+      <div class="celebrate-title" id="celebrateTitle">Harika iş çıkardın!</div>
+      <div class="celebrate-sub" id="celebrateSub">28.12 Pzt bloğunun tamamı kapatıldı.</div>
+      <div class="day-celebrate-stats">
+        <div class="cel-stat"><span class="cel-val" id="celXp">+150</span><span class="cel-label">Bonus XP</span></div>
+        <div class="cel-stat"><span class="cel-val" id="celCoins">+80</span><span class="cel-label">Bonus Puan</span></div>
+        <div class="cel-stat"><span class="cel-val" id="celCombo">x1.5</span><span class="cel-label">Kombo</span></div>
+        <div class="cel-stat"><span class="cel-val green" id="celStreak">1</span><span class="cel-label">Gün seri</span></div>
+      </div>
+      <div class="celebrate-actions">
+        <button type="button" class="btn-gold" id="celNextDayBtn" onclick="celebrateGoNextDay()">Sıradaki güne geç</button>
+        <button type="button" class="btn-ghost" onclick="closeCelebrateModal()">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div id="fxLayer" aria-hidden="true"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -1945,6 +2860,7 @@ create policy "users_manage_own_plan_state"
     ];
 
     const OVERRIDES_KEY = 'yks_program_overrides_v1';
+    const GAME_KEY = 'yks_program_game_v1';
 
     function safeReadJson(key, fallback) {
       try {
@@ -2296,24 +3212,25 @@ create policy "users_manage_own_plan_state"
       planStateTableReady = true;
       showSqlBox(false);
 
-      if (!data && Object.keys(overrides).length > 0) {
+      if (!data && (Object.keys(overrides).length > 0 || hasCustomGameData())) {
         await saveCloudOverrides(true);
       } else if (data && data.overrides && typeof data.overrides === 'object') {
-        overrides = data.overrides;
-        localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
+        applyCloudPayload(data.overrides);
         render();
       }
     }
 
     async function saveCloudOverrides(silent = false) {
       localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
+      localStorage.setItem(GAME_KEY, JSON.stringify(gameState));
       if (!currentUser || !planStateTableReady) return;
       overridesSyncBusy = true;
+      const payload = { ...overrides, __gameState: gameState };
       const { error } = await supabaseClient
         .from('user_plan_state')
         .upsert({
           user_id: currentUser.id,
-          overrides,
+          overrides: payload,
           updated_at: new Date().toISOString()
         }, { onConflict: 'user_id' });
       overridesSyncBusy = false;
@@ -2406,10 +3323,9 @@ create policy "users_manage_own_plan_state"
               .maybeSingle();
             if (error) throw error;
             if (data && data.overrides && typeof data.overrides === 'object') {
-              overrides = data.overrides;
-              localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
+              applyCloudPayload(data.overrides);
               render();
-              setCloudStatus('Taşıma/düzenlemeler diğer cihazdan senkronize edildi.', 'ok');
+              setCloudStatus('Değişiklikler diğer cihazdan senkronize edildi.', 'ok');
             }
           } catch (error) {
             if (!isMissingTableError(error)) {
@@ -2423,9 +3339,15 @@ create policy "users_manage_own_plan_state"
     function switchTab(id, btn) {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tab-' + id).classList.add('active');
+      if (btn) btn.classList.add('active');
+      const panel = document.getElementById('tab-' + id);
+      if (panel) panel.classList.add('active');
+      if (id === 'rewards') renderRewardsAndBadges();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openRewardsTab() {
+      switchTab('rewards', document.getElementById('navRewardsBtn'));
     }
 
     function toggleSubject(key) {
@@ -2667,8 +3589,28 @@ create policy "users_manage_own_plan_state"
       closeResetConfirm();
       checks = {};
       editingTaskId = null;
+      resetFocusTimer();
+      closeFocusModal();
+      closeCelebrateModal();
+      focusState.taskId = null;
+      gameState.comboCount = 0;
+      gameState.comboLastTs = 0;
+      gameState.comboPeak = 1.0;
+      gameState.comboAwarded = {};
+      gameState.focusBonusIds = [];
+      gameState.focusSessions = 0;
+      gameState.focusMinutes = 0;
+      gameState.freeFocusCount = 0;
+      gameState.dayClearAwarded = [];
+      gameState.unlockedBadges = {};
+      gameState.claimLog = [];
+      gameState.nightTaskIds = [];
+      gameState.nightTaskCompleted = false;
+      reconcileGameAwards();
       localStorage.removeItem(STORAGE_KEY);
+      saveGameStateLocal();
       render();
+      saveCloudOverrides(true);
 
       if (currentUser) {
         const { error } = await supabaseClient
@@ -2683,10 +3625,98 @@ create policy "users_manage_own_plan_state"
       }
     }
 
-    async function toggleTask(id) {
-      checks[id] = !checks[id];
+    async function toggleTask(id, opts = {}) {
+      const wasDone = !!checks[id];
+      const nextDone = typeof opts.forceDone === 'boolean' ? opts.forceDone : !wasDone;
+      if (nextDone === wasDone && !opts.fromFocus) return;
+
+      const anchorEl = opts.anchorEl || document.querySelector(`input[onchange="toggleTask('${id}')"]`);
+      const anchorRect = anchorEl ? anchorEl.getBoundingClientRect() : null;
+
+      checks[id] = nextDone;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(checks));
+
+      const taskObj = getEffectiveTaskById(id);
+      const prevLevel = computeGameStats().level;
+
+      let gameChanged = false;
+      if (nextDone && !wasDone) {
+        gameChanged = true;
+        const mult = bumpComboOnComplete();
+        const baseXp = Math.round((taskObj ? taskObj.hrs : 1) * 100);
+        const baseCoins = Math.round((taskObj ? taskObj.hrs : 1) * 50);
+        const comboExtraXp = Math.round(baseXp * (mult - 1));
+        const comboExtraCoins = Math.round(baseCoins * (mult - 1));
+        gameState.comboAwarded[id] = { xp: comboExtraXp, coins: comboExtraCoins };
+
+        const nowHour = new Date().getHours();
+        if (nowHour >= 21 || nowHour < 4) {
+          if (!Array.isArray(gameState.nightTaskIds)) gameState.nightTaskIds = [];
+          if (!gameState.nightTaskIds.includes(id)) gameState.nightTaskIds.push(id);
+          gameState.nightTaskCompleted = true;
+        }
+
+        const focusBonusHit = opts.fromFocus && !gameState.focusBonusIds.includes(id);
+        if (focusBonusHit) {
+          gameState.focusBonusIds.push(id);
+        }
+        const totalXpGain = baseXp + comboExtraXp + (focusBonusHit ? Math.round(baseXp * 0.5) : 0);
+        const totalCoinGain = baseCoins + comboExtraCoins + (focusBonusHit ? Math.round(baseCoins * 0.5) : 0);
+
+        if (!opts.silentFx) {
+          playCheckSound(mult);
+          spawnCheckboxFx(anchorRect, totalXpGain, totalCoinGain, mult, focusBonusHit);
+        }
+      } else if (!nextDone && wasDone) {
+        gameChanged = true;
+        if (gameState.comboAwarded[id]) {
+          delete gameState.comboAwarded[id];
+        }
+        if (Array.isArray(gameState.nightTaskIds)) {
+          gameState.nightTaskIds = gameState.nightTaskIds.filter(tid => tid !== id);
+          gameState.nightTaskCompleted = gameState.nightTaskIds.length > 0;
+        }
+        if (gameState.comboCount > 0) {
+          gameState.comboCount = Math.max(0, gameState.comboCount - 1);
+        }
+        const anyChecked = Object.values(checks).some(Boolean);
+        if (!anyChecked) {
+          gameState.comboCount = 0;
+          gameState.comboLastTs = 0;
+          gameState.comboPeak = 1.0;
+        }
+        reconcileGameAwards();
+        playUncheckSound();
+      } else if (opts.fromFocus && nextDone && !gameState.focusBonusIds.includes(id)) {
+        gameChanged = true;
+        gameState.focusBonusIds.push(id);
+      }
+
+      if (gameChanged) {
+        saveGameStateLocal();
+      }
+
+      const dayClearedInfo = nextDone ? checkDayClearCelebration(id) : null;
+      const newBadges = nextDone ? checkAndUnlockBadges() : [];
+
       render();
+
+      const afterStats = computeGameStats();
+      if (nextDone && afterStats.level > prevLevel) {
+        playLevelUpSound();
+        showToast('Seviye atladın! Sev. ' + afterStats.level, afterStats.rank + ' rütbesine yükseldin', 'XP +' + afterStats.totalXp, 'level');
+      }
+      newBadges.forEach(b => {
+        playBadgeSound();
+        showToast('Rozet açıldı: ' + b.title, b.desc, '+' + b.bonusCoins + ' puan', 'badge');
+      });
+      if (dayClearedInfo) {
+        setTimeout(() => openCelebrateModal(dayClearedInfo), 260);
+      }
+
+      if (gameChanged || newBadges.length > 0 || dayClearedInfo) {
+        saveCloudOverrides(true);
+      }
 
       if (currentUser) {
         syncBusy = true;
@@ -2834,6 +3864,7 @@ create policy "users_manage_own_plan_state"
       const checkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
       const chevSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
       const editSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+      const playSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
 
       const html = effPlan.map((week, wIdx) => {
         let weekTotalHrs = 0;
@@ -2916,6 +3947,8 @@ create policy "users_manage_own_plan_state"
                 </div>`;
             }
 
+            const hasFocusBonus = gameState.focusBonusIds.includes(t.id);
+            if (hasFocusBonus) metaParts.push(`<span style="color:var(--gold)">+%50 odak</span>`);
             return `
               <div class="task-item ${isEditing ? 'editing' : ''}">
                 <div class="task-row">
@@ -2928,7 +3961,10 @@ create policy "users_manage_own_plan_state"
                     </span>
                     <span class="task-hrs">${formatHours(t.hrs)}s</span>
                   </label>
-                  <button type="button" class="task-edit-btn" title="Taşı veya düzenle" aria-label="Görevi taşı veya düzenle" onclick="openTaskEditor('${t.id}', event)">${editSvg}</button>
+                  <div class="task-actions">
+                    <button type="button" class="task-focus-btn ${hasFocusBonus ? 'has-bonus' : ''}" title="Odak sayacını başlat (+%50 bonus)" aria-label="Odak sayacını başlat" onclick="openFocusModal('${t.id}', event)">${playSvg}</button>
+                    <button type="button" class="task-edit-btn" title="Taşı veya düzenle" aria-label="Görevi taşı veya düzenle" onclick="openTaskEditor('${t.id}', event)">${editSvg}</button>
+                  </div>
                 </div>
                 ${editorHtml}
               </div>`;
@@ -3006,9 +4042,1042 @@ create policy "users_manage_own_plan_state"
       }
 
       updateCollapseLabel();
+      renderGameStrip();
+      renderRewardsAndBadges();
     }
 
+    // ──────────────────────────────────────────────────────────────────
+    // GAMIFICATION & DOPAMINE ENGINE
+    // ──────────────────────────────────────────────────────────────────
+    const REWARDS_VERSION = 3;
+    const DEFAULT_REWARDS = [
+      { id: 'rw_break', title: '10 dk ekransız mola', cost: 40, note: 'Esne, su iç, telefona bakmadan dön', createdAt: 1 },
+      { id: 'rw_music', title: '15 dk müzik / edit molası', cost: 55, note: 'Kulaklık tak, kafa sıfırla', createdAt: 2 },
+      { id: 'rw_coffee', title: 'Çay / kahve + atıştırmalık', cost: 70, note: 'Blok arası küçük keyif', createdAt: 3 },
+      { id: 'rw_game', title: '30 dk oyun', cost: 110, note: 'Gün sonu temiz kafa molası', createdAt: 4 },
+      { id: 'rw_anime1', title: '1 bölüm anime', cost: 150, note: 'Sağlam blok sonrası 24 dk', createdAt: 5 },
+      { id: 'rw_game60', title: '1 saat oyun veya YouTube', cost: 260, note: '4+ saatlik temiz gün sonrası', createdAt: 6 },
+      { id: 'rw_anime2', title: '2 bölüm arka arkaya anime', cost: 280, note: 'Kamp veya deneme analizi sonrası', createdAt: 7 },
+      { id: 'rw_anime3', title: '3 bölüm anime maratonu', cost: 400, note: 'Zor bir günü eksiksiz kapatınca', createdAt: 8 },
+      { id: 'rw_camp', title: '1 anime filmi', cost: 550, note: 'Hafta sonu kampını %100 kapatınca', createdAt: 9 }
+    ];
+
+    const RANK_LEVELS = [
+      { level: 1, minXp: 0, rank: 'Başlangıç' },
+      { level: 2, minXp: 700, rank: 'Isınma' },
+      { level: 3, minXp: 1800, rank: 'Düzenli' },
+      { level: 4, minXp: 3200, rank: 'Odak Çırağı' },
+      { level: 5, minXp: 5000, rank: 'Sistem Ustası' },
+      { level: 6, minXp: 7200, rank: 'Ritim Avcısı' },
+      { level: 7, minXp: 9800, rank: 'Kampçı' },
+      { level: 8, minXp: 12800, rank: 'Deneme Fatihi' },
+      { level: 9, minXp: 16200, rank: 'Son Düzlük' },
+      { level: 10, minXp: 20000, rank: 'YKS Efsanesi' }
+    ];
+
+    const FIZ_11_IDS = ['v3_ie_1', 'v3_1_1', 'v3_5_1', 'v3_7_2', 'v3_8_3', 'v3_11_1', 'v3_14_1', 'v3_16_2', 'v3_20_1'];
+    const KIM_FERRUM_IDS = ['v3_4_1', 'v3_7_3', 'v3_9_3', 'v3_15_2', 'v3_18_1'];
+    const TUREV_IDS = ['v3_7_1', 'v3_8_1', 'v3_13_1', 'v3_15_3', 'v3_18_2'];
+    const INTEGRAL_IDS = ['v3_20_2', 'v3_22_2', 'v3_23_3', 'v3_25_2'];
+    const BIO_SYS_IDS = ['v3_4_3', 'v3_7_4', 'v3_8_5', 'v3_9_4', 'v3_13_2', 'v3_15_4', 'v3_16_4', 'v3_19_2', 'v3_21_2'];
+    const GEO_IDS = ['v3_6_3', 'v3_13_3', 'v3_8_6', 'v3_19_3', 'v3_22_4', 'v3_26_3'];
+    const EXAM_ALL_IDS = ['v3_9_1', 'v3_16_1', 'v3_23_1'];
+
+    const BADGE_DEFS = [
+      {
+        id: 'first_spark', title: 'İlk Kıvılcım', desc: 'İlk görevini tamamla.', bonusXp: 80, bonusCoins: 40, icon: 'spark',
+        eval: (ctx) => ({ cur: ctx.doneCnt > 0 ? 1 : 0, max: 1 })
+      },
+      {
+        id: 'blocks_5', title: 'Isınma Turu', desc: 'Toplam 5 çalışma bloğunu kapat.', bonusXp: 100, bonusCoins: 50, icon: 'target',
+        eval: (ctx) => ({ cur: Math.min(5, ctx.doneCnt), max: 5 })
+      },
+      {
+        id: 'blocks_20', title: 'Ritim Tuttu', desc: 'Toplam 20 çalışma bloğunu kapat.', bonusXp: 200, bonusCoins: 100, icon: 'flame',
+        eval: (ctx) => ({ cur: Math.min(20, ctx.doneCnt), max: 20 })
+      },
+      {
+        id: 'blocks_50', title: 'Yarı Yolu Aştın', desc: 'Toplam 50 çalışma bloğunu tamamla.', bonusXp: 350, bonusCoins: 175, icon: 'award',
+        eval: (ctx) => ({ cur: Math.min(50, ctx.doneCnt), max: 50 })
+      },
+      {
+        id: 'hours_10', title: '10 Saat Barajı', desc: 'İlk 10 saatlik çalışmayı bitir.', bonusXp: 120, bonusCoins: 60, icon: 'clock',
+        eval: (ctx) => ({ cur: Math.min(10, Math.floor(ctx.doneHrs)), max: 10 })
+      },
+      {
+        id: 'hours_50', title: '50 Saat Barajı', desc: '50 saatlik sağlam çalışma biriktir.', bonusXp: 300, bonusCoins: 150, icon: 'clock',
+        eval: (ctx) => ({ cur: Math.min(50, Math.floor(ctx.doneHrs)), max: 50 })
+      },
+      {
+        id: 'hours_100', title: '100 Saat Kulübü', desc: '100 saati devirip zirveye yaklaş.', bonusXp: 500, bonusCoins: 250, icon: 'trophy',
+        eval: (ctx) => ({ cur: Math.min(100, Math.floor(ctx.doneHrs)), max: 100 })
+      },
+      {
+        id: 'limit_open', title: 'Limit Açılışı', desc: 'İlk günlerin Limit bloklarını bitir.', bonusXp: 120, bonusCoins: 60, icon: 'target',
+        eval: () => {
+          const ids = ['v3_4_2', 'v3_5_2'];
+          return { cur: ids.filter(id => checks[id]).length, max: ids.length };
+        }
+      },
+      {
+        id: 'energy_master', title: 'İş ve Enerji Fatihi', desc: 'İş ve Enerji video + 345 bloklarını kapat.', bonusXp: 160, bonusCoins: 80, icon: 'bolt',
+        eval: () => {
+          const ids = ['v3_ie_1', 'v3_ie_2'];
+          return { cur: ids.filter(id => checks[id]).length, max: ids.length };
+        }
+      },
+      {
+        id: 'momentum_hero', title: 'Momentum Kırıcı', desc: 'İtme ve Momentum video + 345 bitir.', bonusXp: 160, bonusCoins: 80, icon: 'bolt',
+        eval: () => {
+          const ids = ['v3_1_1', 'v3_2_2'];
+          return { cur: ids.filter(id => checks[id]).length, max: ids.length };
+        }
+      },
+      {
+        id: 'turev_crush', title: 'Türev Canavarı', desc: 'Tüm Türev bloklarını tamamla.', bonusXp: 300, bonusCoins: 150, icon: 'target',
+        eval: () => ({ cur: TUREV_IDS.filter(id => checks[id]).length, max: TUREV_IDS.length })
+      },
+      {
+        id: 'integral_start', title: 'İntegral Avcısı', desc: 'Tüm İntegral bloklarını tamamla.', bonusXp: 300, bonusCoins: 150, icon: 'layers',
+        eval: () => ({ cur: INTEGRAL_IDS.filter(id => checks[id]).length, max: INTEGRAL_IDS.length })
+      },
+      {
+        id: 'bio_systems', title: 'Sistemler Ustası', desc: 'Paraf tüm sistem konularını bitir.', bonusXp: 350, bonusCoins: 175, icon: 'award',
+        eval: () => ({ cur: BIO_SYS_IDS.filter(id => checks[id]).length, max: BIO_SYS_IDS.length })
+      },
+      {
+        id: 'geo_hunter', title: 'Geo Avcısı', desc: 'Geo branş ve konu bloklarını kapat.', bonusXp: 250, bonusCoins: 125, icon: 'target',
+        eval: () => ({ cur: GEO_IDS.filter(id => checks[id]).length, max: GEO_IDS.length })
+      },
+      {
+        id: 'focus_start', title: 'Odak Çırağı', desc: 'İlk odak sayacı oturumunu tamamla.', bonusXp: 120, bonusCoins: 60, icon: 'clock',
+        eval: () => ({ cur: Math.min(1, gameState.focusSessions || 0), max: 1 })
+      },
+      {
+        id: 'focus_120', title: 'Derin Odak (120 dk)', desc: 'Odak sayacıyla toplam 120 dk çalış.', bonusXp: 260, bonusCoins: 130, icon: 'clock',
+        eval: () => ({ cur: Math.min(120, gameState.focusMinutes || 0), max: 120 })
+      },
+      {
+        id: 'combo_king', title: 'Kombo Ustası', desc: 'x2.0 kombo çarpanına ulaş.', bonusXp: 180, bonusCoins: 90, icon: 'flame',
+        eval: () => ({ cur: (gameState.comboPeak || 1) >= 2.0 ? 1 : 0, max: 1 })
+      },
+      {
+        id: 'night_owl', title: 'Gece Kuşu', desc: '21:00 sonrası bir görevi tamamla.', bonusXp: 120, bonusCoins: 60, icon: 'moon',
+        eval: () => ({ cur: gameState.nightTaskCompleted ? 1 : 0, max: 1 })
+      },
+      {
+        id: 'camp_hero', title: 'Yılbaşı Kampı', desc: '01–03 Ocak günlerinin tamamını %100 bitir.', bonusXp: 350, bonusCoins: 180, icon: 'award',
+        eval: (ctx) => {
+          const campIsos = ['2027-01-01', '2027-01-02', '2027-01-03'];
+          const cur = campIsos.filter(iso => {
+            const d = ctx.dayEntries.find(x => x.iso === iso);
+            return d && d.totalCnt > 0 && d.doneCnt === d.totalCnt;
+          }).length;
+          return { cur, max: 3 };
+        }
+      },
+      {
+        id: 'exam_batch', title: "8'li Analiz Ustası", desc: '03.01 toplu deneme analizini (1–8) kapat.', bonusXp: 200, bonusCoins: 100, icon: 'layers',
+        eval: () => ({ cur: checks['v3_9_1'] ? 1 : 0, max: 1 })
+      },
+      {
+        id: 'all_exams', title: '16 Deneme Fatihi', desc: 'Üç toplu deneme analiz gününü de bitir.', bonusXp: 350, bonusCoins: 175, icon: 'layers',
+        eval: () => ({ cur: EXAM_ALL_IDS.filter(id => checks[id]).length, max: EXAM_ALL_IDS.length })
+      },
+      {
+        id: 'streak_3', title: '3 Gün Seri', desc: 'Üst üste 3 gün en az bir blok tamamla.', bonusXp: 150, bonusCoins: 75, icon: 'flame',
+        eval: (ctx) => ({ cur: Math.min(3, ctx.bestStreak), max: 3 })
+      },
+      {
+        id: 'streak_7', title: '7 Gün Seri', desc: 'Bir hafta boyunca seriyi koparma.', bonusXp: 300, bonusCoins: 150, icon: 'flame',
+        eval: (ctx) => ({ cur: Math.min(7, ctx.bestStreak), max: 7 })
+      },
+      {
+        id: 'streak_14', title: '14 Gün Seri', desc: 'İki hafta aralıksız devam et.', bonusXp: 500, bonusCoins: 250, icon: 'flame',
+        eval: (ctx) => ({ cur: Math.min(14, ctx.bestStreak), max: 14 })
+      },
+      {
+        id: 'fiz_11', title: 'Fizik 11 Videoları Tam', desc: 'Özcan Aykın 11. sınıf tüm video blokları.', bonusXp: 400, bonusCoins: 200, icon: 'bolt',
+        eval: () => ({ cur: FIZ_11_IDS.filter(id => checks[id]).length, max: FIZ_11_IDS.length })
+      },
+      {
+        id: 'kim_ferrum', title: 'Ferrum AYT Kimya Tam', desc: 'Tüm Ferrum 11. sınıf video blokları.', bonusXp: 300, bonusCoins: 150, icon: 'award',
+        eval: () => ({ cur: KIM_FERRUM_IDS.filter(id => checks[id]).length, max: KIM_FERRUM_IDS.length })
+      },
+      {
+        id: 'reward_buyer', title: 'Kendini Ödüllendir', desc: 'İlk kişisel ödülünü puanla aç.', bonusXp: 100, bonusCoins: 50, icon: 'gift',
+        eval: () => ({ cur: Math.min(1, (gameState.claimLog || []).length), max: 1 })
+      },
+      {
+        id: 'legend_26', title: '26 Gün Efsanesi', desc: '126 saatlik tüm programı %100 tamamla.', bonusXp: 1000, bonusCoins: 500, icon: 'trophy',
+        eval: (ctx) => ({ cur: ctx.doneCnt, max: ctx.totalCnt })
+      }
+    ];
+
+    function defaultGameState() {
+      return {
+        soundEnabled: true,
+        comboCount: 0,
+        comboLastTs: 0,
+        comboPeak: 1.0,
+        comboAwarded: {},
+        focusBonusIds: [],
+        focusSessions: 0,
+        focusMinutes: 0,
+        freeFocusCount: 0,
+        dayClearAwarded: [],
+        unlockedBadges: {},
+        rewardsVersion: REWARDS_VERSION,
+        rewards: DEFAULT_REWARDS.map(r => ({ ...r })),
+        claimLog: [],
+        nightTaskIds: [],
+        nightTaskCompleted: false
+      };
+    }
+
+    function migrateRewardsIfNeeded(raw) {
+      if (!Array.isArray(raw.rewards)) return DEFAULT_REWARDS.map(r => ({ ...r }));
+      if ((raw.rewardsVersion || 1) >= REWARDS_VERSION) return raw.rewards;
+      const oldDefaultIds = new Set([
+        'rw_game', 'rw_series', 'rw_coffee', 'rw_free',
+        'rw_reels', 'rw_music', 'rw_anime1', 'rw_food',
+        'rw_game60', 'rw_anime2', 'rw_sleep', 'rw_camp'
+      ]);
+      const customOnly = raw.rewards.filter(r => !oldDefaultIds.has(r.id));
+      return [...customOnly, ...DEFAULT_REWARDS.map(r => ({ ...r }))];
+    }
+
+    function normalizeGameState(raw) {
+      const base = defaultGameState();
+      if (!raw || typeof raw !== 'object') return base;
+      const nightTaskIds = Array.isArray(raw.nightTaskIds) ? raw.nightTaskIds : [];
+      return {
+        soundEnabled: typeof raw.soundEnabled === 'boolean' ? raw.soundEnabled : true,
+        comboCount: Number.isFinite(raw.comboCount) ? raw.comboCount : 0,
+        comboLastTs: Number.isFinite(raw.comboLastTs) ? raw.comboLastTs : 0,
+        comboPeak: Number.isFinite(raw.comboPeak) ? raw.comboPeak : 1.0,
+        comboAwarded: raw.comboAwarded && typeof raw.comboAwarded === 'object' ? raw.comboAwarded : {},
+        focusBonusIds: Array.isArray(raw.focusBonusIds) ? raw.focusBonusIds : [],
+        focusSessions: Number.isFinite(raw.focusSessions) ? raw.focusSessions : 0,
+        focusMinutes: Number.isFinite(raw.focusMinutes) ? raw.focusMinutes : 0,
+        freeFocusCount: Number.isFinite(raw.freeFocusCount) ? raw.freeFocusCount : 0,
+        dayClearAwarded: Array.isArray(raw.dayClearAwarded) ? raw.dayClearAwarded : [],
+        unlockedBadges: raw.unlockedBadges && typeof raw.unlockedBadges === 'object' ? raw.unlockedBadges : {},
+        rewardsVersion: REWARDS_VERSION,
+        rewards: migrateRewardsIfNeeded(raw),
+        claimLog: Array.isArray(raw.claimLog) ? raw.claimLog : [],
+        nightTaskIds,
+        nightTaskCompleted: nightTaskIds.length > 0 || !!raw.nightTaskCompleted
+      };
+    }
+
+    let gameState = normalizeGameState(safeReadJson(GAME_KEY, null));
+    reconcileGameAwards();
+    saveGameStateLocal();
+
+    function saveGameStateLocal() {
+      try {
+        localStorage.setItem(GAME_KEY, JSON.stringify(gameState));
+      } catch {}
+    }
+
+    function hasCustomGameData() {
+      return (gameState.focusSessions || 0) > 0
+        || (gameState.claimLog || []).length > 0
+        || Object.keys(gameState.unlockedBadges || {}).length > 0
+        || (gameState.dayClearAwarded || []).length > 0;
+    }
+
+    function applyCloudPayload(rawOverrides) {
+      const copy = { ...rawOverrides };
+      if (copy.__gameState && typeof copy.__gameState === 'object') {
+        gameState = normalizeGameState(copy.__gameState);
+        saveGameStateLocal();
+        updateSoundButton();
+        delete copy.__gameState;
+      }
+      overrides = copy;
+      localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
+    }
+
+    function getEffectiveTaskById(id) {
+      const eff = buildEffectivePlan();
+      for (const w of eff) {
+        for (const d of w.days) {
+          for (const t of d.tasks) {
+            if (t.id === id) return { ...t, dayIso: d.iso, dayDate: d.date, weekIdx: w.weekIdx };
+          }
+        }
+      }
+      return null;
+    }
+
+    const COMBO_WINDOW_MS = 60 * 60 * 1000;
+    function getActiveComboMult() {
+      if (!gameState.comboCount || !gameState.comboLastTs) return 1.0;
+      if (Date.now() - gameState.comboLastTs > COMBO_WINDOW_MS) return 1.0;
+      return Math.min(2.0, Math.round((1.0 + Math.max(0, gameState.comboCount - 1) * 0.25) * 100) / 100);
+    }
+
+    function bumpComboOnComplete() {
+      const now = Date.now();
+      if (gameState.comboLastTs && now - gameState.comboLastTs <= COMBO_WINDOW_MS) {
+        gameState.comboCount = (gameState.comboCount || 0) + 1;
+      } else {
+        gameState.comboCount = 1;
+      }
+      gameState.comboLastTs = now;
+      const mult = getActiveComboMult();
+      if (mult > (gameState.comboPeak || 1.0)) gameState.comboPeak = mult;
+      const box = document.getElementById('comboStatBox');
+      if (box) {
+        box.classList.remove('is-active');
+        void box.offsetWidth;
+        box.classList.add('is-active');
+      }
+      return mult;
+    }
+
+    function computeBestStreak(dayEntries) {
+      let best = 0, run = 0;
+      for (const d of dayEntries) {
+        if (d.doneCnt > 0) {
+          run++;
+          if (run > best) best = run;
+        } else {
+          run = 0;
+        }
+      }
+      return best;
+    }
+
+    function computeGameContext() {
+      const effPlan = buildEffectivePlan();
+      const todayInfo = getTodayInfo();
+      const calData = computeCalendarAndStreak(effPlan, todayInfo);
+      let doneCnt = 0, totalCnt = 0, doneHrs = 0;
+      effPlan.forEach(w => w.days.forEach(d => d.tasks.forEach(t => {
+        totalCnt++;
+        if (checks[t.id]) { doneCnt++; doneHrs += t.hrs; }
+      })));
+      const bestStreak = Math.max(calData.currentStreak, computeBestStreak(calData.dayEntries));
+      return { effPlan, todayInfo, calData, dayEntries: calData.dayEntries, doneCnt, totalCnt, doneHrs, bestStreak };
+    }
+
+    function reconcileGameAwards() {
+      if (!gameState) return;
+      const ctx = computeGameContext();
+      // Roll back day-clear bonus if day is no longer 100% completed
+      gameState.dayClearAwarded = (gameState.dayClearAwarded || []).filter(iso => {
+        const entry = ctx.dayEntries.find(d => d.iso === iso);
+        return entry && entry.totalCnt > 0 && entry.doneCnt === entry.totalCnt;
+      });
+      // Roll back badges whose condition is no longer satisfied
+      if (gameState.unlockedBadges && typeof gameState.unlockedBadges === 'object') {
+        Object.keys(gameState.unlockedBadges).forEach(bid => {
+          const def = BADGE_DEFS.find(b => b.id === bid);
+          if (!def) { delete gameState.unlockedBadges[bid]; return; }
+          const prog = def.eval(ctx);
+          if (prog.cur < prog.max) {
+            delete gameState.unlockedBadges[bid];
+          }
+        });
+      }
+      // Clean orphan comboAwarded entries for unchecked tasks
+      if (gameState.comboAwarded && typeof gameState.comboAwarded === 'object') {
+        Object.keys(gameState.comboAwarded).forEach(tid => {
+          if (!checks[tid]) delete gameState.comboAwarded[tid];
+        });
+      }
+      if (ctx.doneCnt === 0) {
+        gameState.nightTaskIds = [];
+        gameState.nightTaskCompleted = false;
+      }
+    }
+
+    function computeGameStats() {
+      const effPlan = buildEffectivePlan();
+      let taskXp = 0, taskCoins = 0, comboXp = 0, comboCoins = 0, focusXp = 0, focusCoins = 0;
+      effPlan.forEach(w => w.days.forEach(d => d.tasks.forEach(t => {
+        if (!checks[t.id]) return;
+        const bXp = Math.round(t.hrs * 100);
+        const bCoins = Math.round(t.hrs * 50);
+        taskXp += bXp;
+        taskCoins += bCoins;
+        const ca = gameState.comboAwarded[t.id];
+        if (ca) {
+          comboXp += ca.xp || 0;
+          comboCoins += ca.coins || 0;
+        }
+        if (gameState.focusBonusIds.includes(t.id)) {
+          focusXp += Math.round(bXp * 0.5);
+          focusCoins += Math.round(bCoins * 0.5);
+        }
+      })));
+      const freeXp = (gameState.freeFocusCount || 0) * 40;
+      const freeCoins = (gameState.freeFocusCount || 0) * 20;
+      const dayClearXp = (gameState.dayClearAwarded || []).length * 150;
+      const dayClearCoins = (gameState.dayClearAwarded || []).length * 80;
+
+      let badgeXp = 0, badgeCoins = 0;
+      BADGE_DEFS.forEach(b => {
+        if (gameState.unlockedBadges[b.id]) {
+          badgeXp += b.bonusXp;
+          badgeCoins += b.bonusCoins;
+        }
+      });
+
+      const totalXp = taskXp + comboXp + focusXp + freeXp + dayClearXp + badgeXp;
+      const earnedCoins = taskCoins + comboCoins + focusCoins + freeCoins + dayClearCoins + badgeCoins;
+      const spentCoins = (gameState.claimLog || []).reduce((sum, c) => sum + (c.cost || 0), 0);
+      const coins = Math.max(0, earnedCoins - spentCoins);
+
+      let curRank = RANK_LEVELS[0];
+      let nextRank = RANK_LEVELS[1];
+      for (let i = 0; i < RANK_LEVELS.length; i++) {
+        if (totalXp >= RANK_LEVELS[i].minXp) {
+          curRank = RANK_LEVELS[i];
+          nextRank = RANK_LEVELS[i + 1] || null;
+        }
+      }
+      const xpRatio = nextRank
+        ? Math.min(1, Math.max(0, (totalXp - curRank.minXp) / (nextRank.minXp - curRank.minXp)))
+        : 1;
+
+      return {
+        totalXp,
+        earnedCoins,
+        spentCoins,
+        coins,
+        level: curRank.level,
+        rank: curRank.rank,
+        curMinXp: curRank.minXp,
+        nextMinXp: nextRank ? nextRank.minXp : curRank.minXp,
+        isMaxLevel: !nextRank,
+        xpRatio,
+        comboMult: getActiveComboMult()
+      };
+    }
+
+    function checkAndUnlockBadges() {
+      const ctx = computeGameContext();
+      const newlyUnlocked = [];
+      BADGE_DEFS.forEach(b => {
+        if (gameState.unlockedBadges[b.id]) return;
+        const p = b.eval(ctx);
+        if (p.cur >= p.max) {
+          gameState.unlockedBadges[b.id] = Date.now();
+          newlyUnlocked.push(b);
+        }
+      });
+      if (newlyUnlocked.length > 0) saveGameStateLocal();
+      return newlyUnlocked;
+    }
+
+    function checkDayClearCelebration(taskId) {
+      const taskInfo = getEffectiveTaskById(taskId);
+      if (!taskInfo) return null;
+      const ctx = computeGameContext();
+      const dayEntry = ctx.dayEntries.find(d => d.iso === taskInfo.dayIso);
+      if (!dayEntry || dayEntry.totalCnt === 0 || dayEntry.doneCnt !== dayEntry.totalCnt) return null;
+      if (gameState.dayClearAwarded.includes(dayEntry.iso)) return null;
+
+      gameState.dayClearAwarded.push(dayEntry.iso);
+      saveGameStateLocal();
+      const dayEl = document.getElementById('day-' + dayEntry.iso);
+      if (dayEl) {
+        dayEl.classList.remove('just-cleared');
+        void dayEl.offsetWidth;
+        dayEl.classList.add('just-cleared');
+      }
+      return {
+        iso: dayEntry.iso,
+        date: dayEntry.date,
+        xpBonus: 150,
+        coinBonus: 80,
+        combo: getActiveComboMult(),
+        streak: ctx.calData.currentStreak
+      };
+    }
+
+    function renderGameStrip() {
+      const s = computeGameStats();
+      const lvlBadge = document.getElementById('lvlBadge');
+      if (!lvlBadge) return;
+      lvlBadge.textContent = 'S' + s.level;
+      document.getElementById('lvlRank').textContent = s.rank;
+      document.getElementById('lvlXpText').textContent = s.isMaxLevel
+        ? `${s.totalXp} XP · Maks`
+        : `${s.totalXp} / ${s.nextMinXp} XP`;
+      document.getElementById('xpFill').style.transform = `scaleX(${s.xpRatio.toFixed(4)})`;
+      document.getElementById('comboVal').textContent = 'x' + s.comboMult.toFixed(s.comboMult % 1 === 0 ? 1 : 2).replace(/0$/, '');
+      document.getElementById('coinsVal').textContent = s.coins;
+      const unlockedCnt = BADGE_DEFS.filter(b => gameState.unlockedBadges[b.id]).length;
+      document.getElementById('badgesCountVal').textContent = `${unlockedCnt} / ${BADGE_DEFS.length}`;
+    }
+
+    // ── Web Audio API Synthesized Tactile Sound Engine ──
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!gameState.soundEnabled) return null;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      } catch {
+        return null;
+      }
+    }
+
+    function playTone(ctx, freq, startOffset, dur, gainPeak, type = 'triangle', endFreq = null) {
+      const t0 = ctx.currentTime + startOffset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + dur);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(gainPeak, t0 + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.01);
+    }
+
+    function playCheckSound(comboMult = 1) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      // Tactile low-mid thock + ascending combo ping
+      playTone(ctx, 190, 0, 0.07, 0.14, 'sine', 92);
+      const pitchBoost = Math.pow(1.09, Math.min(6, Math.round((comboMult - 1) * 4)));
+      playTone(ctx, 520 * pitchBoost, 0.018, 0.14, 0.09, 'triangle');
+      if (comboMult >= 1.5) {
+        playTone(ctx, 660 * pitchBoost, 0.07, 0.16, 0.075, 'sine');
+      }
+    }
+
+    function playUncheckSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      playTone(ctx, 220, 0, 0.055, 0.06, 'sine', 150);
+    }
+
+    function playFocusCompleteSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      playTone(ctx, 523.25, 0, 0.22, 0.11, 'triangle');
+      playTone(ctx, 659.25, 0.09, 0.24, 0.11, 'triangle');
+      playTone(ctx, 783.99, 0.18, 0.36, 0.12, 'sine');
+    }
+
+    function playLevelUpSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      [440, 554.37, 659.25, 880].forEach((f, i) => playTone(ctx, f, i * 0.075, 0.32, 0.1, 'triangle'));
+    }
+
+    function playDayClearSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      [392, 493.88, 587.33, 783.99].forEach((f, i) => playTone(ctx, f, i * 0.09, 0.36, 0.11, 'triangle'));
+    }
+
+    function playBadgeSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      playTone(ctx, 659.25, 0, 0.18, 0.09, 'sine');
+      playTone(ctx, 987.77, 0.08, 0.26, 0.1, 'triangle');
+    }
+
+    function playRewardSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      playTone(ctx, 740, 0, 0.09, 0.09, 'sine');
+      playTone(ctx, 1046.5, 0.065, 0.2, 0.1, 'triangle');
+    }
+
+    function updateSoundButton() {
+      const btn = document.getElementById('soundToggleBtn');
+      const icon = document.getElementById('soundIcon');
+      const label = document.getElementById('soundBtnLabel');
+      if (!btn || !icon || !label) return;
+      btn.setAttribute('aria-pressed', String(gameState.soundEnabled));
+      btn.classList.toggle('sound-off', !gameState.soundEnabled);
+      label.textContent = gameState.soundEnabled ? 'Ses' : 'Sessiz';
+      icon.innerHTML = gameState.soundEnabled
+        ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'
+        : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+    }
+
+    function toggleSound() {
+      gameState.soundEnabled = !gameState.soundEnabled;
+      saveGameStateLocal();
+      updateSoundButton();
+      if (gameState.soundEnabled) playCheckSound(1.25);
+    }
+
+    // ── Micro-Burst Sparks & Floating +XP ──
+    function spawnCheckboxFx(rect, xpGain, coinGain, mult, hasFocusBonus) {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const layer = document.getElementById('fxLayer');
+      if (!layer) return;
+      const cx = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const cy = rect ? rect.top + rect.height / 2 : window.innerHeight * 0.4;
+
+      const label = document.createElement('div');
+      label.className = 'xp-float' + (mult >= 1.5 ? ' combo' : '');
+      const parts = [`+${xpGain} XP`, `+${coinGain} puan`];
+      if (mult > 1) parts.push(`x${mult.toFixed(mult % 1 === 0 ? 1 : 2).replace(/0$/, '')}`);
+      if (hasFocusBonus) parts.push('odak');
+      label.textContent = parts.join(' · ');
+      label.style.left = Math.min(window.innerWidth - 110, Math.max(95, cx + 38)) + 'px';
+      label.style.top = Math.max(56, cy - 8) + 'px';
+      layer.appendChild(label);
+      setTimeout(() => label.remove(), 950);
+
+      const count = mult >= 1.5 ? 9 : 6;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'spark' + (i % 2 === 0 ? ' green' : '');
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const dist = 22 + Math.random() * 18;
+        dot.style.left = cx + 'px';
+        dot.style.top = cy + 'px';
+        dot.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+        dot.style.setProperty('--dy', Math.round(Math.sin(angle) * dist) + 'px');
+        layer.appendChild(dot);
+        setTimeout(() => dot.remove(), 450);
+      }
+    }
+
+    function showToast(title, sub, bonusText, kind = 'badge') {
+      const stack = document.getElementById('toastStack');
+      if (!stack) return;
+      const el = document.createElement('div');
+      el.className = 'game-toast';
+      const iconSvg = kind === 'level'
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>';
+      el.innerHTML = `
+        <span class="toast-icon" aria-hidden="true">${iconSvg}</span>
+        <div class="toast-body">
+          <div class="toast-title">${escapeHtml(title)}</div>
+          <div class="toast-sub">${escapeHtml(sub)}</div>
+        </div>
+        ${bonusText ? `<span class="toast-bonus">${escapeHtml(bonusText)}</span>` : ''}`;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('out');
+        setTimeout(() => el.remove(), 250);
+      }, 3600);
+    }
+
+    // ── End-of-day Celebration Modal ──
+    let lastCelebratedIso = null;
+    function openCelebrateModal(info) {
+      lastCelebratedIso = info.iso;
+      playDayClearSound();
+      document.getElementById('celebrateTitle').textContent = `${info.date} tamamlandı!`;
+      document.getElementById('celebrateSub').textContent = 'Bugünün tüm çalışma bloklarını kapattın.';
+      document.getElementById('celXp').textContent = '+' + info.xpBonus;
+      document.getElementById('celCoins').textContent = '+' + info.coinBonus;
+      document.getElementById('celCombo').textContent = 'x' + info.combo.toFixed(info.combo % 1 === 0 ? 1 : 2).replace(/0$/, '');
+      document.getElementById('celStreak').textContent = info.streak;
+      const nextIso = getNextDayIso(info.iso);
+      document.getElementById('celNextDayBtn').style.display = nextIso ? '' : 'none';
+      document.getElementById('celebrateOverlay').classList.add('open');
+    }
+
+    function closeCelebrateModal() {
+      document.getElementById('celebrateOverlay').classList.remove('open');
+    }
+
+    function celebrateGoNextDay() {
+      const nextIso = lastCelebratedIso ? getNextDayIso(lastCelebratedIso) : null;
+      closeCelebrateModal();
+      if (nextIso) jumpToDay(nextIso);
+    }
+
+    // ── Focus Timer Engine (Date.now anchored, zero drift) ──
+    const RING_CIRC = 2 * Math.PI * 94;
+    let focusState = {
+      taskId: null,
+      preset: '25',
+      durationSec: 25 * 60,
+      running: false,
+      endTs: 0,
+      startTs: 0,
+      elapsedPausedSec: 0,
+      intervalId: null
+    };
+
+    function formatClock(totalSec) {
+      const s = Math.max(0, Math.round(totalSec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return h > 0 ? `${h}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+    }
+
+    function openFocusModal(taskId, ev) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      if (taskId && (!focusState.running || focusState.taskId !== taskId)) {
+        const changedTask = focusState.taskId !== taskId;
+        focusState.taskId = taskId;
+        if (changedTask && !focusState.running) {
+          focusState.elapsedPausedSec = 0;
+        }
+      } else if (taskId === null && !focusState.running) {
+        focusState.taskId = null;
+      }
+
+      const taskObj = focusState.taskId ? getEffectiveTaskById(focusState.taskId) : null;
+      document.getElementById('focusTaskTitle').textContent = taskObj ? taskObj.text : 'Serbest odak bloğu';
+      document.getElementById('focusKicker').textContent = taskObj
+        ? `${taskObj.subj} · ${formatHours(taskObj.hrs)}s · tamamlarsan +%50 bonus`
+        : 'Serbest odak · bitirince +40 XP / +20 puan';
+      const taskBtn = document.getElementById('presetTaskBtn');
+      taskBtn.disabled = !taskObj;
+      taskBtn.style.opacity = taskObj ? '' : '0.4';
+      taskBtn.textContent = taskObj ? `${Math.round(taskObj.hrs * 60)} dk` : 'Görev';
+
+      document.getElementById('focusOverlay').classList.add('open');
+      updateFocusUI();
+    }
+
+    function closeFocusModal() {
+      document.getElementById('focusOverlay').classList.remove('open');
+    }
+
+    function selectFocusPreset(preset) {
+      if (focusState.running) pauseFocusTimer();
+      focusState.preset = preset;
+      focusState.elapsedPausedSec = 0;
+      if (preset === '25') focusState.durationSec = 25 * 60;
+      else if (preset === '50') focusState.durationSec = 50 * 60;
+      else if (preset === 'task') {
+        const t = focusState.taskId ? getEffectiveTaskById(focusState.taskId) : null;
+        focusState.durationSec = t ? Math.max(60, Math.round(t.hrs * 3600)) : 25 * 60;
+      } else if (preset === 'stopwatch') {
+        focusState.durationSec = 0;
+      }
+      if (preset !== 'stopwatch') {
+        document.getElementById('focusCustomMin').value = Math.max(1, Math.round(focusState.durationSec / 60));
+      }
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === preset));
+      updateFocusUI();
+    }
+
+    function applyCustomFocusMin(val) {
+      const mins = Math.max(1, Math.min(240, parseInt(val, 10) || 25));
+      document.getElementById('focusCustomMin').value = mins;
+      if (focusState.running) pauseFocusTimer();
+      focusState.preset = 'custom';
+      focusState.durationSec = mins * 60;
+      focusState.elapsedPausedSec = 0;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      updateFocusUI();
+    }
+
+    function toggleFocusTimer() {
+      if (focusState.running) {
+        pauseFocusTimer();
+      } else {
+        getAudioCtx();
+        focusState.running = true;
+        if (focusState.preset === 'stopwatch') {
+          focusState.startTs = Date.now() - focusState.elapsedPausedSec * 1000;
+        } else {
+          const remainSec = Math.max(0, focusState.durationSec - focusState.elapsedPausedSec);
+          focusState.endTs = Date.now() + remainSec * 1000;
+        }
+        if (focusState.intervalId) clearInterval(focusState.intervalId);
+        focusState.intervalId = setInterval(tickFocusTimer, 250);
+        updateFocusUI();
+      }
+    }
+
+    function pauseFocusTimer() {
+      if (!focusState.running) return;
+      focusState.running = false;
+      if (focusState.intervalId) { clearInterval(focusState.intervalId); focusState.intervalId = null; }
+      if (focusState.preset === 'stopwatch') {
+        focusState.elapsedPausedSec = Math.max(0, (Date.now() - focusState.startTs) / 1000);
+      } else {
+        focusState.elapsedPausedSec = Math.max(0, Math.min(focusState.durationSec, focusState.durationSec - (focusState.endTs - Date.now()) / 1000));
+      }
+      updateFocusUI();
+    }
+
+    function resetFocusTimer() {
+      if (focusState.intervalId) { clearInterval(focusState.intervalId); focusState.intervalId = null; }
+      focusState.running = false;
+      focusState.elapsedPausedSec = 0;
+      updateFocusUI();
+    }
+
+    function tickFocusTimer() {
+      if (!focusState.running) return;
+      if (focusState.preset !== 'stopwatch' && Date.now() >= focusState.endTs) {
+        pauseFocusTimer();
+        focusState.elapsedPausedSec = focusState.durationSec;
+        updateFocusUI();
+        completeFocusSession();
+        return;
+      }
+      updateFocusUI();
+    }
+
+    function updateFocusUI() {
+      const isSw = focusState.preset === 'stopwatch';
+      let displaySec = 0;
+      let progress = 0;
+      if (isSw) {
+        displaySec = focusState.running ? (Date.now() - focusState.startTs) / 1000 : focusState.elapsedPausedSec;
+        progress = Math.min(1, (displaySec % 3600) / 3600);
+      } else {
+        const remain = focusState.running
+          ? Math.max(0, (focusState.endTs - Date.now()) / 1000)
+          : Math.max(0, focusState.durationSec - focusState.elapsedPausedSec);
+        displaySec = remain;
+        progress = focusState.durationSec > 0 ? Math.min(1, (focusState.durationSec - remain) / focusState.durationSec) : 0;
+      }
+
+      const clockStr = formatClock(displaySec);
+      const clockEl = document.getElementById('focusClock');
+      if (clockEl) clockEl.textContent = clockStr;
+
+      const ring = document.getElementById('focusRingFg');
+      if (ring) {
+        ring.style.strokeDasharray = RING_CIRC.toFixed(1);
+        ring.style.strokeDashoffset = (RING_CIRC * (1 - progress)).toFixed(1);
+        ring.classList.toggle('done', !isSw && progress >= 0.999);
+      }
+
+      const subEl = document.getElementById('focusSub');
+      if (subEl) {
+        subEl.textContent = focusState.running
+          ? (isSw ? 'odaklanıyor' : 'kalan süre')
+          : (focusState.elapsedPausedSec > 0 ? 'duraklatıldı' : 'hazır');
+      }
+      const startBtn = document.getElementById('focusStartBtn');
+      if (startBtn) startBtn.textContent = focusState.running ? 'Duraklat' : (focusState.elapsedPausedSec > 0 ? 'Devam et' : 'Başlat');
+
+      const tbBtn = document.getElementById('toolbarFocusBtn');
+      const tbLbl = document.getElementById('toolbarFocusLabel');
+      if (tbBtn && tbLbl) {
+        tbBtn.classList.toggle('running', focusState.running);
+        tbLbl.textContent = focusState.running ? clockStr : 'Odak';
+      }
+    }
+
+    function completeFocusSession() {
+      const elapsedSec = focusState.running
+        ? (focusState.preset === 'stopwatch'
+          ? (Date.now() - focusState.startTs) / 1000
+          : focusState.durationSec - Math.max(0, (focusState.endTs - Date.now()) / 1000))
+        : focusState.elapsedPausedSec;
+      const loggedMin = Math.max(1, Math.round((elapsedSec || 60) / 60));
+
+      resetFocusTimer();
+      gameState.focusSessions = (gameState.focusSessions || 0) + 1;
+      gameState.focusMinutes = (gameState.focusMinutes || 0) + loggedMin;
+      playFocusCompleteSound();
+
+      const attachedTaskId = focusState.taskId;
+      closeFocusModal();
+
+      if (attachedTaskId) {
+        saveGameStateLocal();
+        toggleTask(attachedTaskId, { forceDone: true, fromFocus: true });
+        showToast('Odak oturumu tamamlandı!', `${loggedMin} dk odak · +%50 görev bonusu eklendi`, 'Odak +50%', 'level');
+      } else {
+        gameState.freeFocusCount = (gameState.freeFocusCount || 0) + 1;
+        saveGameStateLocal();
+        const newBadges = checkAndUnlockBadges();
+        render();
+        showToast('Serbest odak tamamlandı!', `${loggedMin} dk çalışma kaydedildi`, '+40 XP · +20 p', 'level');
+        newBadges.forEach(b => {
+          playBadgeSound();
+          showToast('Rozet açıldı: ' + b.title, b.desc, '+' + b.bonusCoins + ' puan', 'badge');
+        });
+        saveCloudOverrides(true);
+      }
+    }
+
+    // ── Reward Shop CRUD & Badges Rendering ──
+    function addCustomReward() {
+      const titleEl = document.getElementById('newRewardTitle');
+      const costEl = document.getElementById('newRewardCost');
+      const noteEl = document.getElementById('newRewardNote');
+      const errEl = document.getElementById('rewardErr');
+      const title = titleEl.value.trim();
+      const cost = parseInt(costEl.value, 10);
+      const note = noteEl.value.trim();
+
+      if (!title) { errEl.textContent = 'Ödül adı boş bırakılamaz.'; return; }
+      if (!Number.isFinite(cost) || cost < 10 || cost > 5000) { errEl.textContent = 'Puan 10 ile 5000 arasında olmalı.'; return; }
+      errEl.textContent = '';
+
+      gameState.rewards.unshift({
+        id: 'rw_' + Date.now(),
+        title,
+        cost,
+        note,
+        createdAt: Date.now()
+      });
+      titleEl.value = '';
+      costEl.value = '';
+      noteEl.value = '';
+      saveGameStateLocal();
+      renderRewardsAndBadges();
+      saveCloudOverrides(true);
+    }
+
+    function deleteReward(id) {
+      gameState.rewards = gameState.rewards.filter(r => r.id !== id);
+      saveGameStateLocal();
+      renderRewardsAndBadges();
+      saveCloudOverrides(true);
+    }
+
+    function claimReward(id) {
+      const rw = gameState.rewards.find(r => r.id === id);
+      if (!rw) return;
+      const stats = computeGameStats();
+      if (stats.coins < rw.cost) return;
+
+      gameState.claimLog.unshift({
+        id: 'cl_' + Date.now(),
+        rewardTitle: rw.title,
+        cost: rw.cost,
+        claimedAt: new Date().toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit' })
+      });
+      playRewardSound();
+      const newBadges = checkAndUnlockBadges();
+      saveGameStateLocal();
+      render();
+      showToast('Ödül açıldı: ' + rw.title, 'Hak ettin, keyfini çıkar!', `-${rw.cost} puan`, 'level');
+      newBadges.forEach(b => {
+        playBadgeSound();
+        showToast('Rozet açıldı: ' + b.title, b.desc, '+' + b.bonusCoins + ' puan', 'badge');
+      });
+      saveCloudOverrides(true);
+    }
+
+    function undoClaim(claimId) {
+      gameState.claimLog = gameState.claimLog.filter(c => c.id !== claimId);
+      saveGameStateLocal();
+      render();
+      saveCloudOverrides(true);
+    }
+
+    function getBadgeSvg(type) {
+      switch (type) {
+        case 'bolt': return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+        case 'clock': return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+        case 'flame': return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
+        case 'moon': return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+        case 'gift': return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>';
+        case 'trophy': return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>';
+        case 'layers': return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>';
+        case 'target': return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>';
+        default: return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>';
+      }
+    }
+
+    function renderRewardsAndBadges() {
+      const balEl = document.getElementById('shopBalanceNum');
+      if (!balEl) return;
+      const stats = computeGameStats();
+      const ctx = computeGameContext();
+
+      balEl.textContent = stats.coins;
+      document.getElementById('shopLevelVal').textContent = 'Sev. ' + stats.level;
+      document.getElementById('shopRankVal').textContent = stats.rank;
+      document.getElementById('shopTotalXp').textContent = stats.totalXp;
+      document.getElementById('shopFocusSessions').textContent = gameState.focusSessions || 0;
+
+      const listEl = document.getElementById('rewardList');
+      if (!gameState.rewards.length) {
+        listEl.innerHTML = '<div class="empty-state" style="padding:24px 0;"><p>Henüz ödül eklemedin. Yukarıdan kendine ilk ödülü ekle.</p></div>';
+      } else {
+        listEl.innerHTML = gameState.rewards.map(r => {
+          const canBuy = stats.coins >= r.cost;
+          const prog = r.cost > 0 ? Math.min(1, stats.coins / r.cost) : 1;
+          const delSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
+          return `
+            <div class="reward-row">
+              <div class="reward-info">
+                <div class="reward-title">${escapeHtml(r.title)}</div>
+                ${r.note ? `<div class="reward-note">${escapeHtml(r.note)}</div>` : ''}
+                ${!canBuy ? `<div class="reward-prog-bar"><div class="reward-prog-fill" style="transform:scaleX(${prog.toFixed(4)})"></div></div>` : ''}
+              </div>
+              <div class="reward-actions">
+                <span class="reward-cost ${canBuy ? '' : 'locked'}">${r.cost} puan</span>
+                <button type="button" class="${canBuy ? 'btn-gold' : 'btn-ghost'} btn-sm" style="height:34px;padding:0 14px;" ${canBuy ? '' : 'disabled style="opacity:0.45;cursor:default;height:34px;padding:0 14px;"'} onclick="claimReward('${r.id}')">Al</button>
+                <button type="button" class="reward-del" title="Ödülü sil" aria-label="Ödülü sil" onclick="deleteReward('${r.id}')">${delSvg}</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      const logSection = document.getElementById('claimLogSection');
+      const logList = document.getElementById('claimLogList');
+      if ((gameState.claimLog || []).length === 0) {
+        logSection.style.display = 'none';
+      } else {
+        logSection.style.display = '';
+        logList.innerHTML = gameState.claimLog.slice(0, 12).map(c => `
+          <div class="claim-row">
+            <div class="claim-left">
+              <span class="claim-name">${escapeHtml(c.rewardTitle)}</span>
+              <span class="claim-date">${escapeHtml(c.claimedAt || '')} · -${c.cost} puan</span>
+            </div>
+            <button type="button" class="btn-link-subtle" onclick="undoClaim('${c.id}')">Geri al</button>
+          </div>`).join('');
+      }
+
+      const unlockedCnt = BADGE_DEFS.filter(b => gameState.unlockedBadges[b.id]).length;
+      document.getElementById('badgesSummaryMeta').textContent = `${unlockedCnt} / ${BADGE_DEFS.length} açıldı`;
+      document.getElementById('badgesGrid').innerHTML = BADGE_DEFS.map(b => {
+        const isUnlocked = !!gameState.unlockedBadges[b.id];
+        const p = b.eval(ctx);
+        const ratio = p.max > 0 ? Math.min(1, p.cur / p.max) : 0;
+        return `
+          <div class="badge-card ${isUnlocked ? 'unlocked' : ''}">
+            <span class="badge-icon" aria-hidden="true">${getBadgeSvg(b.icon)}</span>
+            <div class="badge-body">
+              <div class="badge-head">
+                <span class="badge-title">${escapeHtml(b.title)}</span>
+                <span class="badge-bonus">${isUnlocked ? 'Açıldı' : `+${b.bonusCoins} p`}</span>
+              </div>
+              <div class="badge-desc">${escapeHtml(b.desc)}</div>
+              <div class="badge-prog-wrap">
+                <div class="badge-prog-bar"><div class="badge-prog-fill" style="transform:scaleX(${(isUnlocked ? 1 : ratio).toFixed(4)})"></div></div>
+                <span class="badge-prog-txt">${isUnlocked ? `${p.max}/${p.max}` : `${p.cur}/${p.max}`}</span>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeFocusModal();
+        closeCelebrateModal();
+      }
+    });
+
+    updateSoundButton();
     render();
+    updateFocusUI();
 
     // Geri gelen kullanıcı oturumunu otomatik aç.
     (async function initializeCloudAuth() {
