@@ -1389,6 +1389,9 @@
       .game-strip { flex-direction: column; align-items: stretch; gap: 10px; }
       .game-stats-right { justify-content: space-between; flex-wrap: wrap; }
       .reward-form { grid-template-columns: 1fr; }
+      .reward-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .reward-actions { justify-content: space-between; width: 100%; }
+      .reward-price-wrap { margin-left: auto; }
       .badges-grid { grid-template-columns: 1fr; }
       .focus-modal { padding: 22px 18px; }
       .task-focus-btn { opacity: 0.72; width: 38px; height: 38px; margin-top: 3px; }
@@ -1993,8 +1996,40 @@
       border-bottom: 1px solid var(--divider);
     }
     .reward-info { flex: 1; min-width: 0; }
+    .reward-title-line { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .reward-title { font-size: 14px; font-weight: 600; color: var(--text); }
+    .reward-unit { font-size: 11.5px; color: var(--muted); font-family: var(--font-mono); }
     .reward-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .reward-bulk-tiers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      margin-top: 7px;
+      align-items: center;
+    }
+    .bulk-tier-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-inset);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      line-height: 1.4;
+      transition: color .14s ease, border-color .14s ease, background .14s ease;
+    }
+    .bulk-tier-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .bulk-tier-btn.active {
+      color: var(--gold);
+      border-color: rgba(234, 179, 8, 0.55);
+      background: rgba(234, 179, 8, 0.12);
+      font-weight: 600;
+    }
     .reward-prog-bar {
       height: 3px;
       width: 140px;
@@ -2002,7 +2037,7 @@
       background: var(--surface-inset);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 6px;
+      margin-top: 7px;
     }
     .reward-prog-fill {
       height: 100%;
@@ -2015,6 +2050,63 @@
       gap: 8px;
       flex-shrink: 0;
     }
+    .reward-qty {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-inset);
+      overflow: hidden;
+    }
+    .reward-qty button {
+      width: 26px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reward-qty button:hover:not(:disabled) {
+      background: var(--surface-hover);
+    }
+    .reward-qty button:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+    .reward-qty-val {
+      min-width: 24px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+    .reward-price-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      min-width: 82px;
+      margin-right: 2px;
+      gap: 1px;
+    }
+    .reward-cost-orig {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: line-through;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
     .reward-cost {
       font-family: var(--font-mono);
       font-size: 13px;
@@ -2022,9 +2114,18 @@
       color: var(--gold);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      margin-right: 4px;
+      line-height: 1.2;
     }
     .reward-cost.locked { color: var(--muted); }
+    .reward-save {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--done);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.15;
+    }
     .reward-del {
       width: 32px;
       height: 32px;
@@ -2513,10 +2614,10 @@ create policy "users_manage_own_plan_state"
       <div class="data-section">
         <div class="data-head">
           <h2>Kişisel Ödül Mağazası</h2>
-          <span>1 saat = 100 XP · 50 puan · kombo &amp; odak ile +%50–100</span>
+          <span>1 sa = 100 XP · 50 p · çoklu alımda -%10–25 indirim</span>
         </div>
         <form class="reward-form" onsubmit="event.preventDefault(); addCustomReward();">
-          <input type="text" id="newRewardTitle" placeholder="Ödül adı (ör. 1 bölüm anime)" aria-label="Ödül adı" maxlength="60" />
+          <input type="text" id="newRewardTitle" placeholder="Ödül adı (ör. Manga bölümü)" aria-label="Ödül adı" maxlength="60" />
           <input type="number" id="newRewardCost" class="cost-input" placeholder="Puan" aria-label="Puan maliyeti" min="10" max="5000" step="5" />
           <input type="text" id="newRewardNote" placeholder="Kısa not (isteğe bağlı)" aria-label="Ödül notu" maxlength="80" />
           <button type="submit" class="btn-gold">Ödül ekle</button>
@@ -4049,17 +4150,12 @@ create policy "users_manage_own_plan_state"
     // ──────────────────────────────────────────────────────────────────
     // GAMIFICATION & DOPAMINE ENGINE
     // ──────────────────────────────────────────────────────────────────
-    const REWARDS_VERSION = 3;
+    const REWARDS_VERSION = 4;
     const DEFAULT_REWARDS = [
-      { id: 'rw_break', title: '10 dk ekransız mola', cost: 40, note: 'Esne, su iç, telefona bakmadan dön', createdAt: 1 },
-      { id: 'rw_music', title: '15 dk müzik / edit molası', cost: 55, note: 'Kulaklık tak, kafa sıfırla', createdAt: 2 },
-      { id: 'rw_coffee', title: 'Çay / kahve + atıştırmalık', cost: 70, note: 'Blok arası küçük keyif', createdAt: 3 },
-      { id: 'rw_game', title: '30 dk oyun', cost: 110, note: 'Gün sonu temiz kafa molası', createdAt: 4 },
-      { id: 'rw_anime1', title: '1 bölüm anime', cost: 150, note: 'Sağlam blok sonrası 24 dk', createdAt: 5 },
-      { id: 'rw_game60', title: '1 saat oyun veya YouTube', cost: 260, note: '4+ saatlik temiz gün sonrası', createdAt: 6 },
-      { id: 'rw_anime2', title: '2 bölüm arka arkaya anime', cost: 280, note: 'Kamp veya deneme analizi sonrası', createdAt: 7 },
-      { id: 'rw_anime3', title: '3 bölüm anime maratonu', cost: 400, note: 'Zor bir günü eksiksiz kapatınca', createdAt: 8 },
-      { id: 'rw_camp', title: '1 anime filmi', cost: 550, note: 'Hafta sonu kampını %100 kapatınca', createdAt: 9 }
+      { id: 'rw_music', title: '15 dk müzik / edit molası', cost: 55, note: 'Kulaklık tak, kafa sıfırla', createdAt: 1 },
+      { id: 'rw_game', title: '30 dk oyun veya YouTube', cost: 110, note: 'Adet artırınca 1 sa, 1.5 sa olur · toplu alımda indirimli', createdAt: 2 },
+      { id: 'rw_anime', title: 'Anime bölümü', cost: 150, note: 'Adet seçerek 2–5 bölüm birden indirimli aç', createdAt: 3 },
+      { id: 'rw_film', title: 'Film', cost: 550, note: 'Hafta sonu kampını %100 kapatınca', createdAt: 4 }
     ];
 
     const RANK_LEVELS = [
@@ -4241,7 +4337,8 @@ create policy "users_manage_own_plan_state"
       const oldDefaultIds = new Set([
         'rw_game', 'rw_series', 'rw_coffee', 'rw_free',
         'rw_reels', 'rw_music', 'rw_anime1', 'rw_food',
-        'rw_game60', 'rw_anime2', 'rw_sleep', 'rw_camp'
+        'rw_game60', 'rw_anime2', 'rw_sleep', 'rw_camp',
+        'rw_break', 'rw_anime3', 'rw_anime', 'rw_film'
       ]);
       const customOnly = raw.rewards.filter(r => !oldDefaultIds.has(r.id));
       return [...customOnly, ...DEFAULT_REWARDS.map(r => ({ ...r }))];
@@ -4940,7 +5037,41 @@ create policy "users_manage_own_plan_state"
       saveCloudOverrides(true);
     }
 
+    const BULK_DISCOUNT_TIERS = [
+      { minQty: 2, pct: 10 },
+      { minQty: 3, pct: 15 },
+      { minQty: 4, pct: 20 },
+      { minQty: 5, pct: 25 }
+    ];
+    const REWARD_MAX_QTY = 8;
+    const rewardQtys = {};
+
+    function getRewardQty(id) {
+      const q = rewardQtys[id];
+      return Number.isInteger(q) && q >= 1 ? Math.min(REWARD_MAX_QTY, q) : 1;
+    }
+
+    function setRewardQty(id, nextQty) {
+      rewardQtys[id] = Math.max(1, Math.min(REWARD_MAX_QTY, nextQty));
+      renderRewardsAndBadges();
+    }
+
+    function getBulkPricing(unitCost, qty) {
+      const safeQty = Math.max(1, Math.min(REWARD_MAX_QTY, qty || 1));
+      let pct = 0;
+      for (const tier of BULK_DISCOUNT_TIERS) {
+        if (safeQty >= tier.minQty) pct = tier.pct;
+      }
+      const rawTotal = unitCost * safeQty;
+      const total = pct > 0
+        ? Math.max(5, Math.floor((rawTotal * (1 - pct / 100)) / 5) * 5)
+        : rawTotal;
+      const savings = Math.max(0, rawTotal - total);
+      return { qty: safeQty, pct, rawTotal, total, savings };
+    }
+
     function deleteReward(id) {
+      delete rewardQtys[id];
       gameState.rewards = gameState.rewards.filter(r => r.id !== id);
       saveGameStateLocal();
       renderRewardsAndBadges();
@@ -4950,20 +5081,30 @@ create policy "users_manage_own_plan_state"
     function claimReward(id) {
       const rw = gameState.rewards.find(r => r.id === id);
       if (!rw) return;
+      const qty = getRewardQty(id);
+      const pricing = getBulkPricing(rw.cost, qty);
       const stats = computeGameStats();
-      if (stats.coins < rw.cost) return;
+      if (stats.coins < pricing.total) return;
 
+      const labelTitle = qty > 1 ? `${qty}× ${rw.title}` : rw.title;
       gameState.claimLog.unshift({
         id: 'cl_' + Date.now(),
-        rewardTitle: rw.title,
-        cost: rw.cost,
+        rewardTitle: labelTitle,
+        cost: pricing.total,
+        qty,
+        discountPct: pricing.pct,
+        saved: pricing.savings,
         claimedAt: new Date().toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit' })
       });
+      rewardQtys[id] = 1;
       playRewardSound();
       const newBadges = checkAndUnlockBadges();
       saveGameStateLocal();
       render();
-      showToast('Ödül açıldı: ' + rw.title, 'Hak ettin, keyfini çıkar!', `-${rw.cost} puan`, 'level');
+      const toastSub = pricing.savings > 0
+        ? `Çoklu alımla -${pricing.savings} puan (%${pricing.pct}) indirim kazandın!`
+        : 'Hak ettin, keyfini çıkar!';
+      showToast('Ödül açıldı: ' + labelTitle, toastSub, `-${pricing.total} puan`, 'level');
       newBadges.forEach(b => {
         playBadgeSound();
         showToast('Rozet açıldı: ' + b.title, b.desc, '+' + b.bonusCoins + ' puan', 'badge');
@@ -5009,18 +5150,38 @@ create policy "users_manage_own_plan_state"
         listEl.innerHTML = '<div class="empty-state" style="padding:24px 0;"><p>Henüz ödül eklemedin. Yukarıdan kendine ilk ödülü ekle.</p></div>';
       } else {
         listEl.innerHTML = gameState.rewards.map(r => {
-          const canBuy = stats.coins >= r.cost;
-          const prog = r.cost > 0 ? Math.min(1, stats.coins / r.cost) : 1;
+          const qty = getRewardQty(r.id);
+          const pricing = getBulkPricing(r.cost, qty);
+          const canBuy = stats.coins >= pricing.total;
+          const prog = pricing.total > 0 ? Math.min(1, stats.coins / pricing.total) : 1;
           const delSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
+          const tierBtns = BULK_DISCOUNT_TIERS.map(t => {
+            const isActive = pricing.pct === t.pct;
+            const targetQty = qty >= t.minQty && isActive ? qty : t.minQty;
+            return `<button type="button" class="bulk-tier-btn ${isActive ? 'active' : ''}" onclick="setRewardQty('${r.id}', ${targetQty})" title="${t.minQty} veya daha fazla alımda %${t.pct} indirim">${t.minQty}+: -%${t.pct}</button>`;
+          }).join('');
           return `
             <div class="reward-row">
               <div class="reward-info">
-                <div class="reward-title">${escapeHtml(r.title)}</div>
+                <div class="reward-title-line">
+                  <span class="reward-title">${escapeHtml(r.title)}</span>
+                  <span class="reward-unit">${r.cost} p/adet</span>
+                </div>
                 ${r.note ? `<div class="reward-note">${escapeHtml(r.note)}</div>` : ''}
+                <div class="reward-bulk-tiers" aria-label="Çoklu alım indirim kademeleri">${tierBtns}</div>
                 ${!canBuy ? `<div class="reward-prog-bar"><div class="reward-prog-fill" style="transform:scaleX(${prog.toFixed(4)})"></div></div>` : ''}
               </div>
               <div class="reward-actions">
-                <span class="reward-cost ${canBuy ? '' : 'locked'}">${r.cost} puan</span>
+                <div class="reward-qty" role="group" aria-label="${escapeHtml(r.title)} adet seçimi">
+                  <button type="button" onclick="setRewardQty('${r.id}', ${qty - 1})" ${qty <= 1 ? 'disabled' : ''} aria-label="Adet azalt">−</button>
+                  <span class="reward-qty-val">${qty}</span>
+                  <button type="button" onclick="setRewardQty('${r.id}', ${qty + 1})" ${qty >= REWARD_MAX_QTY ? 'disabled' : ''} aria-label="Adet artır">+</button>
+                </div>
+                <div class="reward-price-wrap">
+                  ${pricing.savings > 0 ? `<span class="reward-cost-orig">${pricing.rawTotal} p</span>` : ''}
+                  <span class="reward-cost ${canBuy ? '' : 'locked'}">${pricing.total} puan</span>
+                  ${pricing.savings > 0 ? `<span class="reward-save">-${pricing.savings} p (%${pricing.pct})</span>` : ''}
+                </div>
                 <button type="button" class="${canBuy ? 'btn-gold' : 'btn-ghost'} btn-sm" style="height:34px;padding:0 14px;" ${canBuy ? '' : 'disabled style="opacity:0.45;cursor:default;height:34px;padding:0 14px;"'} onclick="claimReward('${r.id}')">Al</button>
                 <button type="button" class="reward-del" title="Ödülü sil" aria-label="Ödülü sil" onclick="deleteReward('${r.id}')">${delSvg}</button>
               </div>
@@ -5038,7 +5199,7 @@ create policy "users_manage_own_plan_state"
           <div class="claim-row">
             <div class="claim-left">
               <span class="claim-name">${escapeHtml(c.rewardTitle)}</span>
-              <span class="claim-date">${escapeHtml(c.claimedAt || '')} · -${c.cost} puan</span>
+              <span class="claim-date">${escapeHtml(c.claimedAt || '')} · -${c.cost} puan${c.saved > 0 ? ` · -${c.saved} p indirim` : ''}</span>
             </div>
             <button type="button" class="btn-link-subtle" onclick="undoClaim('${c.id}')">Geri al</button>
           </div>`).join('');
