@@ -53,6 +53,84 @@
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --topbar-bg: rgba(14, 16, 19, 0.88);
+      --event-accent: var(--gold);
+      --event-soft: var(--gold-soft);
+      --event-line: rgba(234, 179, 8, 0.28);
+    }
+
+    /* Seasonal Event Palettes (automatically switched by real local date) */
+    html[data-event="newyear"] {
+      --bg: #0c1218;
+      --surface: #131b24;
+      --surface-hover: #192430;
+      --surface-inset: #0d141c;
+      --border: #23303f;
+      --border-strong: #324459;
+      --divider: #1d2836;
+      --gold: #f0c44d;
+      --gold-soft: rgba(240, 196, 77, 0.14);
+      --topbar-bg: rgba(12, 18, 24, 0.88);
+      --event-accent: #9ec5f0;
+      --event-soft: rgba(158, 197, 240, 0.13);
+      --event-line: rgba(158, 197, 240, 0.28);
+    }
+    html[data-event="camp2"] {
+      --bg: #0d1018;
+      --surface: #141925;
+      --surface-hover: #1b2232;
+      --surface-inset: #0e121b;
+      --border: #252d40;
+      --border-strong: #35415c;
+      --divider: #1e2535;
+      --topbar-bg: rgba(13, 16, 24, 0.88);
+      --event-accent: #7ea6f5;
+      --event-soft: rgba(126, 166, 245, 0.14);
+      --event-line: rgba(126, 166, 245, 0.30);
+    }
+    html[data-event="exam"] {
+      --bg: #110e12;
+      --surface: #19141a;
+      --surface-hover: #211a22;
+      --surface-inset: #120e13;
+      --border: #2e2430;
+      --border-strong: #413344;
+      --divider: #261e28;
+      --topbar-bg: rgba(17, 14, 18, 0.88);
+      --event-accent: #df8088;
+      --event-soft: rgba(223, 128, 136, 0.14);
+      --event-line: rgba(223, 128, 136, 0.30);
+    }
+    html[data-event="karne"] {
+      --bg: #11100b;
+      --surface: #1a1710;
+      --surface-hover: #231f16;
+      --surface-inset: #13110c;
+      --border: #332c1e;
+      --border-strong: #473d2a;
+      --divider: #292317;
+      --gold: #f0c030;
+      --gold-soft: rgba(240, 192, 48, 0.16);
+      --topbar-bg: rgba(17, 16, 11, 0.88);
+      --event-accent: #f0c030;
+      --event-soft: rgba(240, 192, 48, 0.15);
+      --event-line: rgba(240, 192, 48, 0.34);
+    }
+    html[data-finale="unlocked"] {
+      --bg: #0e0c09;
+      --surface: #17140e;
+      --surface-hover: #201b13;
+      --surface-inset: #100e0a;
+      --border: #362e1c;
+      --border-strong: #4f4328;
+      --divider: #292315;
+      --gold: #f5c542;
+      --gold-soft: rgba(245, 197, 66, 0.16);
+      --topbar-bg: rgba(14, 12, 9, 0.90);
+      --event-accent: #f5c542;
+      --event-soft: rgba(245, 197, 66, 0.16);
+      --event-line: rgba(245, 197, 66, 0.42);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -64,6 +142,7 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       scroll-behavior: smooth;
+      transition: background-color 320ms var(--ease);
     }
 
     body {
@@ -94,7 +173,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(14, 16, 19, 0.88);
+      background: var(--topbar-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--divider);
@@ -2248,14 +2327,318 @@
       white-space: nowrap;
     }
 
+    /* Seasonal Ambient Layer (compositor-only, pointer-events: none) */
+    #eventAmbientLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .ambient-horizon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 220px;
+      background: radial-gradient(ellipse 68% 95% at 50% -18%, var(--event-soft), transparent 72%);
+      opacity: 0.9;
+    }
+    .snow-flake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(226, 238, 255, 0.85);
+      will-change: transform, opacity;
+      animation: snowFall linear infinite;
+    }
+    @keyframes snowFall {
+      0% { transform: translate3d(0, -10px, 0); opacity: 0; }
+      10% { opacity: var(--flake-op, 0.28); }
+      88% { opacity: var(--flake-op, 0.24); }
+      100% { transform: translate3d(var(--flake-drift, 24px), 102vh, 0); opacity: 0; }
+    }
+
+    /* Event Strip inside Overview (unboxed metadata, quiet editorial hierarchy) */
+    .event-strip {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-sm);
+      background: var(--surface-inset);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .event-strip.is-active {
+      border-color: var(--event-line);
+      background: linear-gradient(180deg, var(--event-soft), var(--surface-inset));
+    }
+    .event-strip-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+    }
+    .event-strip-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .event-strip.is-active .event-strip-title { color: var(--event-accent); }
+    .event-strip-meta {
+      font-size: 12px;
+      color: var(--text-2);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .event-quests {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--divider);
+    }
+    .event-quest-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .event-quest-item.done .event-quest-name { color: var(--done); }
+    .event-quest-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .event-quest-meta {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .event-quest-item.done .event-quest-meta { color: var(--done); }
+    .event-discount-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--event-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Seasonal Badge Sub-state */
+    .badge-card.seasonal {
+      border-color: var(--divider);
+    }
+    .badge-card.seasonal.unlocked {
+      border-color: var(--event-line);
+      background: linear-gradient(180deg, var(--event-soft), var(--surface));
+    }
+    .badge-card.seasonal.missed { opacity: 0.62; }
+    .badge-window {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-window.live { color: var(--event-accent); }
+    .badge-window.done { color: var(--done); }
+
+    /* Bottom 26-Day Grand Final Teaser Vault & Unlocked Panel */
+    .final-vault {
+      margin-top: 44px;
+      padding: 20px 22px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(234, 179, 8, 0.22);
+      background: linear-gradient(180deg, rgba(234, 179, 8, 0.035), var(--surface));
+      position: relative;
+      z-index: 2;
+      transition: border-color 220ms var(--ease), transform 180ms var(--ease);
+    }
+    .final-vault.locked { cursor: pointer; }
+    .final-vault.locked:hover { border-color: rgba(234, 179, 8, 0.42); }
+    .final-vault.locked.nudge { animation: vaultNudge 340ms var(--ease); }
+    @keyframes vaultNudge {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    .final-vault.unlocked {
+      border-color: rgba(245, 197, 66, 0.56);
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.12), rgba(23, 20, 14, 0.96) 55%);
+    }
+    .final-vault-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .final-vault-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .vault-seal {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid rgba(234, 179, 8, 0.30);
+      background: var(--surface-inset);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .final-vault.unlocked .vault-seal {
+      border-color: rgba(245, 197, 66, 0.6);
+      background: rgba(245, 197, 66, 0.16);
+    }
+    .final-vault-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .final-vault.unlocked .final-vault-title { color: var(--gold); }
+    .final-vault-sub {
+      font-size: 12.5px;
+      color: var(--text-2);
+      margin-top: 2px;
+    }
+    .final-vault-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .final-vault-counter {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .final-vault-bar {
+      margin-top: 14px;
+      height: 4px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--surface-inset);
+      overflow: hidden;
+    }
+    .final-vault-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, rgba(234, 179, 8, 0.55), var(--gold));
+      transform-origin: left center;
+      transition: transform 320ms var(--ease);
+    }
+    .final-vault.unlocked .final-vault-fill { background: var(--done); }
+
+    /* Grand Finale Full-Screen Celebration Card */
+    .finale-card {
+      width: min(560px, 100%);
+      background: linear-gradient(180deg, #1b1710 0%, #12100b 100%);
+      border: 1px solid rgba(245, 197, 66, 0.55);
+      border-radius: 14px;
+      padding: 28px 26px 24px;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.68);
+      text-align: center;
+    }
+    .finale-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .finale-title {
+      font-size: clamp(1.5rem, 3.2vw, 2rem);
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .finale-sub {
+      font-size: 13.5px;
+      color: var(--text-2);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .finale-bonus-line {
+      margin: 14px auto 0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 197, 66, 0.3);
+      background: rgba(245, 197, 66, 0.09);
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .finale-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 20px 0 22px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(245, 197, 66, 0.2);
+      border-bottom: 1px solid rgba(245, 197, 66, 0.2);
+    }
+    .finale-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .finale-stat-val {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .finale-stat-val.gold { color: var(--gold); }
+    .finale-stat-val.done { color: var(--done); }
+    .finale-stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .finale-confetti {
+      position: fixed;
+      top: -12px;
+      width: 7px;
+      height: 12px;
+      border-radius: 2px;
+      will-change: transform, opacity;
+      animation: confettiDrop var(--cf-dur, 2.8s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+    @keyframes confettiDrop {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+      85% { opacity: 0.95; }
+      100% { transform: translate3d(var(--cf-dx, 80px), 104vh, 0) rotate(var(--cf-rot, 540deg)); opacity: 0; }
+    }
+
+    @media (max-width: 680px) {
+      .event-quests { grid-template-columns: 1fr; }
+      .finale-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .final-vault { padding: 16px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
-      #fxLayer { display: none !important; }
+      #fxLayer, #eventAmbientLayer .snow-flake { display: none !important; }
     }
 
     @media print {
       html, body { background: #fff; color: #111; padding: 0; font-size: 11pt; }
-      .topbar, .page-tools, .cloud-drawer, .toolbar, .subbar, .active-filter-note, .chevron, .task-actions, .task-edit-btn, .task-focus-btn, .task-editor, .day-overdue-btn, .cal-strip, .game-strip, #fxLayer, .toast-stack, .game-overlay { display: none !important; }
+      .topbar, .page-tools, .cloud-drawer, .toolbar, .subbar, .active-filter-note, .chevron, .task-actions, .task-edit-btn, .task-focus-btn, .task-editor, .day-overdue-btn, .cal-strip, .game-strip, .event-strip, .final-vault, #eventAmbientLayer, #fxLayer, .toast-stack, .game-overlay { display: none !important; }
       .container { max-width: none; padding: 0; }
       .tab-panel { display: block !important; page-break-after: always; }
       .week-section.collapsed .week-days { display: flex !important; }
@@ -2410,11 +2793,12 @@ create policy "users_manage_own_plan_state"
             <div class="g-stat">
               <span class="g-stat-label">Rozet</span>
               <button type="button" class="g-stat-btn" onclick="openRewardsTab()" title="Rozetleri gör">
-                <span class="g-stat-val" id="badgesCountVal">0 / 28</span>
+                <span class="g-stat-val" id="badgesCountVal">0 / 48</span>
               </button>
             </div>
           </div>
         </div>
+        <div class="event-strip" id="eventStrip" aria-live="polite"></div>
         <div class="subjects-grid" id="subjectStrip" aria-label="Ders bazlı ilerleme"></div>
         <div class="cal-strip" aria-label="26 günlük hedef takvimi">
           <div class="cal-head">
@@ -2634,14 +3018,26 @@ create policy "users_manage_own_plan_state"
         </div>
       </div>
 
+      <div class="data-section" id="eventRewardsBannerSlot"></div>
+
       <div class="data-section">
         <div class="data-head">
-          <h2>Başarım Rozetleri &amp; Özel Görevler</h2>
-          <span id="badgesSummaryMeta">0 / 28 açıldı</span>
+          <h2>Sezonluk Event Rozetleri</h2>
+          <span id="seasonalBadgesMeta">0 / 10 açıldı</span>
+        </div>
+        <div class="badges-grid" id="seasonalBadgesGrid"></div>
+      </div>
+
+      <div class="data-section">
+        <div class="data-head">
+          <h2>Kalıcı Başarım Rozetleri</h2>
+          <span id="badgesSummaryMeta">0 / 38 açıldı</span>
         </div>
         <div class="badges-grid" id="badgesGrid"></div>
       </div>
     </section>
+
+    <section class="final-vault locked" id="finalVault" aria-label="26 günlük büyük final" onclick="onFinalVaultClick()"></section>
   </main>
 
   <!-- Focus Timer Modal -->
@@ -2701,6 +3097,22 @@ create policy "users_manage_own_plan_state"
     </div>
   </div>
 
+  <!-- Grand 26-Day Finale Modal -->
+  <div class="game-overlay" id="grandFinaleOverlay" role="dialog" aria-modal="true" aria-labelledby="finaleTitle" onclick="if(event.target===this) closeGrandFinale()">
+    <div class="finale-card">
+      <div class="finale-kicker">26 gün · 126 saat · %100 tamamlandı</div>
+      <div class="finale-title" id="finaleTitle">Büyük Final Açıldı</div>
+      <div class="finale-sub" id="finaleSub">82 çalışma bloğunun tamamını kapattın. Bu disiplini kolay kolay kimse yakalayamaz.</div>
+      <div class="finale-bonus-line">+2.500 XP · +1.250 puan Final Bonusu · Altın Efsane Teması Açıldı</div>
+      <div class="finale-stats-grid" id="finaleStatsGrid"></div>
+      <div class="celebrate-actions" style="justify-content:center;">
+        <button type="button" class="btn-gold" id="copyFinaleBtn" onclick="copyGrandFinaleSummary()">Özeti kopyala</button>
+        <button type="button" class="btn-ghost" onclick="closeGrandFinale()">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="eventAmbientLayer" aria-hidden="true"></div>
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
   <div id="fxLayer" aria-hidden="true"></div>
 
@@ -3693,11 +4105,16 @@ create policy "users_manage_own_plan_state"
       resetFocusTimer();
       closeFocusModal();
       closeCelebrateModal();
+      closeGrandFinale();
       focusState.taskId = null;
       gameState.comboCount = 0;
       gameState.comboLastTs = 0;
       gameState.comboPeak = 1.0;
       gameState.comboAwarded = {};
+      gameState.eventAwarded = {};
+      gameState.eventQuestsAwarded = {};
+      gameState.grandFinaleAwarded = false;
+      gameState.grandFinaleDate = '';
       gameState.focusBonusIds = [];
       gameState.focusSessions = 0;
       gameState.focusMinutes = 0;
@@ -3761,17 +4178,31 @@ create policy "users_manage_own_plan_state"
         if (focusBonusHit) {
           gameState.focusBonusIds.push(id);
         }
-        const totalXpGain = baseXp + comboExtraXp + (focusBonusHit ? Math.round(baseXp * 0.5) : 0);
-        const totalCoinGain = baseCoins + comboExtraCoins + (focusBonusHit ? Math.round(baseCoins * 0.5) : 0);
+
+        const activeEvent = getActiveEventState().active;
+        const evMult = getTaskEventMult(taskObj, activeEvent);
+        const evExtraXp = evMult > 1 ? Math.round(baseXp * (evMult - 1)) : 0;
+        const evExtraCoins = evMult > 1 ? Math.round(baseCoins * (evMult - 1)) : 0;
+        if (evExtraXp > 0 || evExtraCoins > 0) {
+          gameState.eventAwarded[id] = { xp: evExtraXp, coins: evExtraCoins, eventId: activeEvent.id };
+        } else {
+          delete gameState.eventAwarded[id];
+        }
+
+        const totalXpGain = baseXp + comboExtraXp + (focusBonusHit ? Math.round(baseXp * 0.5) : 0) + evExtraXp;
+        const totalCoinGain = baseCoins + comboExtraCoins + (focusBonusHit ? Math.round(baseCoins * 0.5) : 0) + evExtraCoins;
 
         if (!opts.silentFx) {
           playCheckSound(mult);
-          spawnCheckboxFx(anchorRect, totalXpGain, totalCoinGain, mult, focusBonusHit);
+          spawnCheckboxFx(anchorRect, totalXpGain, totalCoinGain, mult, focusBonusHit, evMult > 1 ? activeEvent.shortLabel : '');
         }
       } else if (!nextDone && wasDone) {
         gameChanged = true;
         if (gameState.comboAwarded[id]) {
           delete gameState.comboAwarded[id];
+        }
+        if (gameState.eventAwarded && gameState.eventAwarded[id]) {
+          delete gameState.eventAwarded[id];
         }
         if (Array.isArray(gameState.nightTaskIds)) {
           gameState.nightTaskIds = gameState.nightTaskIds.filter(tid => tid !== id);
@@ -3798,24 +4229,32 @@ create policy "users_manage_own_plan_state"
       }
 
       const dayClearedInfo = nextDone ? checkDayClearCelebration(id) : null;
+      const newQuests = nextDone ? checkAndAwardEventQuests() : [];
       const newBadges = nextDone ? checkAndUnlockBadges() : [];
+      const finaleJustUnlocked = nextDone ? checkGrandFinaleUnlock() : false;
 
       render();
 
       const afterStats = computeGameStats();
-      if (nextDone && afterStats.level > prevLevel) {
+      if (nextDone && afterStats.level > prevLevel && !finaleJustUnlocked) {
         playLevelUpSound();
         showToast('Seviye atladın! Sev. ' + afterStats.level, afterStats.rank + ' rütbesine yükseldin', 'XP +' + afterStats.totalXp, 'level');
       }
+      newQuests.forEach(q => {
+        playBadgeSound();
+        showToast('Etkinlik görevi tamam!', q.title, `+${q.coins} puan`, 'level');
+      });
       newBadges.forEach(b => {
         playBadgeSound();
         showToast('Rozet açıldı: ' + b.title, b.desc, '+' + b.bonusCoins + ' puan', 'badge');
       });
-      if (dayClearedInfo) {
+      if (finaleJustUnlocked) {
+        setTimeout(() => openGrandFinale(true), 220);
+      } else if (dayClearedInfo) {
         setTimeout(() => openCelebrateModal(dayClearedInfo), 260);
       }
 
-      if (gameChanged || newBadges.length > 0 || dayClearedInfo) {
+      if (gameChanged || newQuests.length > 0 || newBadges.length > 0 || dayClearedInfo || finaleJustUnlocked) {
         saveCloudOverrides(true);
       }
 
@@ -4179,6 +4618,164 @@ create policy "users_manage_own_plan_state"
     const GEO_IDS = ['v3_6_3', 'v3_13_3', 'v3_8_6', 'v3_19_3', 'v3_22_4', 'v3_26_3'];
     const EXAM_ALL_IDS = ['v3_9_1', 'v3_16_1', 'v3_23_1'];
 
+    // ── Automatic Date-Driven Seasonal Events ──
+    const FINALE_BONUS_XP = 2500;
+    const FINALE_BONUS_COINS = 1250;
+    const MAX_COMBINED_DISCOUNT_PCT = 35;
+
+    function isDayFull(ctx, iso) {
+      const d = ctx.dayEntries.find(x => x.iso === iso);
+      return d && d.totalCnt > 0 && d.doneCnt === d.totalCnt;
+    }
+
+    const EVENT_DEFS = [
+      {
+        id: 'newyear',
+        title: 'Yılbaşı Kampı',
+        shortLabel: 'Yılbaşı',
+        windowLabel: '31 Ara – 03 Oca',
+        start: '2026-12-31',
+        end: '2027-01-03',
+        mult: 1.25,
+        multLabel: '+%25 XP & puan',
+        ambient: 'snow',
+        discountPct: 10,
+        discountRule: 'all',
+        discountLabel: 'Tüm mağazada ekstra -%10',
+        quests: [
+          {
+            id: 'ny_q1', title: 'Yılbaşı akşamı 4s kapat', xp: 150, coins: 75,
+            eval: () => { const ids = ['v3_1_1', 'v3_7_5']; return { cur: ids.filter(i => checks[i]).length, max: ids.length }; }
+          },
+          {
+            id: 'ny_q2', title: 'Kampın 1 gününü %100 bitir', xp: 200, coins: 100,
+            eval: (ctx) => ({ cur: ['2027-01-01', '2027-01-02', '2027-01-03'].some(iso => isDayFull(ctx, iso)) ? 1 : 0, max: 1 })
+          },
+          {
+            id: 'ny_q3', title: "8'li toplu deneme analizini kapat", xp: 180, coins: 90,
+            eval: () => ({ cur: checks['v3_9_1'] ? 1 : 0, max: 1 })
+          }
+        ]
+      },
+      {
+        id: 'camp2',
+        title: 'Hafta Sonu Kampı',
+        shortLabel: 'Kamp',
+        windowLabel: '09 – 10 Oca',
+        start: '2027-01-09',
+        end: '2027-01-10',
+        mult: 1.2,
+        multLabel: '+%20 XP & puan',
+        ambient: 'horizon',
+        discountPct: 10,
+        discountRule: 'bulk2',
+        discountLabel: '2+ adet alımda ekstra -%10',
+        quests: [
+          {
+            id: 'c2_q1', title: 'Elektrik Alan & Asit-Baz bitir', xp: 180, coins: 90,
+            eval: () => { const ids = ['v3_11_1', 'v3_15_2']; return { cur: ids.filter(i => checks[i]).length, max: ids.length }; }
+          },
+          {
+            id: 'c2_q2', title: '2/3 toplu analizi kapat', xp: 160, coins: 80,
+            eval: () => ({ cur: checks['v3_16_1'] ? 1 : 0, max: 1 })
+          },
+          {
+            id: 'c2_q3', title: 'Paralel Levhalar & Asit-Baz 345', xp: 160, coins: 80,
+            eval: () => { const ids = ['v3_14_1', 'v3_16_3']; return { cur: ids.filter(i => checks[i]).length, max: ids.length }; }
+          }
+        ]
+      },
+      {
+        id: 'exam',
+        title: 'Deneme Hafta Sonu',
+        shortLabel: 'Deneme',
+        windowLabel: '16 – 17 Oca',
+        start: '2027-01-16',
+        end: '2027-01-17',
+        mult: 1.15,
+        examMult: 1.25,
+        multLabel: 'Analizde +%25 · diğerlerinde +%15',
+        ambient: 'horizon',
+        discountPct: 10,
+        discountRule: 'watch',
+        discountLabel: 'Film ve Anime’de ekstra -%10',
+        quests: [
+          {
+            id: 'ex_q1', title: 'Günün denemesini tamamla', xp: 140, coins: 70,
+            eval: () => ({ cur: checks['v3_22_1'] ? 1 : 0, max: 1 })
+          },
+          {
+            id: 'ex_q2', title: '13–16. analizleri bitir (0 kaldı!)', xp: 200, coins: 100,
+            eval: () => ({ cur: checks['v3_23_1'] ? 1 : 0, max: 1 })
+          },
+          {
+            id: 'ex_q3', title: 'İndüksiyon + Çembersel bitir', xp: 180, coins: 90,
+            eval: () => { const ids = ['v3_20_1', 'v3_23_2']; return { cur: ids.filter(i => checks[i]).length, max: ids.length }; }
+          }
+        ]
+      },
+      {
+        id: 'karne',
+        title: 'Karne Günü Finali',
+        shortLabel: 'Karne',
+        windowLabel: '22 Oca',
+        start: '2027-01-22',
+        end: '2027-01-22',
+        mult: 1.5,
+        multLabel: '+%50 Final XP & puan',
+        ambient: 'horizon',
+        discountPct: 15,
+        discountRule: 'all',
+        discountLabel: 'Tüm mağazada ekstra -%15',
+        quests: [
+          {
+            id: 'kr_q1', title: 'Karne günü 4 bloğu kapat', xp: 220, coins: 110,
+            eval: () => { const ids = ['v3_28_1', 'v3_28_2', 'v3_28_3', 'v3_28_4']; return { cur: ids.filter(i => checks[i]).length, max: ids.length }; }
+          },
+          {
+            id: 'kr_q2', title: 'Son günü %100 tamamla', xp: 260, coins: 130,
+            eval: (ctx) => ({ cur: isDayFull(ctx, '2027-01-22') ? 1 : 0, max: 1 })
+          }
+        ]
+      }
+    ];
+
+    function parseIsoLocalMidnight(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getActiveEventState(overrideIso) {
+      const todayIso = overrideIso || toLocalIso(new Date());
+      const active = EVENT_DEFS.find(ev => todayIso >= ev.start && todayIso <= ev.end) || null;
+      let next = null;
+      let daysUntilNext = 0;
+      if (!active) {
+        const upcoming = EVENT_DEFS.filter(ev => ev.start > todayIso).sort((a, b) => a.start.localeCompare(b.start));
+        if (upcoming.length > 0) {
+          next = upcoming[0];
+          daysUntilNext = Math.max(1, Math.round((parseIsoLocalMidnight(next.start) - parseIsoLocalMidnight(todayIso)) / 86400000));
+        }
+      }
+      return { todayIso, active, next, daysUntilNext };
+    }
+
+    function getTaskEventMult(taskObj, activeEvent) {
+      if (!activeEvent) return 1.0;
+      if (activeEvent.id === 'exam' && taskObj && (taskObj.type === 'anl' || taskObj.type === 'tyt')) {
+        return activeEvent.examMult || activeEvent.mult;
+      }
+      return activeEvent.mult || 1.0;
+    }
+
+    function getEventShopDiscountPct(item, qty, activeEvent) {
+      if (!activeEvent) return 0;
+      if (activeEvent.discountRule === 'all') return activeEvent.discountPct;
+      if (activeEvent.discountRule === 'bulk2' && qty >= 2) return activeEvent.discountPct;
+      if (activeEvent.discountRule === 'watch' && item && (item.id === 'rw_film' || item.id === 'rw_anime')) return activeEvent.discountPct;
+      return 0;
+    }
+
     const BADGE_DEFS = [
       {
         id: 'first_spark', title: 'İlk Kıvılcım', desc: 'İlk görevini tamamla.', bonusXp: 80, bonusCoins: 40, icon: 'spark',
@@ -4307,6 +4904,110 @@ create policy "users_manage_own_plan_state"
       {
         id: 'legend_26', title: '26 Gün Efsanesi', desc: '126 saatlik tüm programı %100 tamamla.', bonusXp: 1000, bonusCoins: 500, icon: 'trophy',
         eval: (ctx) => ({ cur: ctx.doneCnt, max: ctx.totalCnt })
+      },
+      // +10 new permanent YKS milestone badges
+      {
+        id: 'monday_warrior', title: 'Pazartesi Savaşçısı', desc: 'Tüm 4 Pazartesi 21:00 sonrası görevini bitir.', bonusXp: 280, bonusCoins: 140, icon: 'moon',
+        eval: () => {
+          const ids = ['v3_4_2', 'v3_10_1', 'v3_10_2', 'v3_15_1', 'v3_24_1'];
+          return { cur: ids.filter(id => checks[id]).length, max: ids.length };
+        }
+      },
+      {
+        id: 'focus_sessions_5', title: 'Beş Odak Serisi', desc: 'Odak sayacıyla 5 oturum tamamla.', bonusXp: 220, bonusCoins: 110, icon: 'clock',
+        eval: () => ({ cur: Math.min(5, gameState.focusSessions || 0), max: 5 })
+      },
+      {
+        id: 'focus_300', title: 'Derin Odak (300 dk)', desc: 'Odak sayacıyla toplam 300 dk çalış.', bonusXp: 420, bonusCoins: 210, icon: 'clock',
+        eval: () => ({ cur: Math.min(300, gameState.focusMinutes || 0), max: 300 })
+      },
+      {
+        id: 'bulk_saver', title: 'Toplu Alım Ustası', desc: 'Mağazadan 2+ adet indirimli ödül al.', bonusXp: 160, bonusCoins: 80, icon: 'gift',
+        eval: () => ({ cur: (gameState.claimLog || []).some(c => (c.qty || 1) >= 2) ? 1 : 0, max: 1 })
+      },
+      {
+        id: 'reward_3', title: 'Dengeli Motivasyon', desc: 'Ödül mağazasından 3 kez ödül aç.', bonusXp: 180, bonusCoins: 90, icon: 'gift',
+        eval: () => ({ cur: Math.min(3, (gameState.claimLog || []).length), max: 3 })
+      },
+      {
+        id: 'day_clear_5', title: '5 Kusursuz Gün', desc: '5 farklı günü eksiksiz %100 kapat.', bonusXp: 300, bonusCoins: 150, icon: 'award',
+        eval: (ctx) => ({ cur: Math.min(5, ctx.dayEntries.filter(d => d.totalCnt > 0 && d.doneCnt === d.totalCnt).length), max: 5 })
+      },
+      {
+        id: 'day_clear_15', title: '15 Kusursuz Gün', desc: '15 farklı günü eksiksiz %100 kapat.', bonusXp: 600, bonusCoins: 300, icon: 'trophy',
+        eval: (ctx) => ({ cur: Math.min(15, ctx.dayEntries.filter(d => d.totalCnt > 0 && d.doneCnt === d.totalCnt).length), max: 15 })
+      },
+      {
+        id: 'chem_denge', title: 'Denge & KÇÇ Ustası', desc: 'Asit-Baz ve KÇÇ video + 345 bloklarını kapat.', bonusXp: 280, bonusCoins: 140, icon: 'layers',
+        eval: () => {
+          const ids = ['v3_15_2', 'v3_16_3', 'v3_18_1', 'v3_19_1'];
+          return { cur: ids.filter(id => checks[id]).length, max: ids.length };
+        }
+      },
+      {
+        id: 'fiz_elektrik', title: 'Elektrik & Manyetizma', desc: 'Elektrik, Levha ve Manyetizma bloklarını bitir.', bonusXp: 340, bonusCoins: 170, icon: 'bolt',
+        eval: () => {
+          const ids = ['v3_11_1', 'v3_12_1', 'v3_14_1', 'v3_15_1', 'v3_16_2', 'v3_17_1'];
+          return { cur: ids.filter(id => checks[id]).length, max: ids.length };
+        }
+      },
+      {
+        id: 'early_week', title: 'İlk Hafta Tamam', desc: '1. Haftanın tüm 7 gününü %100 bitir.', bonusXp: 380, bonusCoins: 190, icon: 'award',
+        eval: (ctx) => {
+          const w1 = ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'];
+          return { cur: w1.filter(iso => isDayFull(ctx, iso)).length, max: 7 };
+        }
+      },
+      // +10 seasonal event-exclusive badges (only earnable during their real event dates)
+      {
+        id: 'ev_ny_eve', eventId: 'newyear', eventWindow: '31 Ara – 03 Oca',
+        title: 'Gece Yarısı İradesi', desc: 'Yılbaşı akşamı görevlerini %100 kapat.', bonusXp: 200, bonusCoins: 100, icon: 'moon',
+        eval: (ctx) => ({ cur: isDayFull(ctx, '2026-12-31') ? 1 : 0, max: 1 })
+      },
+      {
+        id: 'ev_ny_jan1', eventId: 'newyear', eventWindow: '31 Ara – 03 Oca',
+        title: 'İlk Gün Fırtınası', desc: '01 Ocak 10s kamp gününü %100 bitir.', bonusXp: 240, bonusCoins: 120, icon: 'flame',
+        eval: (ctx) => ({ cur: isDayFull(ctx, '2027-01-01') ? 1 : 0, max: 1 })
+      },
+      {
+        id: 'ev_ny_trio', eventId: 'newyear', eventWindow: '31 Ara – 03 Oca',
+        title: 'Yılbaşı Üçlüsü', desc: '01–03 Ocak üçlü kampını %100 kapat.', bonusXp: 360, bonusCoins: 180, icon: 'trophy',
+        eval: (ctx) => ({ cur: ['2027-01-01', '2027-01-02', '2027-01-03'].filter(iso => isDayFull(ctx, iso)).length, max: 3 })
+      },
+      {
+        id: 'ev_ny_anl', eventId: 'newyear', eventWindow: '31 Ara – 03 Oca',
+        title: 'Yeni Yıl İlk Analiz', desc: "03.01 tarihli 8'li toplu analizi tamamla.", bonusXp: 200, bonusCoins: 100, icon: 'layers',
+        eval: () => ({ cur: checks['v3_9_1'] ? 1 : 0, max: 1 })
+      },
+      {
+        id: 'ev_c2_day1', eventId: 'camp2', eventWindow: '09 – 10 Oca',
+        title: 'Cumartesi Makinesi', desc: '09 Ocak 10s kamp gününü %100 bitir.', bonusXp: 260, bonusCoins: 130, icon: 'bolt',
+        eval: (ctx) => ({ cur: isDayFull(ctx, '2027-01-09') ? 1 : 0, max: 1 })
+      },
+      {
+        id: 'ev_c2_full', eventId: 'camp2', eventWindow: '09 – 10 Oca',
+        title: 'İkili Kamp Fatihi', desc: '09–10 Ocak hafta sonu kampını %100 kapat.', bonusXp: 380, bonusCoins: 190, icon: 'trophy',
+        eval: (ctx) => ({ cur: ['2027-01-09', '2027-01-10'].filter(iso => isDayFull(ctx, iso)).length, max: 2 })
+      },
+      {
+        id: 'ev_ex_zero', eventId: 'exam', eventWindow: '16 – 17 Oca',
+        title: 'Sıfır Birikmiş Deneme', desc: 'Günün denemesi ve son toplu analizi bitir.', bonusXp: 260, bonusCoins: 130, icon: 'layers',
+        eval: () => { const ids = ['v3_22_1', 'v3_23_1']; return { cur: ids.filter(id => checks[id]).length, max: ids.length }; }
+      },
+      {
+        id: 'ev_ex_phys', eventId: 'exam', eventWindow: '16 – 17 Oca',
+        title: 'Final Fizik Dalgası', desc: 'İndüksiyon, soru ve Çembersel bloklarını kapat.', bonusXp: 280, bonusCoins: 140, icon: 'bolt',
+        eval: () => { const ids = ['v3_20_1', 'v3_21_1', 'v3_23_2']; return { cur: ids.filter(id => checks[id]).length, max: ids.length }; }
+      },
+      {
+        id: 'ev_kr_finish', eventId: 'karne', eventWindow: '22 Oca',
+        title: 'Karne Günü Şampiyonu', desc: '22 Ocak final gününü %100 kapat.', bonusXp: 320, bonusCoins: 160, icon: 'trophy',
+        eval: (ctx) => ({ cur: isDayFull(ctx, '2027-01-22') ? 1 : 0, max: 1 })
+      },
+      {
+        id: 'ev_kr_clean', eventId: 'karne', eventWindow: '22 Oca',
+        title: 'Final Kapanışı', desc: 'Karne gününün 4 bloğunu eksiksiz tamamla.', bonusXp: 240, bonusCoins: 120, icon: 'award',
+        eval: () => { const ids = ['v3_28_1', 'v3_28_2', 'v3_28_3', 'v3_28_4']; return { cur: ids.filter(id => checks[id]).length, max: ids.length }; }
       }
     ];
 
@@ -4317,6 +5018,10 @@ create policy "users_manage_own_plan_state"
         comboLastTs: 0,
         comboPeak: 1.0,
         comboAwarded: {},
+        eventAwarded: {},
+        eventQuestsAwarded: {},
+        grandFinaleAwarded: false,
+        grandFinaleDate: '',
         focusBonusIds: [],
         focusSessions: 0,
         focusMinutes: 0,
@@ -4354,6 +5059,10 @@ create policy "users_manage_own_plan_state"
         comboLastTs: Number.isFinite(raw.comboLastTs) ? raw.comboLastTs : 0,
         comboPeak: Number.isFinite(raw.comboPeak) ? raw.comboPeak : 1.0,
         comboAwarded: raw.comboAwarded && typeof raw.comboAwarded === 'object' ? raw.comboAwarded : {},
+        eventAwarded: raw.eventAwarded && typeof raw.eventAwarded === 'object' ? raw.eventAwarded : {},
+        eventQuestsAwarded: raw.eventQuestsAwarded && typeof raw.eventQuestsAwarded === 'object' ? raw.eventQuestsAwarded : {},
+        grandFinaleAwarded: !!raw.grandFinaleAwarded,
+        grandFinaleDate: typeof raw.grandFinaleDate === 'string' ? raw.grandFinaleDate : '',
         focusBonusIds: Array.isArray(raw.focusBonusIds) ? raw.focusBonusIds : [],
         focusSessions: Number.isFinite(raw.focusSessions) ? raw.focusSessions : 0,
         focusMinutes: Number.isFinite(raw.focusMinutes) ? raw.focusMinutes : 0,
@@ -4382,7 +5091,9 @@ create policy "users_manage_own_plan_state"
       return (gameState.focusSessions || 0) > 0
         || (gameState.claimLog || []).length > 0
         || Object.keys(gameState.unlockedBadges || {}).length > 0
-        || (gameState.dayClearAwarded || []).length > 0;
+        || (gameState.dayClearAwarded || []).length > 0
+        || Object.keys(gameState.eventQuestsAwarded || {}).length > 0
+        || !!gameState.grandFinaleAwarded;
     }
 
     function applyCloudPayload(rawOverrides) {
@@ -4480,11 +5191,31 @@ create policy "users_manage_own_plan_state"
           }
         });
       }
-      // Clean orphan comboAwarded entries for unchecked tasks
+      // Clean orphan comboAwarded & eventAwarded entries for unchecked tasks
       if (gameState.comboAwarded && typeof gameState.comboAwarded === 'object') {
         Object.keys(gameState.comboAwarded).forEach(tid => {
           if (!checks[tid]) delete gameState.comboAwarded[tid];
         });
+      }
+      if (gameState.eventAwarded && typeof gameState.eventAwarded === 'object') {
+        Object.keys(gameState.eventAwarded).forEach(tid => {
+          if (!checks[tid]) delete gameState.eventAwarded[tid];
+        });
+      }
+      // Roll back event mini-quests if condition is no longer satisfied
+      if (gameState.eventQuestsAwarded && typeof gameState.eventQuestsAwarded === 'object') {
+        const allQuests = EVENT_DEFS.flatMap(ev => ev.quests);
+        Object.keys(gameState.eventQuestsAwarded).forEach(qid => {
+          const qDef = allQuests.find(q => q.id === qid);
+          if (!qDef || qDef.eval(ctx).cur < qDef.eval(ctx).max) {
+            delete gameState.eventQuestsAwarded[qid];
+          }
+        });
+      }
+      // Roll back Grand Finale bonus if program drops below 100%
+      if (ctx.totalCnt === 0 || ctx.doneCnt < ctx.totalCnt) {
+        gameState.grandFinaleAwarded = false;
+        gameState.grandFinaleDate = '';
       }
       if (ctx.doneCnt === 0) {
         gameState.nightTaskIds = [];
@@ -4494,7 +5225,7 @@ create policy "users_manage_own_plan_state"
 
     function computeGameStats() {
       const effPlan = buildEffectivePlan();
-      let taskXp = 0, taskCoins = 0, comboXp = 0, comboCoins = 0, focusXp = 0, focusCoins = 0;
+      let taskXp = 0, taskCoins = 0, comboXp = 0, comboCoins = 0, focusXp = 0, focusCoins = 0, eventXp = 0, eventCoins = 0;
       effPlan.forEach(w => w.days.forEach(d => d.tasks.forEach(t => {
         if (!checks[t.id]) return;
         const bXp = Math.round(t.hrs * 100);
@@ -4506,11 +5237,20 @@ create policy "users_manage_own_plan_state"
           comboXp += ca.xp || 0;
           comboCoins += ca.coins || 0;
         }
+        const ea = gameState.eventAwarded && gameState.eventAwarded[t.id];
+        if (ea) {
+          eventXp += ea.xp || 0;
+          eventCoins += ea.coins || 0;
+        }
         if (gameState.focusBonusIds.includes(t.id)) {
           focusXp += Math.round(bXp * 0.5);
           focusCoins += Math.round(bCoins * 0.5);
         }
       })));
+      const eventQuestXp = Object.values(gameState.eventQuestsAwarded || {}).reduce((s, q) => s + (q.xp || 0), 0);
+      const eventQuestCoins = Object.values(gameState.eventQuestsAwarded || {}).reduce((s, q) => s + (q.coins || 0), 0);
+      const finaleXp = gameState.grandFinaleAwarded ? FINALE_BONUS_XP : 0;
+      const finaleCoins = gameState.grandFinaleAwarded ? FINALE_BONUS_COINS : 0;
       const freeXp = (gameState.freeFocusCount || 0) * 40;
       const freeCoins = (gameState.freeFocusCount || 0) * 20;
       const dayClearXp = (gameState.dayClearAwarded || []).length * 150;
@@ -4524,8 +5264,8 @@ create policy "users_manage_own_plan_state"
         }
       });
 
-      const totalXp = taskXp + comboXp + focusXp + freeXp + dayClearXp + badgeXp;
-      const earnedCoins = taskCoins + comboCoins + focusCoins + freeCoins + dayClearCoins + badgeCoins;
+      const totalXp = taskXp + comboXp + focusXp + eventXp + eventQuestXp + finaleXp + freeXp + dayClearXp + badgeXp;
+      const earnedCoins = taskCoins + comboCoins + focusCoins + eventCoins + eventQuestCoins + finaleCoins + freeCoins + dayClearCoins + badgeCoins;
       const spentCoins = (gameState.claimLog || []).reduce((sum, c) => sum + (c.cost || 0), 0);
       const coins = Math.max(0, earnedCoins - spentCoins);
 
@@ -4556,11 +5296,42 @@ create policy "users_manage_own_plan_state"
       };
     }
 
+    function checkAndAwardEventQuests() {
+      const evState = getActiveEventState();
+      if (!evState.active) return [];
+      const ctx = computeGameContext();
+      const awarded = [];
+      evState.active.quests.forEach(q => {
+        if (gameState.eventQuestsAwarded[q.id]) return;
+        const p = q.eval(ctx);
+        if (p.cur >= p.max) {
+          gameState.eventQuestsAwarded[q.id] = { xp: q.xp, coins: q.coins };
+          awarded.push(q);
+        }
+      });
+      if (awarded.length > 0) saveGameStateLocal();
+      return awarded;
+    }
+
+    function checkGrandFinaleUnlock() {
+      const ctx = computeGameContext();
+      if (ctx.totalCnt > 0 && ctx.doneCnt === ctx.totalCnt && !gameState.grandFinaleAwarded) {
+        gameState.grandFinaleAwarded = true;
+        gameState.grandFinaleDate = toLocalIso(new Date());
+        saveGameStateLocal();
+        return true;
+      }
+      return false;
+    }
+
     function checkAndUnlockBadges() {
       const ctx = computeGameContext();
+      const evState = getActiveEventState();
       const newlyUnlocked = [];
       BADGE_DEFS.forEach(b => {
         if (gameState.unlockedBadges[b.id]) return;
+        // Seasonal badges can ONLY be earned while their real event date window is live
+        if (b.eventId && (!evState.active || evState.active.id !== b.eventId)) return;
         const p = b.eval(ctx);
         if (p.cur >= p.max) {
           gameState.unlockedBadges[b.id] = Date.now();
@@ -4611,6 +5382,236 @@ create policy "users_manage_own_plan_state"
       document.getElementById('coinsVal').textContent = s.coins;
       const unlockedCnt = BADGE_DEFS.filter(b => gameState.unlockedBadges[b.id]).length;
       document.getElementById('badgesCountVal').textContent = `${unlockedCnt} / ${BADGE_DEFS.length}`;
+      applyEventThemeAndAmbient();
+      renderEventStrip();
+      renderFinalTeaser();
+    }
+
+    let lastRenderedAmbientKey = '__init__';
+    function applyEventThemeAndAmbient() {
+      const evState = getActiveEventState();
+      const ctx = computeGameContext();
+      const isFinaleUnlocked = ctx.totalCnt > 0 && ctx.doneCnt === ctx.totalCnt;
+      const root = document.documentElement;
+      if (isFinaleUnlocked) {
+        root.setAttribute('data-finale', 'unlocked');
+        root.removeAttribute('data-event');
+      } else {
+        root.removeAttribute('data-finale');
+        if (evState.active) root.setAttribute('data-event', evState.active.id);
+        else root.removeAttribute('data-event');
+      }
+
+      const layer = document.getElementById('eventAmbientLayer');
+      if (!layer) return;
+      const key = isFinaleUnlocked ? 'finale' : (evState.active ? evState.active.id : 'none');
+      if (key === lastRenderedAmbientKey) return;
+      lastRenderedAmbientKey = key;
+
+      if (key === 'none') {
+        layer.innerHTML = '';
+        return;
+      }
+      if (evState.active && evState.active.ambient === 'snow' && !isFinaleUnlocked) {
+        const flakes = Array.from({ length: 18 }, (_, i) => {
+          const size = 2 + (i % 3);
+          const left = ((i * 53 + 7) % 100);
+          const dur = 11 + (i % 6) * 2.2;
+          const delay = -((i * 1.9) % 14);
+          const drift = (i % 2 === 0 ? 1 : -1) * (14 + (i % 4) * 9);
+          const op = (0.18 + (i % 3) * 0.08).toFixed(2);
+          return `<span class="snow-flake" style="width:${size}px;height:${size}px;left:${left}%;animation-duration:${dur.toFixed(1)}s;animation-delay:${delay.toFixed(1)}s;--flake-drift:${drift}px;--flake-op:${op};"></span>`;
+        }).join('');
+        layer.innerHTML = `<div class="ambient-horizon"></div>${flakes}`;
+      } else {
+        layer.innerHTML = '<div class="ambient-horizon"></div>';
+      }
+    }
+
+    function renderEventStrip() {
+      const el = document.getElementById('eventStrip');
+      if (!el) return;
+      const evState = getActiveEventState();
+      const ctx = computeGameContext();
+      if (evState.active) {
+        const ev = evState.active;
+        el.className = 'event-strip is-active';
+        const questsHtml = ev.quests.map(q => {
+          const p = q.eval(ctx);
+          const isDone = !!gameState.eventQuestsAwarded[q.id] || p.cur >= p.max;
+          return `
+            <div class="event-quest-item ${isDone ? 'done' : ''}">
+              <span class="event-quest-name">${escapeHtml(q.title)}</span>
+              <span class="event-quest-meta">${isDone ? `Tamamlandı · +${q.coins} p` : `${p.cur}/${p.max} · +${q.xp} XP / +${q.coins} p`}</span>
+            </div>`;
+        }).join('');
+        el.innerHTML = `
+          <div class="event-strip-head">
+            <span class="event-strip-title">${escapeHtml(ev.title)} aktif · ${escapeHtml(ev.windowLabel)}</span>
+            <span class="event-strip-meta">${escapeHtml(ev.multLabel)} · ${escapeHtml(ev.discountLabel)}</span>
+          </div>
+          <div class="event-quests">${questsHtml}</div>`;
+      } else if (evState.next) {
+        const n = evState.next;
+        el.className = 'event-strip';
+        el.innerHTML = `
+          <div class="event-strip-head">
+            <span class="event-strip-title">Sıradaki etkinlik: ${escapeHtml(n.title)}</span>
+            <span class="event-strip-meta">${escapeHtml(n.windowLabel)} (${evState.daysUntilNext} gün sonra) · ${escapeHtml(n.multLabel)} · ${escapeHtml(n.discountLabel)}</span>
+          </div>`;
+      } else {
+        el.className = 'event-strip';
+        el.innerHTML = `
+          <div class="event-strip-head">
+            <span class="event-strip-title">Tüm sezon etkinlikleri tamamlandı</span>
+            <span class="event-strip-meta">Büyük final için 26 günü %100 kapat</span>
+          </div>`;
+      }
+    }
+
+    function renderFinalTeaser() {
+      const vault = document.getElementById('finalVault');
+      if (!vault) return;
+      const ctx = computeGameContext();
+      const total = ctx.totalCnt || 82;
+      const done = ctx.doneCnt || 0;
+      const leftCnt = Math.max(0, total - done);
+      const doneHrs = Math.round((ctx.doneHrs || 0) * 10) / 10;
+      const ratio = total > 0 ? Math.min(1, done / total) : 0;
+      const unlocked = total > 0 && done === total;
+
+      const lockSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+      const trophySvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>';
+
+      if (unlocked) {
+        vault.className = 'final-vault unlocked';
+        const dStr = gameState.grandFinaleDate ? gameState.grandFinaleDate.split('-').reverse().join('.') : 'Bugün';
+        vault.innerHTML = `
+          <div class="final-vault-top">
+            <div class="final-vault-left">
+              <span class="vault-seal" aria-hidden="true">${trophySvg}</span>
+              <div>
+                <div class="final-vault-title">26 Günlük Büyük Final Açıldı</div>
+                <div class="final-vault-sub">126 saatin tamamı bitti · ${escapeHtml(dStr)} · +2.500 XP &amp; Altın Efsane Teması aktif</div>
+              </div>
+            </div>
+            <div class="final-vault-right">
+              <button type="button" class="btn-gold btn-sm" style="height:36px;padding:0 14px;" onclick="event.stopPropagation(); openGrandFinale(true);">Kutlamayı aç</button>
+              <button type="button" class="btn-ghost btn-sm" style="height:36px;padding:0 14px;" onclick="event.stopPropagation(); copyGrandFinaleSummary();">Özeti kopyala</button>
+            </div>
+          </div>
+          <div class="final-vault-bar"><div class="final-vault-fill" style="transform:scaleX(1)"></div></div>`;
+      } else {
+        vault.className = 'final-vault locked';
+        const pct = Math.round(ratio * 100);
+        vault.innerHTML = `
+          <div class="final-vault-top">
+            <div class="final-vault-left">
+              <span class="vault-seal" aria-hidden="true">${lockSvg}</span>
+              <div>
+                <div class="final-vault-title">26 Günlük Büyük Final · Kilitli</div>
+                <div class="final-vault-sub">126 saat tamamlandığında açılır · büyük final bonusu ve ???</div>
+              </div>
+            </div>
+            <div class="final-vault-right">
+              <span class="final-vault-counter">${done} / ${total} blok · ${formatHours(doneHrs)}s · %${pct}</span>
+            </div>
+          </div>
+          <div class="final-vault-bar"><div class="final-vault-fill" style="transform:scaleX(${ratio.toFixed(4)})"></div></div>`;
+      }
+    }
+
+    function onFinalVaultClick() {
+      const ctx = computeGameContext();
+      if (ctx.totalCnt > 0 && ctx.doneCnt === ctx.totalCnt) {
+        openGrandFinale(false);
+        return;
+      }
+      const vault = document.getElementById('finalVault');
+      if (vault) {
+        vault.classList.remove('nudge');
+        void vault.offsetWidth;
+        vault.classList.add('nudge');
+      }
+      const leftCnt = Math.max(0, ctx.totalCnt - ctx.doneCnt);
+      const leftHrs = Math.max(0, Math.round((126 - ctx.doneHrs) * 10) / 10);
+      showToast('Final kilidi kapalı', `${leftCnt} blok (${formatHours(leftHrs)}s) daha tamamlayınca büyük sürpriz açılıyor.`, `%${ctx.totalCnt ? Math.round((ctx.doneCnt / ctx.totalCnt) * 100) : 0}`, 'badge');
+    }
+
+    function playGrandFinaleSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      [392, 493.88, 587.33, 659.25, 783.99, 987.77, 1174.66].forEach((f, i) => {
+        playTone(ctx, f, i * 0.085, i === 6 ? 0.85 : 0.42, i === 6 ? 0.14 : 0.1, i % 2 === 0 ? 'triangle' : 'sine');
+      });
+    }
+
+    function spawnGrandConfetti() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const layer = document.getElementById('fxLayer');
+      if (!layer) return;
+      const colors = ['#f5c542', '#eab308', '#eceef2', '#38a879', '#9ec5f0'];
+      for (let i = 0; i < 56; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'finale-confetti';
+        piece.style.left = Math.round(Math.random() * 100) + 'vw';
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty('--cf-dx', Math.round((Math.random() - 0.5) * 180) + 'px');
+        piece.style.setProperty('--cf-rot', Math.round((Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 540)) + 'deg');
+        piece.style.setProperty('--cf-dur', (2.1 + Math.random() * 1.4).toFixed(2) + 's');
+        piece.style.animationDelay = (Math.random() * 0.45).toFixed(2) + 's';
+        layer.appendChild(piece);
+        setTimeout(() => piece.remove(), 4200);
+      }
+    }
+
+    function openGrandFinale(withFx = true) {
+      const overlay = document.getElementById('grandFinaleOverlay');
+      const grid = document.getElementById('finaleStatsGrid');
+      if (!overlay || !grid) return;
+      const ctx = computeGameContext();
+      const s = computeGameStats();
+      const unlockedCnt = BADGE_DEFS.filter(b => gameState.unlockedBadges[b.id]).length;
+      const dStr = gameState.grandFinaleDate ? gameState.grandFinaleDate.split('-').reverse().join('.') : toLocalIso(new Date()).split('-').reverse().join('.');
+      document.getElementById('finaleSub').textContent = `${ctx.totalCnt} blok ve ${formatHours(ctx.doneHrs)} saatlik program ${dStr} tarihinde eksiksiz kapatıldı.`;
+      grid.innerHTML = `
+        <div class="finale-stat"><span class="finale-stat-val gold">${s.totalXp}</span><span class="finale-stat-lbl">Toplam XP</span></div>
+        <div class="finale-stat"><span class="finale-stat-val gold">${s.earnedCoins}</span><span class="finale-stat-lbl">Kazanılan puan</span></div>
+        <div class="finale-stat"><span class="finale-stat-val">${formatHours(ctx.doneHrs)}s</span><span class="finale-stat-lbl">Çalışma süresi</span></div>
+        <div class="finale-stat"><span class="finale-stat-val done">${unlockedCnt}/${BADGE_DEFS.length}</span><span class="finale-stat-lbl">Açılan rozet</span></div>
+        <div class="finale-stat"><span class="finale-stat-val">${gameState.focusMinutes || 0} dk</span><span class="finale-stat-lbl">Odak süresi</span></div>
+        <div class="finale-stat"><span class="finale-stat-val">x${(gameState.comboPeak || 1).toFixed(2).replace(/\.?0+$/, '')}</span><span class="finale-stat-lbl">Zirve kombo</span></div>
+        <div class="finale-stat"><span class="finale-stat-val done">${ctx.bestStreak} gün</span><span class="finale-stat-lbl">En uzun seri</span></div>
+        <div class="finale-stat"><span class="finale-stat-val">Sev. ${s.level}</span><span class="finale-stat-lbl">${escapeHtml(s.rank)}</span></div>`;
+      overlay.classList.add('open');
+      if (withFx) {
+        playGrandFinaleSound();
+        spawnGrandConfetti();
+      }
+    }
+
+    function closeGrandFinale() {
+      const overlay = document.getElementById('grandFinaleOverlay');
+      if (overlay) overlay.classList.remove('open');
+    }
+
+    async function copyGrandFinaleSummary() {
+      const ctx = computeGameContext();
+      const s = computeGameStats();
+      const unlockedCnt = BADGE_DEFS.filter(b => gameState.unlockedBadges[b.id]).length;
+      const dStr = gameState.grandFinaleDate ? gameState.grandFinaleDate.split('-').reverse().join('.') : toLocalIso(new Date()).split('-').reverse().join('.');
+      const txt = [
+        'YKS 26 Günlük Program — %100 TAMAMLANDI',
+        `Bitiş: ${dStr} | ${formatHours(ctx.doneHrs)} saat · ${ctx.doneCnt}/${ctx.totalCnt} blok`,
+        `Seviye: Sev. ${s.level} (${s.rank}) | Toplam XP: ${s.totalXp}`,
+        `Rozet: ${unlockedCnt}/${BADGE_DEFS.length} | Odak: ${gameState.focusMinutes || 0} dk | En uzun seri: ${ctx.bestStreak} gün`
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('Özet kopyalandı', 'Başarı kartı panoya kopyalandı.', 'Hazır', 'level');
+      } catch {
+        showToast('Kopyalanamadı', 'Tarayıcı pano izni vermedi.', '', 'badge');
+      }
     }
 
     // ── Web Audio API Synthesized Tactile Sound Engine ──
@@ -4719,7 +5720,7 @@ create policy "users_manage_own_plan_state"
     }
 
     // ── Micro-Burst Sparks & Floating +XP ──
-    function spawnCheckboxFx(rect, xpGain, coinGain, mult, hasFocusBonus) {
+    function spawnCheckboxFx(rect, xpGain, coinGain, mult, hasFocusBonus, eventTag = '') {
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const layer = document.getElementById('fxLayer');
       if (!layer) return;
@@ -4727,10 +5728,11 @@ create policy "users_manage_own_plan_state"
       const cy = rect ? rect.top + rect.height / 2 : window.innerHeight * 0.4;
 
       const label = document.createElement('div');
-      label.className = 'xp-float' + (mult >= 1.5 ? ' combo' : '');
+      label.className = 'xp-float' + (mult >= 1.5 || eventTag ? ' combo' : '');
       const parts = [`+${xpGain} XP`, `+${coinGain} puan`];
       if (mult > 1) parts.push(`x${mult.toFixed(mult % 1 === 0 ? 1 : 2).replace(/0$/, '')}`);
       if (hasFocusBonus) parts.push('odak');
+      if (eventTag) parts.push(eventTag);
       label.textContent = parts.join(' · ');
       label.style.left = Math.min(window.innerWidth - 110, Math.max(95, cx + 38)) + 'px';
       label.style.top = Math.max(56, cy - 8) + 'px';
@@ -5056,18 +6058,21 @@ create policy "users_manage_own_plan_state"
       renderRewardsAndBadges();
     }
 
-    function getBulkPricing(unitCost, qty) {
+    function getBulkPricing(unitCost, qty, item = null) {
       const safeQty = Math.max(1, Math.min(REWARD_MAX_QTY, qty || 1));
-      let pct = 0;
+      let bulkPct = 0;
       for (const tier of BULK_DISCOUNT_TIERS) {
-        if (safeQty >= tier.minQty) pct = tier.pct;
+        if (safeQty >= tier.minQty) bulkPct = tier.pct;
       }
+      const evState = getActiveEventState();
+      const evPct = item ? getEventShopDiscountPct(item, safeQty, evState.active) : 0;
+      const pct = Math.min(MAX_COMBINED_DISCOUNT_PCT, bulkPct + evPct);
       const rawTotal = unitCost * safeQty;
       const total = pct > 0
         ? Math.max(5, Math.floor((rawTotal * (1 - pct / 100)) / 5) * 5)
         : rawTotal;
       const savings = Math.max(0, rawTotal - total);
-      return { qty: safeQty, pct, rawTotal, total, savings };
+      return { qty: safeQty, bulkPct, evPct, pct, rawTotal, total, savings, eventLabel: evPct > 0 && evState.active ? evState.active.shortLabel : '' };
     }
 
     function deleteReward(id) {
@@ -5082,7 +6087,7 @@ create policy "users_manage_own_plan_state"
       const rw = gameState.rewards.find(r => r.id === id);
       if (!rw) return;
       const qty = getRewardQty(id);
-      const pricing = getBulkPricing(rw.cost, qty);
+      const pricing = getBulkPricing(rw.cost, qty, rw);
       const stats = computeGameStats();
       if (stats.coins < pricing.total) return;
 
@@ -5102,7 +6107,7 @@ create policy "users_manage_own_plan_state"
       saveGameStateLocal();
       render();
       const toastSub = pricing.savings > 0
-        ? `Çoklu alımla -${pricing.savings} puan (%${pricing.pct}) indirim kazandın!`
+        ? `${pricing.eventLabel ? pricing.eventLabel + ' + ' : ''}indirimle -${pricing.savings} puan (%${pricing.pct}) tasarruf!`
         : 'Hak ettin, keyfini çıkar!';
       showToast('Ödül açıldı: ' + labelTitle, toastSub, `-${pricing.total} puan`, 'level');
       newBadges.forEach(b => {
@@ -5145,27 +6150,47 @@ create policy "users_manage_own_plan_state"
       document.getElementById('shopTotalXp').textContent = stats.totalXp;
       document.getElementById('shopFocusSessions').textContent = gameState.focusSessions || 0;
 
+      const evState = getActiveEventState();
+      const evBannerSlot = document.getElementById('eventRewardsBannerSlot');
+      if (evBannerSlot) {
+        if (evState.active) {
+          evBannerSlot.innerHTML = `
+            <div class="event-strip is-active" style="margin-top:0;">
+              <div class="event-strip-head">
+                <span class="event-strip-title">${escapeHtml(evState.active.title)} mağaza fırsatı · ${escapeHtml(evState.active.windowLabel)}</span>
+                <span class="event-strip-meta">${escapeHtml(evState.active.discountLabel)} · Toplu indirimle toplam maks -%${MAX_COMBINED_DISCOUNT_PCT}</span>
+              </div>
+            </div>`;
+        } else {
+          evBannerSlot.innerHTML = '';
+        }
+      }
+
       const listEl = document.getElementById('rewardList');
       if (!gameState.rewards.length) {
         listEl.innerHTML = '<div class="empty-state" style="padding:24px 0;"><p>Henüz ödül eklemedin. Yukarıdan kendine ilk ödülü ekle.</p></div>';
       } else {
         listEl.innerHTML = gameState.rewards.map(r => {
           const qty = getRewardQty(r.id);
-          const pricing = getBulkPricing(r.cost, qty);
+          const pricing = getBulkPricing(r.cost, qty, r);
           const canBuy = stats.coins >= pricing.total;
           const prog = pricing.total > 0 ? Math.min(1, stats.coins / pricing.total) : 1;
           const delSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
           const tierBtns = BULK_DISCOUNT_TIERS.map(t => {
-            const isActive = pricing.pct === t.pct;
+            const isActive = pricing.bulkPct === t.pct;
             const targetQty = qty >= t.minQty && isActive ? qty : t.minQty;
             return `<button type="button" class="bulk-tier-btn ${isActive ? 'active' : ''}" onclick="setRewardQty('${r.id}', ${targetQty})" title="${t.minQty} veya daha fazla alımda %${t.pct} indirim">${t.minQty}+: -%${t.pct}</button>`;
           }).join('');
+          const evNote = pricing.evPct > 0
+            ? `<span class="event-discount-note">${escapeHtml(pricing.eventLabel)} -%${pricing.evPct}</span>`
+            : '';
           return `
             <div class="reward-row">
               <div class="reward-info">
                 <div class="reward-title-line">
                   <span class="reward-title">${escapeHtml(r.title)}</span>
                   <span class="reward-unit">${r.cost} p/adet</span>
+                  ${evNote}
                 </div>
                 ${r.note ? `<div class="reward-note">${escapeHtml(r.note)}</div>` : ''}
                 <div class="reward-bulk-tiers" aria-label="Çoklu alım indirim kademeleri">${tierBtns}</div>
@@ -5205,9 +6230,47 @@ create policy "users_manage_own_plan_state"
           </div>`).join('');
       }
 
-      const unlockedCnt = BADGE_DEFS.filter(b => gameState.unlockedBadges[b.id]).length;
-      document.getElementById('badgesSummaryMeta').textContent = `${unlockedCnt} / ${BADGE_DEFS.length} açıldı`;
-      document.getElementById('badgesGrid').innerHTML = BADGE_DEFS.map(b => {
+      const seasonalDefs = BADGE_DEFS.filter(b => !!b.eventId);
+      const permanentDefs = BADGE_DEFS.filter(b => !b.eventId);
+
+      const sUnlocked = seasonalDefs.filter(b => gameState.unlockedBadges[b.id]).length;
+      const seasonalMeta = document.getElementById('seasonalBadgesMeta');
+      const seasonalGrid = document.getElementById('seasonalBadgesGrid');
+      if (seasonalMeta && seasonalGrid) {
+        seasonalMeta.textContent = `${sUnlocked} / ${seasonalDefs.length} açıldı`;
+        seasonalGrid.innerHTML = seasonalDefs.map(b => {
+          const isUnlocked = !!gameState.unlockedBadges[b.id];
+          const evObj = EVENT_DEFS.find(e => e.id === b.eventId);
+          const isLive = evState.active && evState.active.id === b.eventId;
+          const isMissed = !isUnlocked && evObj && evState.todayIso > evObj.end;
+          const p = b.eval(ctx);
+          const ratio = p.max > 0 ? Math.min(1, p.cur / p.max) : 0;
+          const winText = isUnlocked
+            ? `Koleksiyon · ${b.eventWindow}`
+            : (isLive ? `Aktif · ${b.eventWindow}` : (isMissed ? `Süresi geçti · ${b.eventWindow}` : `Yaklaşıyor · ${b.eventWindow}`));
+          const winCls = isUnlocked ? 'done' : (isLive ? 'live' : '');
+          return `
+            <div class="badge-card seasonal ${isUnlocked ? 'unlocked' : ''} ${isMissed ? 'missed' : ''}">
+              <span class="badge-icon" aria-hidden="true">${getBadgeSvg(b.icon)}</span>
+              <div class="badge-body">
+                <div class="badge-head">
+                  <span class="badge-title">${escapeHtml(b.title)}</span>
+                  <span class="badge-bonus">${isUnlocked ? 'Açıldı' : `+${b.bonusCoins} p`}</span>
+                </div>
+                <div class="badge-desc">${escapeHtml(b.desc)}</div>
+                <div class="badge-window ${winCls}">${escapeHtml(winText)}</div>
+                <div class="badge-prog-wrap">
+                  <div class="badge-prog-bar"><div class="badge-prog-fill" style="transform:scaleX(${(isUnlocked ? 1 : ratio).toFixed(4)})"></div></div>
+                  <span class="badge-prog-txt">${isUnlocked ? `${p.max}/${p.max}` : `${p.cur}/${p.max}`}</span>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      const pUnlocked = permanentDefs.filter(b => gameState.unlockedBadges[b.id]).length;
+      document.getElementById('badgesSummaryMeta').textContent = `${pUnlocked} / ${permanentDefs.length} açıldı`;
+      document.getElementById('badgesGrid').innerHTML = permanentDefs.map(b => {
         const isUnlocked = !!gameState.unlockedBadges[b.id];
         const p = b.eval(ctx);
         const ratio = p.max > 0 ? Math.min(1, p.cur / p.max) : 0;
@@ -5233,6 +6296,7 @@ create policy "users_manage_own_plan_state"
       if (e.key === 'Escape') {
         closeFocusModal();
         closeCelebrateModal();
+        closeGrandFinale();
       }
     });
 
