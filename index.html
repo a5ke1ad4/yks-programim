@@ -2446,229 +2446,263 @@
     .badge-window.live { color: var(--event-accent); }
     .badge-window.done { color: var(--done); }
 
-    /* Bottom 26-Day Grand Final Monolith Vault */
+    /* Bottom 26-Day Season Finale Ledger & Elevation Horizon */
     .final-vault {
-      margin-top: 52px;
-      padding: 32px 28px 26px;
-      border-radius: 14px;
-      border: 1px solid rgba(234, 179, 8, 0.28);
-      background:
-        radial-gradient(ellipse 64% 85% at 50% 0%, rgba(234, 179, 8, 0.11), transparent 70%),
-        linear-gradient(180deg, rgba(20, 17, 12, 0.96) 0%, var(--surface) 100%);
+      margin-top: 64px;
+      margin-bottom: 56px;
+      padding: 28px 0 24px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--divider);
       position: relative;
       z-index: 2;
-      overflow: hidden;
-      text-align: center;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36);
-      transition: border-color 240ms var(--ease), transform 200ms var(--ease), box-shadow 260ms var(--ease);
     }
-    /* Crisp architectural gold corner registration ticks */
-    .final-vault::before,
-    .final-vault::after {
+    .final-vault::before {
       content: '';
       position: absolute;
-      inset: 10px;
+      top: -1px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--gold);
+      transform-origin: left center;
+      transform: scaleX(var(--vault-ratio, 0));
+      transition: transform 360ms var(--ease);
       pointer-events: none;
-      border-radius: 8px;
-      border: 1px solid rgba(234, 179, 8, 0.10);
     }
-    .final-vault::after {
-      inset: 0;
-      border: none;
-      border-radius: 0;
-      background:
-        linear-gradient(90deg, rgba(245, 197, 66, 0.72), rgba(245, 197, 66, 0.72)) top left / 18px 2px no-repeat,
-        linear-gradient(180deg, rgba(245, 197, 66, 0.72), rgba(245, 197, 66, 0.72)) top left / 2px 18px no-repeat,
-        linear-gradient(90deg, rgba(245, 197, 66, 0.72), rgba(245, 197, 66, 0.72)) top right / 18px 2px no-repeat,
-        linear-gradient(180deg, rgba(245, 197, 66, 0.72), rgba(245, 197, 66, 0.72)) top right / 2px 18px no-repeat,
-        linear-gradient(90deg, rgba(245, 197, 66, 0.72), rgba(245, 197, 66, 0.72)) bottom left / 18px 2px no-repeat,
-        linear-gradient(180deg, rgba(245, 197, 66, 0.72), rgba(245, 197, 66, 0.72)) bottom left / 2px 18px no-repeat,
-        linear-gradient(90deg, rgba(245, 197, 66, 0.72), rgba(245, 197, 66, 0.72)) bottom right / 18px 2px no-repeat,
-        linear-gradient(180deg, rgba(245, 197, 66, 0.72), rgba(245, 197, 66, 0.72)) bottom right / 2px 18px no-repeat;
-      opacity: 0.75;
+    .final-vault.unlocked::before {
+      background: var(--gold);
     }
-    .final-vault.locked { cursor: pointer; }
-    .final-vault.locked:hover {
-      border-color: rgba(245, 197, 66, 0.52);
-      box-shadow: 0 26px 72px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(245, 197, 66, 0.14);
-      transform: translateY(-1px);
-    }
-    .final-vault.locked.nudge { animation: vaultNudge 380ms var(--ease); }
+    .final-vault.nudge { animation: vaultNudge 320ms var(--ease); }
     @keyframes vaultNudge {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-5px); }
-      45% { transform: translateX(5px); }
-      70% { transform: translateX(-3px); }
-      88% { transform: translateX(2px); }
+      25% { transform: translateX(-4px); }
+      55% { transform: translateX(4px); }
+      80% { transform: translateX(-2px); }
     }
-    .final-vault.unlocked {
-      border-color: rgba(245, 197, 66, 0.68);
-      background:
-        radial-gradient(ellipse 72% 95% at 50% -10%, rgba(245, 197, 66, 0.24), transparent 72%),
-        linear-gradient(180deg, rgba(29, 24, 15, 0.98) 0%, rgba(16, 13, 9, 0.98) 100%);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(245, 197, 66, 0.18);
-    }
-    .vault-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 640px;
-      margin: 0 auto;
+    .vault-head {
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px 32px;
+      flex-wrap: wrap;
     }
-    .vault-seal-wrap {
-      position: relative;
-      margin-bottom: 14px;
-    }
-    .vault-seal {
-      width: 58px;
-      height: 58px;
-      border-radius: 14px;
-      border: 1px solid rgba(245, 197, 66, 0.44);
-      background: radial-gradient(circle at 50% 25%, rgba(245, 197, 66, 0.18), rgba(14, 12, 9, 0.95) 75%);
-      color: var(--gold);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 224, 130, 0.24);
-    }
-    .final-vault.unlocked .vault-seal {
-      border-color: rgba(245, 197, 66, 0.8);
-      background: radial-gradient(circle at 50% 20%, rgba(245, 197, 66, 0.34), rgba(22, 18, 10, 0.95) 76%);
+    .vault-head-copy {
+      max-width: 58ch;
+      min-width: 0;
     }
     .vault-kicker {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--gold);
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-      opacity: 0.9;
-    }
-    .final-vault-title {
-      font-size: clamp(1.3rem, 2.7vw, 1.7rem);
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.02em;
-      text-wrap: balance;
-      line-height: 1.2;
-    }
-    .final-vault.unlocked .final-vault-title { color: var(--gold); }
-    .final-vault-sub {
-      font-size: 13px;
-      color: var(--text-2);
-      margin-top: 8px;
-      max-width: 52ch;
-      line-height: 1.55;
-    }
-    .vault-relic-line {
-      margin-top: 12px;
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
+    .final-vault.unlocked .vault-kicker { color: var(--gold); }
+    .final-vault-title {
+      margin-top: 6px;
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+    .final-vault.unlocked .final-vault-title { color: var(--gold); }
+    .final-vault-sub {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+    .vault-hero-stat {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 4px 10px;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
     }
-    .vault-relic-line strong { color: var(--text); font-weight: 600; }
-    .vault-relic-line .gold-txt { color: var(--gold); }
-    .vault-segments {
-      margin-top: 18px;
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(26, minmax(0, 1fr));
-      gap: 4px;
+    .vault-hero-num {
+      font-family: var(--font-mono);
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
     }
-    .vault-seg {
-      height: 10px;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      transition: background-color 220ms var(--ease), border-color 220ms var(--ease);
+    .vault-hero-num .dim {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.56em;
+      letter-spacing: -0.02em;
     }
-    .vault-seg.partial {
-      background: rgba(234, 179, 8, 0.30);
-      border-color: rgba(234, 179, 8, 0.42);
-    }
-    .vault-seg.done {
-      background: linear-gradient(180deg, #f5c542, #c99214);
-      border-color: rgba(245, 197, 66, 0.72);
-    }
-    .final-vault.unlocked .vault-seg.done {
-      background: linear-gradient(180deg, #4cc793, #2f966a);
-      border-color: rgba(76, 199, 147, 0.72);
-    }
-    .final-vault-bar {
-      margin-top: 10px;
-      height: 5px;
-      width: 100%;
-      border-radius: 999px;
-      background: var(--surface-inset);
-      overflow: hidden;
-      position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.04);
-    }
-    .final-vault-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, rgba(234, 179, 8, 0.55), var(--gold));
-      transform-origin: left center;
-      transition: transform 320ms var(--ease);
-    }
-    .final-vault-bar::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      width: 34%;
-      background: linear-gradient(90deg, transparent, rgba(255, 240, 185, 0.28), transparent);
-      transform: translateX(-120%);
-      animation: vaultShimmer 4.8s var(--ease) infinite;
-      pointer-events: none;
-    }
-    @keyframes vaultShimmer {
-      0%, 58% { transform: translateX(-120%); }
-      100% { transform: translateX(340%); }
-    }
-    .final-vault.unlocked .final-vault-fill { background: var(--done); }
-    .final-vault-cta {
-      margin-top: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .final-vault-hint {
-      margin-top: 12px;
+    .final-vault.unlocked .vault-hero-num { color: var(--gold); }
+    .vault-hero-lbl {
+      font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .vault-chart-wrap {
+      margin-top: 28px;
+    }
+    .vault-chart {
+      display: grid;
+      grid-template-columns: repeat(26, minmax(0, 1fr));
+      gap: 5px;
+      height: 108px;
+      align-items: end;
+      border-bottom: 1px solid var(--border);
+    }
+    .vault-col {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: stretch;
+      cursor: pointer;
+      position: relative;
+      outline: none;
+    }
+    .vault-col-track {
+      width: 100%;
+      height: var(--bar-h, 40%);
+      background: var(--surface);
+      border-top: 1px solid var(--border-strong);
+      position: relative;
+      overflow: hidden;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .vault-col.is-event .vault-col-track {
+      border-top-color: rgba(234, 179, 8, 0.48);
+      background: rgba(234, 179, 8, 0.05);
+    }
+    .vault-col.is-focus .vault-col-track {
+      border-top-color: var(--text);
+    }
+    .vault-col-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform-origin: bottom center;
+      transform: scaleY(var(--fill, 0));
+      transition: transform 280ms var(--ease), background-color 180ms var(--ease);
+    }
+    .vault-col.done .vault-col-fill {
+      background: var(--done);
+    }
+    .final-vault.unlocked .vault-col.done .vault-col-fill {
+      background: var(--gold);
+    }
+    .vault-col.week-gap {
+      position: relative;
+    }
+    .vault-col.week-gap::before {
+      content: '';
+      position: absolute;
+      left: -3px;
+      top: 16%;
+      bottom: 0;
+      width: 1px;
+      background: var(--divider);
+      pointer-events: none;
+    }
+    .vault-col:hover .vault-col-track,
+    .vault-col:focus-visible .vault-col-track {
+      background: var(--surface-hover);
+      border-top-color: var(--text);
+    }
+    .vault-col:focus-visible .vault-col-track {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .vault-axis {
+      display: grid;
+      grid-template-columns: repeat(26, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+    .vault-tick {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      line-height: 1.2;
+      min-width: 0;
+    }
+    .vault-tick.ev {
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .vault-tick.end {
+      text-align: right;
+    }
+    .vault-foot {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+      flex-wrap: wrap;
+    }
+    .vault-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+      min-height: 18px;
+    }
+    .vault-readout strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .vault-readout .gold-txt { color: var(--gold); }
+    .vault-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .vault-actions .btn-ghost,
+    .vault-actions .btn-gold {
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 36px;
     }
 
-    /* Grand Finale Full-Screen Celebration Card */
+    /* Grand Finale Summary Modal (Editorial Ledger) */
     .finale-card {
       width: min(560px, 100%);
-      background: linear-gradient(180deg, #1b1710 0%, #12100b 100%);
-      border: 1px solid rgba(245, 197, 66, 0.55);
-      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-top: 2px solid var(--gold);
+      border-radius: var(--radius);
       padding: 28px 26px 24px;
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.68);
-      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56);
+      text-align: left;
     }
     .finale-kicker {
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--gold);
-      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
       margin-bottom: 6px;
     }
     .finale-title {
-      font-size: clamp(1.5rem, 3.2vw, 2rem);
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
       font-weight: 700;
       color: var(--text);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       text-wrap: balance;
+      line-height: 1.15;
     }
     .finale-sub {
       font-size: 13.5px;
@@ -2677,35 +2711,29 @@
       line-height: 1.5;
     }
     .finale-bonus-line {
-      margin: 14px auto 0;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(245, 197, 66, 0.3);
-      background: rgba(245, 197, 66, 0.09);
-      display: inline-block;
+      margin-top: 14px;
       font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 12px;
       color: var(--gold);
       font-variant-numeric: tabular-nums;
     }
     .finale-stats-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
+      gap: 16px 12px;
       margin: 20px 0 22px;
-      padding: 14px 0;
-      border-top: 1px solid rgba(245, 197, 66, 0.2);
-      border-bottom: 1px solid rgba(245, 197, 66, 0.2);
+      padding: 16px 0;
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
     }
     .finale-stat {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
     .finale-stat-val {
       font-family: var(--font-mono);
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 600;
       color: var(--text);
       font-variant-numeric: tabular-nums;
@@ -2715,6 +2743,13 @@
     .finale-stat-lbl {
       font-size: 11px;
       color: var(--muted);
+    }
+    .finale-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .finale-confetti {
       position: fixed;
@@ -2734,9 +2769,15 @@
     @media (max-width: 680px) {
       .event-quests { grid-template-columns: 1fr; }
       .finale-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .final-vault { padding: 26px 16px 20px; }
-      .vault-segments { gap: 2px; }
-      .vault-seg { height: 8px; }
+      .final-vault { margin-top: 48px; margin-bottom: 40px; padding: 22px 0 20px; }
+      .vault-hero-stat { align-items: flex-start; }
+      .vault-chart { height: 84px; gap: 3px; }
+      .vault-axis { gap: 3px; }
+      .vault-tick.ev { display: none; }
+      .vault-col.week-gap::before { left: -2px; }
+      .vault-actions { width: 100%; }
+      .vault-actions .btn-ghost,
+      .vault-actions .btn-gold { flex: 1; min-height: 44px; justify-content: center; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3145,7 +3186,7 @@ create policy "users_manage_own_plan_state"
       </div>
     </section>
 
-    <section class="final-vault locked" id="finalVault" aria-label="26 günlük büyük final" onclick="onFinalVaultClick()"></section>
+    <section class="final-vault locked" id="finalVault" aria-label="26 günlük büyük final"></section>
   </main>
 
   <!-- Focus Timer Modal -->
@@ -3211,11 +3252,11 @@ create policy "users_manage_own_plan_state"
       <div class="finale-kicker">26 gün · 126 saat · %100 tamamlandı</div>
       <div class="finale-title" id="finaleTitle">Büyük Final Açıldı</div>
       <div class="finale-sub" id="finaleSub">82 çalışma bloğunun tamamını kapattın. Bu disiplini kolay kolay kimse yakalayamaz.</div>
-      <div class="finale-bonus-line">+2.500 XP · +1.250 puan Final Bonusu · Altın Efsane Teması Açıldı</div>
+      <div class="finale-bonus-line">+2.500 XP · +1.250 puan · Altın Efsane teması açıldı</div>
       <div class="finale-stats-grid" id="finaleStatsGrid"></div>
-      <div class="celebrate-actions" style="justify-content:center;">
-        <button type="button" class="btn-gold" id="copyFinaleBtn" onclick="copyGrandFinaleSummary()">Özeti kopyala</button>
+      <div class="finale-actions">
         <button type="button" class="btn-ghost" onclick="closeGrandFinale()">Kapat</button>
+        <button type="button" class="btn-gold" id="copyFinaleBtn" onclick="copyGrandFinaleSummary()">Özeti kopyala</button>
       </div>
     </div>
   </div>
@@ -5584,6 +5625,24 @@ create policy "users_manage_own_plan_state"
       playTone(ctx, 110, 0.08, 0.22, 0.07, 'sine', 90);
     }
 
+    let vaultDefaultReadoutHtml = '';
+
+    function previewVaultDay(html) {
+      const el = document.getElementById('vaultReadout');
+      if (el) el.innerHTML = html || vaultDefaultReadoutHtml;
+    }
+
+    function jumpFromVault(iso) {
+      const planPanel = document.getElementById('tab-plan');
+      if (planPanel && !planPanel.classList.contains('active')) {
+        const planBtn = document.querySelector('.nav-btn');
+        switchTab('plan', planBtn);
+        setTimeout(() => jumpToDay(iso), 80);
+      } else {
+        jumpToDay(iso);
+      }
+    }
+
     function renderFinalTeaser() {
       const vault = document.getElementById('finalVault');
       if (!vault) return;
@@ -5596,66 +5655,87 @@ create policy "users_manage_own_plan_state"
       const completedDays = ctx.dayEntries.filter(d => d.totalCnt > 0 && d.doneCnt === d.totalCnt).length;
       const totalDays = ctx.dayEntries.length || 26;
       const unlocked = total > 0 && done === total;
+      const maxHrs = Math.max(1, ...ctx.dayEntries.map(d => d.totalHrs || 0));
 
-      const lockSvg = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4.5 5.5v5.8c0 4.9 3.2 9.4 7.5 10.7 4.3-1.3 7.5-5.8 7.5-10.7V5.5L12 2Z"/><rect x="9" y="11" width="6" height="4.8" rx="1"/><path d="M10.2 11V9.5a1.8 1.8 0 0 1 3.6 0V11"/></svg>';
-      const trophySvg = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>';
+      const evStartLabel = new Map();
+      EVENT_DEFS.forEach(ev => {
+        evStartLabel.set(ev.start, ev.shortLabel);
+      });
 
-      const segmentsHtml = Array.from({ length: totalDays }, (_, i) => {
-        const entry = ctx.dayEntries[i];
-        const cls = entry && entry.totalCnt > 0 && entry.doneCnt === entry.totalCnt
-          ? 'done'
-          : (entry && entry.doneCnt > 0 ? 'partial' : '');
-        const tip = entry ? `${entry.date}: ${entry.doneCnt}/${entry.totalCnt} blok` : `${i + 1}. gün`;
-        return `<span class="vault-seg ${cls}" title="${escapeHtml(tip)}"></span>`;
+      const colsHtml = ctx.dayEntries.map((entry, idx) => {
+        const hPct = Math.max(14, Math.round(((entry.totalHrs || 1) / maxHrs) * 100));
+        const fill = entry.totalCnt > 0 ? Math.min(1, entry.doneCnt / entry.totalCnt) : 0;
+        const isDone = entry.totalCnt > 0 && entry.doneCnt === entry.totalCnt;
+        const ev = EVENT_DEFS.find(e => entry.iso >= e.start && entry.iso <= e.end);
+        const isWeekGap = idx > 0 && (idx === 7 || idx === 14 || idx === 21);
+        const cls = [
+          'vault-col',
+          isDone ? 'done' : '',
+          ev ? 'is-event' : '',
+          entry.isFocus ? 'is-focus' : '',
+          isWeekGap ? 'week-gap' : ''
+        ].filter(Boolean).join(' ');
+        const hoverParts = [
+          `<strong>${escapeHtml(entry.date)}</strong>`,
+          `${formatHours(entry.totalHrs)}s`,
+          `${entry.doneCnt}/${entry.totalCnt} blok`
+        ];
+        if (ev) hoverParts.push(`<span class="gold-txt">${escapeHtml(ev.title)}</span>`);
+        const hoverHtml = hoverParts.join(' · ');
+        const ariaLabel = `${entry.date}, ${formatHours(entry.totalHrs)} saat, ${entry.doneCnt}/${entry.totalCnt} blok${ev ? ', ' + ev.title : ''}`;
+        return `<button type="button" class="${cls}" style="--bar-h:${hPct}%;--fill:${fill.toFixed(4)}" aria-label="${escapeHtml(ariaLabel)}" onmouseenter="previewVaultDay(this.dataset.ro)" onfocus="previewVaultDay(this.dataset.ro)" onmouseleave="previewVaultDay('')" onblur="previewVaultDay('')" onclick="jumpFromVault('${entry.iso}')" data-ro="${escapeHtml(hoverHtml)}"><span class="vault-col-track"><span class="vault-col-fill"></span></span></button>`;
       }).join('');
 
-      if (unlocked) {
-        vault.className = 'final-vault unlocked';
-        const dStr = gameState.grandFinaleDate ? gameState.grandFinaleDate.split('-').reverse().join('.') : 'Bugün';
-        vault.innerHTML = `
-          <div class="vault-inner">
-            <div class="vault-seal-wrap"><span class="vault-seal" aria-hidden="true">${trophySvg}</span></div>
-            <div class="vault-kicker">Sezon tamamlandı · ${escapeHtml(dStr)}</div>
-            <div class="final-vault-title">26 Günlük Büyük Final Açıldı</div>
-            <div class="final-vault-sub">82 blok ve 126 saatlik programın tamamını kapattın. Altın Efsane teması, +2.500 XP ve +1.250 puan bonusu hesabında.</div>
-            <div class="vault-relic-line">
-              <span><strong class="gold-txt">${total}/${total}</strong> blok</span>
-              <span aria-hidden="true">·</span>
-              <span><strong>${formatHours(doneHrs)}s</strong></span>
-              <span aria-hidden="true">·</span>
-              <span><strong class="gold-txt">${completedDays}/${totalDays}</strong> gün</span>
-              <span aria-hidden="true">·</span>
-              <span>%100</span>
-            </div>
-            <div class="vault-segments" aria-label="26 gün ilerleme">${segmentsHtml}</div>
-            <div class="final-vault-bar"><div class="final-vault-fill" style="transform:scaleX(1)"></div></div>
-            <div class="final-vault-cta">
-              <button type="button" class="btn-gold" onclick="event.stopPropagation(); openGrandFinale(true);">Kutlamayı aç</button>
-              <button type="button" class="btn-ghost" onclick="event.stopPropagation(); copyGrandFinaleSummary();">Özeti kopyala</button>
-            </div>
-          </div>`;
-      } else {
-        vault.className = 'final-vault locked';
-        vault.innerHTML = `
-          <div class="vault-inner">
-            <div class="vault-seal-wrap"><span class="vault-seal" aria-hidden="true">${lockSvg}</span></div>
-            <div class="vault-kicker">Sezon finali · 28 Aralık – 22 Ocak</div>
-            <div class="final-vault-title">26 Günlük Büyük Final</div>
-            <div class="final-vault-sub">82 blok ve 126 saat tamamlandığında mühür kırılır. Altın Efsane teması, +2.500 XP bonusu ve gizli kapanış sahnesi seni bekliyor.</div>
-            <div class="vault-relic-line">
-              <span><strong>${done}</strong> / ${total} blok</span>
-              <span aria-hidden="true">·</span>
-              <span><strong>${formatHours(doneHrs)}</strong> / 126 saat</span>
-              <span aria-hidden="true">·</span>
-              <span><strong class="gold-txt">${completedDays}</strong> / ${totalDays} gün</span>
-              <span aria-hidden="true">·</span>
-              <span>%${pct}</span>
-            </div>
-            <div class="vault-segments" aria-label="26 gün ilerleme">${segmentsHtml}</div>
-            <div class="final-vault-bar"><div class="final-vault-fill" style="transform:scaleX(${ratio.toFixed(4)})"></div></div>
-            <div class="final-vault-hint">Mührü yoklamak için dokun · Her tam gün bir altın parça yakar</div>
-          </div>`;
-      }
+      const axisHtml = ctx.dayEntries.map((entry, idx) => {
+        if (idx === 0) return `<span class="vault-tick">28 Ara</span>`;
+        if (idx === totalDays - 1) return `<span class="vault-tick end">22 Oca</span>`;
+        const evLbl = evStartLabel.get(entry.iso);
+        if (evLbl) return `<span class="vault-tick ev">${escapeHtml(evLbl)}</span>`;
+        return `<span class="vault-tick" aria-hidden="true"></span>`;
+      }).join('');
+
+      vault.style.setProperty('--vault-ratio', ratio.toFixed(4));
+      vault.className = unlocked ? 'final-vault unlocked' : 'final-vault locked';
+
+      const dStr = gameState.grandFinaleDate
+        ? gameState.grandFinaleDate.split('-').reverse().join('.')
+        : '28 Ara – 22 Oca';
+
+      vaultDefaultReadoutHtml = unlocked
+        ? `<strong>${total}/${total}</strong> blok · <strong>${formatHours(doneHrs)}s</strong> · <span class="gold-txt">Altın Efsane aktif</span> · Bir güne tıklayıp incele`
+        : `<strong>${done}</strong>/${total} blok · <strong>${formatHours(doneHrs)}</strong>/126s · Finalde <span class="gold-txt">+2.500 XP · +1.250 p</span>`;
+
+      const kickerText = unlocked
+        ? `Sezon tamamlandı · ${escapeHtml(dStr)}`
+        : '28 Aralık – 22 Ocak · Final bölümü';
+      const titleText = unlocked ? '26 Günlük Büyük Final Açıldı' : '26 Günlük Büyük Final';
+      const subText = unlocked
+        ? '82 blok ve 126 saatlik program eksiksiz kapatıldı. Bonus XP, puan ve kapanış özeti hazır.'
+        : 'Sütun yüksekliği o günün saat yükünü gösterir. 26 günün tamamı dolunca final özeti ve Altın Efsane teması açılır.';
+      const actionsHtml = unlocked
+        ? `<button type="button" class="btn-ghost" onclick="copyGrandFinaleSummary()">Kopyala</button><button type="button" class="btn-gold" onclick="openGrandFinale(true)">Özeti aç</button>`
+        : `<button type="button" class="btn-ghost" onclick="onFinalVaultClick()">Kalanı göster</button>`;
+
+      vault.innerHTML = `
+        <div class="vault-head">
+          <div class="vault-head-copy">
+            <div class="vault-kicker">${kickerText}</div>
+            <div class="final-vault-title">${titleText}</div>
+            <div class="final-vault-sub">${subText}</div>
+          </div>
+          <div class="vault-hero-stat">
+            <div class="vault-hero-num">${completedDays}<span class="dim">/${totalDays}</span></div>
+            <div class="vault-hero-lbl">tam gün · %${pct}</div>
+          </div>
+        </div>
+        <div class="vault-chart-wrap">
+          <div class="vault-chart" role="group" aria-label="26 günlük çalışma yükü ve ilerleme grafiği">${colsHtml}</div>
+          <div class="vault-axis" aria-hidden="true">${axisHtml}</div>
+        </div>
+        <div class="vault-foot">
+          <div class="vault-readout" id="vaultReadout">${vaultDefaultReadoutHtml}</div>
+          <div class="vault-actions">${actionsHtml}</div>
+        </div>`;
     }
 
     function onFinalVaultClick() {
@@ -5673,7 +5753,8 @@ create policy "users_manage_own_plan_state"
       playLockedVaultSound();
       const leftCnt = Math.max(0, ctx.totalCnt - ctx.doneCnt);
       const leftHrs = Math.max(0, Math.round((126 - ctx.doneHrs) * 10) / 10);
-      showToast('Mühür henüz kilitli', `${leftCnt} blok (${formatHours(leftHrs)}s) daha kapatınca 26 Günlük Büyük Final açılıyor.`, `%${ctx.totalCnt ? Math.round((ctx.doneCnt / ctx.totalCnt) * 100) : 0}`, 'badge');
+      const leftDays = Math.max(0, (ctx.dayEntries.length || 26) - ctx.dayEntries.filter(d => d.totalCnt > 0 && d.doneCnt === d.totalCnt).length);
+      showToast('Final henüz kilitli', `${leftDays} gün · ${leftCnt} blok (${formatHours(leftHrs)}s) kaldı.`, `%${ctx.totalCnt ? Math.round((ctx.doneCnt / ctx.totalCnt) * 100) : 0}`, 'badge');
     }
 
     function playGrandFinaleSound() {
