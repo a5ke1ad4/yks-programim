@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="YKS Sayısal öğrencileri için etkileşimli çalışma programı ve AI uygulama promptu oluşturucu" />
+  <meta name="description" content="YKS Sayısal öğrencileri için detaylı tarih istisnaları, kaynak yüzdeleri ve AI prompt üreticisi" />
   <meta property="og:title" content="YKS Prompt Stüdyosu" />
-  <meta property="og:description" content="Bilgilerini formdan doldur, kendi AI'ına yapıştıracağın eksiksiz YKS Sayısal program ve uygulama promptlarını tek tıkla üret." />
+  <meta property="og:description" content="Özel gün istisnalarını, ders bazlı kaynaklarını, bitirme yüzdelerini ve çalışma stratejini gir; yapay zekana hazır YKS Sayısal promptlarını canlı üret." />
   <meta name="theme-color" content="#0e1013" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
-  <title>YKS Prompt Stüdyosu · Kişisel Program &amp; Uygulama Üretici</title>
+  <title>YKS Prompt Stüdyosu · Detaylı Program &amp; Uygulama Üretici</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -29,8 +29,10 @@
       --done: #38a879;
       --done-soft: rgba(56, 168, 121, 0.14);
       --gold: #eab308;
-      --gold-soft: rgba(234, 179, 8, 0.13);
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --info: #83b2ec;
       --danger: #dc6a6a;
+      --danger-soft: rgba(220, 106, 106, 0.14);
 
       --c-mat: #83b2ec;
       --c-fiz: #e0a76b;
@@ -70,13 +72,13 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(14, 16, 19, 0.9);
+      background: rgba(14, 16, 19, 0.92);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--divider);
     }
     .topbar-inner {
-      max-width: 1320px;
+      max-width: 1380px;
       margin: 0 auto;
       padding: 0 24px;
       height: 58px;
@@ -97,7 +99,7 @@
     .topnav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
     .topnav a {
       font-size: 13px;
@@ -135,11 +137,11 @@
       border-color: var(--border-strong);
     }
 
-    /* Page Container */
+    /* Shell & Hero */
     .shell {
-      max-width: 1320px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 32px 24px 64px;
+      padding: 32px 24px 68px;
     }
     .hero {
       display: flex;
@@ -151,7 +153,7 @@
       border-bottom: 1px solid var(--divider);
       margin-bottom: 28px;
     }
-    .hero-copy { max-width: 66ch; }
+    .hero-copy { max-width: 68ch; }
     .hero h1 {
       margin: 0;
       font-size: clamp(1.55rem, 2.8vw, 2.15rem);
@@ -173,10 +175,8 @@
       gap: 10px;
       flex-shrink: 0;
     }
-
-    /* Live Summary Strip (unboxed metadata) */
     .meta-line {
-      margin-top: 10px;
+      margin-top: 12px;
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--muted);
@@ -187,12 +187,10 @@
     }
     .meta-line strong { color: var(--text); font-weight: 600; }
     .meta-line .gold { color: var(--gold); }
+    .meta-line .done { color: var(--done); }
 
     /* Buttons */
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
+    button { font-family: inherit; cursor: pointer; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -208,29 +206,14 @@
       transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
     }
     .btn:active { transform: scale(0.98); }
-    .btn:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible,
-    a:focus-visible {
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
       outline: 2px solid var(--gold);
       outline-offset: 2px;
     }
-    .btn-gold {
-      background: var(--gold);
-      color: #11100a;
-    }
+    .btn-gold { background: var(--gold); color: #11100a; }
     .btn-gold:hover { background: #f2be22; }
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-2);
-      border-color: var(--border);
-    }
-    .btn-ghost:hover {
-      color: var(--text);
-      background: var(--surface);
-      border-color: var(--border-strong);
-    }
+    .btn-ghost { background: transparent; color: var(--text-2); border-color: var(--border); }
+    .btn-ghost:hover { color: var(--text); background: var(--surface); border-color: var(--border-strong); }
     .btn-danger-link {
       background: transparent;
       border: 0;
@@ -241,46 +224,40 @@
       white-space: nowrap;
     }
     .btn-danger-link:hover { color: var(--danger); }
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 12px;
-    }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
 
     /* Two-column Workbench */
     .workbench {
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
       gap: 36px;
       align-items: start;
     }
 
-    /* Form Sections (flat hairline editorial rhythm — NO nested cards) */
+    /* Form Sections */
     .form-col {
       display: flex;
       flex-direction: column;
-      gap: 36px;
+      gap: 40px;
       min-width: 0;
     }
     .section {
-      padding-top: 24px;
+      padding-top: 26px;
       border-top: 1px solid var(--divider);
       scroll-margin-top: 76px;
     }
-    .section:first-child {
-      padding-top: 0;
-      border-top: 0;
-    }
+    .section:first-child { padding-top: 0; border-top: 0; }
     .section-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
     .section-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 700;
       letter-spacing: -0.015em;
       color: var(--text);
@@ -291,24 +268,36 @@
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
     }
-
-    /* Inputs */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+    .section-desc {
+      margin: -6px 0 14px;
+      font-size: 12.5px;
+      color: var(--text-2);
+      line-height: 1.5;
     }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .field {
+    .sub-head {
+      margin: 22px 0 10px;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
+    .sub-head-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .sub-head-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Grids & Inputs */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .field.full { grid-column: 1 / -1; }
     label.lbl {
       font-size: 12px;
@@ -328,6 +317,7 @@
     input[type="text"],
     input[type="number"],
     input[type="date"],
+    input[type="time"],
     select,
     textarea {
       width: 100%;
@@ -335,15 +325,15 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 9px 11px;
+      padding: 8px 10px;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
     }
-    input[type="date"] {
+    input[type="date"], input[type="time"] {
       color-scheme: dark;
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12.5px;
     }
     input[type="number"] {
       font-family: var(--font-mono);
@@ -351,12 +341,10 @@
     }
     textarea {
       resize: vertical;
-      min-height: 68px;
-      line-height: 1.5;
+      min-height: 62px;
+      line-height: 1.48;
     }
-    input:hover, select:hover, textarea:hover {
-      border-color: var(--border-strong);
-    }
+    input:hover, select:hover, textarea:hover { border-color: var(--border-strong); }
 
     /* Segmented Controls */
     .seg-row {
@@ -375,7 +363,7 @@
       color: var(--text-2);
       font-size: 12.5px;
       font-weight: 500;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 5px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -388,111 +376,190 @@
       font-weight: 600;
     }
 
-    /* Weekly Hour Matrix */
+    /* Weekly Availability Matrix */
     .preset-strip {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .preset-lbl {
-      font-size: 12px;
-      color: var(--muted);
-      margin-right: 4px;
-    }
-    .hours-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .day-cell {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 6px 8px;
+    .preset-lbl { font-size: 12px; color: var(--muted); margin-right: 4px; }
+    .week-table {
       display: flex;
       flex-direction: column;
+      border-top: 1px solid var(--divider);
+    }
+    .week-row {
+      display: grid;
+      grid-template-columns: 46px 64px 86px minmax(0, 1fr) 74px;
+      gap: 10px;
       align-items: center;
-      gap: 6px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--divider);
     }
-    .day-cell .d-name {
-      font-family: var(--font-mono);
+    .week-row.head {
+      padding: 6px 0;
       font-size: 11px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+    .w-day {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
       font-weight: 600;
-      color: var(--text-2);
+      color: var(--text);
     }
-    .day-cell .d-bar-wrap {
-      width: 100%;
-      height: 36px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .day-cell .d-bar {
-      width: 10px;
-      height: 100%;
-      background: var(--surface-inset);
+    .w-bar {
+      height: 6px;
+      background: var(--surface);
       border-radius: 2px;
       overflow: hidden;
-      position: relative;
     }
-    .day-cell .d-fill {
-      position: absolute;
-      inset: 0;
+    .w-bar-fill {
+      display: block;
+      height: 100%;
       background: var(--gold);
-      transform-origin: bottom center;
+      transform-origin: left center;
       transition: transform 200ms var(--ease);
     }
-    .day-cell input {
-      width: 100%;
-      padding: 5px 4px;
-      text-align: center;
-      font-size: 13px;
-      font-family: var(--font-mono);
-    }
-    .day-cell .d-sub {
-      font-size: 10.5px;
-      color: var(--muted);
-      font-family: var(--font-mono);
-    }
 
-    /* Subject Rows & Topic Toggles */
-    .subject-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .subject-row {
-      padding: 16px 0;
-      border-top: 1px solid var(--divider);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .subject-row:first-child {
-      padding-top: 4px;
-      border-top: 0;
-    }
-    .subject-top {
+    /* Calendar Horizon Preview (real date exceptions shown live) */
+    .horizon-wrap { margin-top: 16px; }
+    .horizon-bars {
       display: grid;
-      grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(var(--h-cols, 26), minmax(0, 1fr));
+      gap: 3px;
+      height: 54px;
+      align-items: end;
+      border-bottom: 1px solid var(--border);
+    }
+    .h-col {
+      height: var(--h-pct, 40%);
+      background: rgba(234, 179, 8, 0.55);
+      border-radius: 1px 1px 0 0;
+      position: relative;
+      transition: opacity 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .h-col.is-off {
+      height: 12%;
+      background: rgba(220, 106, 106, 0.55);
+    }
+    .h-col.is-partial { background: rgba(131, 178, 236, 0.72); }
+    .h-col.is-camp { background: rgba(56, 168, 121, 0.78); }
+    .h-col:hover { opacity: 1; background: var(--text); }
+    .horizon-legend {
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-    }
-    .subj-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--subj-color, var(--text));
-      letter-spacing: -0.01em;
-    }
-    .subj-count {
+      gap: 10px;
+      flex-wrap: wrap;
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--muted);
-      font-weight: 400;
-      display: block;
-      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
     }
+    .horizon-legend strong { color: var(--text-2); font-weight: 600; }
+
+    /* Special Date Exceptions Table */
+    .exc-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--divider);
+    }
+    .exc-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .exc-top {
+      display: grid;
+      grid-template-columns: 132px 138px 94px 72px 34px;
+      gap: 8px;
+      align-items: center;
+    }
+    .exc-bottom {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+    }
+    .exc-status-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .exc-status-tag.off { color: var(--danger); }
+    .exc-status-tag.partial { color: var(--info); }
+    .exc-status-tag.camp { color: var(--done); }
+
+    /* Subject Accordions (flat hairline dividers, open by default or clickable) */
+    .subj-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .subj-tab {
+      appearance: none;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .subj-tab:hover { border-color: var(--border-strong); color: var(--text); }
+    .subj-tab.active {
+      background: var(--surface-hover);
+      border-color: var(--sc, var(--gold));
+      color: var(--text);
+    }
+    .subj-tab .st-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .subj-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .subj-panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .subj-panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sc, var(--text));
+      letter-spacing: -0.015em;
+    }
+    .subj-panel-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Topic Chips */
     .topic-group {
       display: flex;
       flex-wrap: wrap;
@@ -509,18 +576,71 @@
       border-radius: 5px;
       transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
     }
-    .topic-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
+    .topic-btn:hover { border-color: var(--border-strong); color: var(--text); }
     .topic-btn.selected {
       background: rgba(255, 255, 255, 0.06);
-      border-color: var(--subj-color, var(--gold));
+      border-color: var(--sc, var(--gold));
       color: var(--text);
       font-weight: 600;
     }
 
-    /* Check Toggles */
+    /* Resources Table under Active Subject */
+    .res-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--divider);
+    }
+    .res-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .res-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) 128px 92px 34px;
+      gap: 8px;
+      align-items: center;
+    }
+    .res-pct-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .res-pct-bar {
+      width: 100%;
+      height: 5px;
+      background: var(--surface);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    .res-pct-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--sc, var(--done));
+      transform-origin: left center;
+      transition: transform 200ms var(--ease);
+    }
+    .res-pct-lbl {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      width: 82px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .res-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 180px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Toggles & Generic Editable Lists */
     .toggle-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -530,7 +650,7 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 8px 0;
+      padding: 6px 0;
       cursor: pointer;
     }
     .toggle-item input[type="checkbox"] {
@@ -541,22 +661,9 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-    .toggle-item strong {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.3;
-    }
-    .toggle-item span {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-      margin-top: 2px;
-    }
+    .toggle-item strong { display: block; font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .toggle-item span { display: block; font-size: 12px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
 
-    /* Editable Item Lists (Rewards / Events) */
     .item-table {
       display: flex;
       flex-direction: column;
@@ -565,26 +672,21 @@
     }
     .item-row {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) 86px minmax(0, 1.15fr) 36px;
+      grid-template-columns: minmax(0, 1.35fr) 82px minmax(0, 1.15fr) 34px;
       gap: 8px;
       align-items: center;
-      padding: 10px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--divider);
     }
     .event-row {
       display: grid;
-      grid-template-columns: 22px minmax(0, 1.1fr) 128px 128px 66px 36px;
+      grid-template-columns: 22px minmax(0, 1.05fr) 128px 128px 66px 34px;
       gap: 8px;
       align-items: center;
-      padding: 10px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--divider);
     }
-    .event-row input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--gold);
-      cursor: pointer;
-    }
+    .event-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer; }
     .icon-del {
       width: 34px;
       height: 34px;
@@ -598,16 +700,8 @@
       align-items: center;
       justify-content: center;
     }
-    .icon-del:hover {
-      color: var(--danger);
-      background: var(--surface);
-      border-color: var(--border);
-    }
-    .add-row-bar {
-      margin-top: 10px;
-      display: flex;
-      justify-content: flex-start;
-    }
+    .icon-del:hover { color: var(--danger); background: var(--surface); border-color: var(--border); }
+    .add-row-bar { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* Right Column — Sticky Output Studio */
     .output-col {
@@ -622,13 +716,8 @@
       overflow: hidden;
     }
     .output-head {
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--divider);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .output-tabs-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -642,22 +731,19 @@
       font-variant-numeric: tabular-nums;
     }
     .output-stats strong { color: var(--text-2); font-weight: 600; }
-    .output-body {
-      position: relative;
-      background: var(--surface-inset);
-    }
+    .output-body { background: var(--surface-inset); }
     .prompt-pre {
       margin: 0;
       padding: 16px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.8px;
       line-height: 1.62;
       color: var(--text-2);
       white-space: pre-wrap;
       word-break: break-word;
       overflow-y: auto;
-      max-height: calc(100vh - 280px);
-      min-height: 360px;
+      max-height: calc(100vh - 256px);
+      min-height: 380px;
     }
     .output-foot {
       padding: 12px 16px;
@@ -669,12 +755,7 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .output-foot-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .output-foot-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .copy-feedback {
       font-family: var(--font-mono);
       font-size: 11.5px;
@@ -684,17 +765,9 @@
     }
     .copy-feedback.show { opacity: 1; }
 
-    /* Inline Confirm */
-    .confirm-inline {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--text-2);
-    }
+    .confirm-inline { display: none; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-2); }
     .confirm-inline.open { display: inline-flex; }
 
-    /* Footer */
     .page-foot {
       margin-top: 56px;
       padding-top: 20px;
@@ -707,38 +780,34 @@
       font-size: 12px;
       color: var(--muted);
     }
-    .page-foot a {
-      color: var(--text-2);
-      text-decoration: none;
-    }
+    .page-foot a { color: var(--text-2); text-decoration: none; }
     .page-foot a:hover { color: var(--text); }
 
-    @media (max-width: 1024px) {
-      .workbench {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-      .output-col {
-        position: static;
-      }
-      .prompt-pre {
-        max-height: 520px;
-      }
+    @media (max-width: 1080px) {
+      .workbench { grid-template-columns: 1fr; gap: 28px; }
+      .output-col { position: static; }
+      .prompt-pre { max-height: 520px; }
     }
     @media (max-width: 720px) {
       .topbar-inner { padding: 0 16px; gap: 12px; }
       .topnav { display: none; }
       .shell { padding: 22px 16px 48px; }
       .grid-2, .grid-3, .toggle-list { grid-template-columns: 1fr; }
-      .subject-top { grid-template-columns: 1fr; gap: 8px; }
-      .hours-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .item-row { grid-template-columns: minmax(0, 1fr) 76px 36px; }
+      .week-row.head { display: none; }
+      .week-row { grid-template-columns: 44px 1fr 72px; gap: 8px; }
+      .week-row .w-bar { display: none; }
+      .week-row .w-note { grid-column: 1 / -1; }
+      .exc-top { grid-template-columns: 1fr 1fr 34px; }
+      .exc-top .exc-time, .exc-top .exc-hrs { grid-column: span 1; }
+      .exc-bottom { grid-template-columns: 1fr; }
+      .res-top { grid-template-columns: 1fr 108px 34px; }
+      .res-top .res-pct-input { grid-column: 1 / 2; }
+      .res-bottom { grid-template-columns: 1fr; }
+      .item-row { grid-template-columns: 1fr 76px 34px; }
       .item-row .item-note { grid-column: 1 / -2; }
-      .event-row { grid-template-columns: 22px minmax(0, 1fr) 36px; }
-      .event-row .ev-start,
-      .event-row .ev-end,
-      .event-row .ev-mult { grid-column: 2 / 3; }
-      .btn, .seg-btn, .topic-btn { min-height: 40px; }
+      .event-row { grid-template-columns: 22px 1fr 34px; }
+      .event-row .ev-start, .event-row .ev-end, .event-row .ev-mult { grid-column: 2 / 3; }
+      .btn, .seg-btn, .topic-btn, .subj-tab { min-height: 40px; }
       .output-foot-left { width: 100%; }
       .output-foot-left .btn { flex: 1; }
     }
@@ -753,10 +822,10 @@
       <a href="#top" class="brand">YKS Prompt Stüdyosu</a>
       <nav class="topnav" aria-label="Form bölümleri">
         <a href="#sec-profile">Profil</a>
-        <a href="#sec-hours">Saatler</a>
-        <a href="#sec-subjects">Dersler</a>
+        <a href="#sec-schedule">Program &amp; İstisnalar</a>
+        <a href="#sec-subjects">Dersler &amp; Kaynaklar</a>
+        <a href="#sec-rules">Kurallar</a>
         <a href="#sec-rewards">Ödüller</a>
-        <a href="#sec-events">Etkinlikler</a>
       </nav>
       <a href="/" class="topbar-cta">Uygulamaya dön</a>
     </div>
@@ -766,7 +835,7 @@
     <section class="hero">
       <div class="hero-copy">
         <h1>YKS Sayısal AI Prompt Stüdyosu</h1>
-        <p>Kendi tarihlerini, günlük saat sınırını, izlediğin hocaları ve bitmemiş konularını seç — sağdaki panel ChatGPT, Claude veya Gemini'ye doğrudan yapıştıracağın eksiksiz program ve uygulama promptlarını canlı üretsin.</p>
+        <p>Haftalık düzenini, özel gün istisnalarını (ör. <em>30.12 şu saatten sonra boş</em>), her dersin kaynaklarını, bitirme yüzdelerini, nasıl kullanacağını ve ders bazlı dikkat notlarını gir — sağdaki panel yapay zekanın hatasız anlayacağı promptları canlı üretsin.</p>
         <div class="meta-line" id="heroMeta"></div>
       </div>
       <div class="hero-actions">
@@ -781,18 +850,18 @@
     </section>
 
     <div class="workbench">
-      <!-- LEFT: STRUCTURED FORM -->
+      <!-- LEFT: STRUCTURED DEEP FORM -->
       <div class="form-col">
 
-        <!-- 1. PROFILE & DATES -->
+        <!-- 01. PROFILE & DATES -->
         <section class="section" id="sec-profile">
           <div class="section-head">
             <h2 class="section-title">01. Profil ve tarih aralığı</h2>
-            <span class="section-note" id="dateSummaryNote">26 gün</span>
+            <span class="section-note" id="dateSummaryNote">—</span>
           </div>
           <div class="grid-2">
             <div class="field">
-              <label class="lbl" for="fAppName">Program başlığı <span class="hint">opsiyonel</span></label>
+              <label class="lbl" for="fAppName">Program başlığı</label>
               <input type="text" id="fAppName" placeholder="ör. 15 Tatile Kadar Çalışma Programı" oninput="updateField('appName', this.value)" />
             </div>
             <div class="field">
@@ -812,74 +881,132 @@
               <input type="date" id="fEndDate" onchange="updateField('endDate', this.value)" />
             </div>
             <div class="field">
-              <label class="lbl" for="fTytNet">Güncel TYT net <span class="hint">opsiyonel</span></label>
-              <input type="text" id="fTytNet" placeholder="ör. 75 net" oninput="updateField('tytNet', this.value)" />
+              <label class="lbl" for="fTytNet">Güncel TYT net</label>
+              <input type="text" id="fTytNet" placeholder="ör. 75 net (Tr 32, Mat 24...)" oninput="updateField('tytNet', this.value)" />
             </div>
             <div class="field">
-              <label class="lbl" for="fAytNet">Güncel AYT Sayısal net &amp; hedef</label>
+              <label class="lbl" for="fAytNet">Güncel AYT Sayısal &amp; hedef</label>
               <input type="text" id="fAytNet" placeholder="ör. 45 net · hedef ilk 20k" oninput="updateField('aytNet', this.value)" />
             </div>
           </div>
         </section>
 
-        <!-- 2. WEEKLY HOURS & CONSTRAINTS -->
-        <section class="section" id="sec-hours">
+        <!-- 02. WEEKLY ROUTINE & DATE EXCEPTIONS -->
+        <section class="section" id="sec-schedule">
           <div class="section-head">
-            <h2 class="section-title">02. Günlük saat tavanı ve kurallar</h2>
-            <span class="section-note" id="hoursSummaryNote">Haftalık 37s</span>
+            <h2 class="section-title">02. Haftalık doluluk ve özel gün istisnaları</h2>
+            <span class="section-note" id="hoursSummaryNote">—</span>
           </div>
+          <p class="section-desc">Önce normal haftalık düzenini belirle (kaçtan sonra boşsun ve maks kaç saat çalışabilirsin). Ardından <strong>30.12</strong> gibi istisna günleri tek tek ekle — toplam saat ve aşağıdaki grafik otomatik güncellenir.</p>
+
           <div class="preset-strip">
             <span class="preset-lbl">Hızlı ayar:</span>
             <button type="button" class="btn btn-ghost btn-sm" onclick="applyHoursPreset('school')">Okul + Kamp</button>
             <button type="button" class="btn btn-ghost btn-sm" onclick="applyHoursPreset('mezun')">Mezun Tam Gün</button>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="applyHoursPreset('light')">Hafif Başlangıç</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="applyHoursPreset('light')">Hafif Tempo</button>
           </div>
-          <div class="hours-grid" id="hoursGrid"></div>
-          <div class="grid-2" style="margin-top:16px;">
-            <div class="field">
-              <label class="lbl" for="fExamRule">Deneme ve toplu analiz düzeni</label>
-              <input type="text" id="fExamRule" placeholder="ör. Hafta sonu deneme, her 3–4 denemede toplu analiz" oninput="updateField('examRule', this.value)" />
+
+          <div class="week-table" id="weekTable"></div>
+
+          <div class="horizon-wrap">
+            <div class="horizon-bars" id="horizonBars" aria-label="Günlük müsait saat grafiği"></div>
+            <div class="horizon-legend">
+              <span id="horizonHoverText">Bir günün üzerine gelip doluluk ve istisna detayını gör</span>
+              <span id="horizonTotalText"></span>
             </div>
-            <div class="field">
-              <label class="lbl" for="fScheduleNote">Okul / dershane notu</label>
-              <input type="text" id="fScheduleNote" placeholder="ör. Pzt okul + dershane, 21:00 sonrası maks 1s" oninput="updateField('scheduleNote', this.value)" />
-            </div>
-            <div class="field full">
-              <label class="lbl" for="fAvoid">Kesin istemediklerin</label>
-              <textarea id="fAvoid" placeholder="ör. Gece 23:30 sonrası çalışma, aynı güne iki ağır yeni fen konusu, 1 saat altı bölük görevler" oninput="updateField('avoid', this.value)"></textarea>
-            </div>
+          </div>
+
+          <div class="sub-head">
+            <span class="sub-head-title">Özel gün istisnaları</span>
+            <span class="sub-head-meta" id="excSummaryMeta">0 istisna</span>
+          </div>
+          <div class="exc-list" id="exceptionsList"></div>
+          <div class="add-row-bar">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="addException('partial')">+ Kısmi müsait gün ekle</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="addException('off')">+ Tam gün kapalı ekle</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="addException('camp')">+ Ekstra kamp günü ekle</button>
           </div>
         </section>
 
-        <!-- 3. SAYISAL SUBJECTS & TOPICS -->
+        <!-- 03. DEEP SUBJECT & RESOURCE MANAGER -->
         <section class="section" id="sec-subjects">
           <div class="section-head">
-            <h2 class="section-title">03. YKS Sayısal dersler, hocalar ve konular</h2>
-            <span class="section-note" id="topicsSummaryNote">0 konu seçili</span>
+            <h2 class="section-title">03. Dersler, kaynaklar, yüzdeler ve strateji</h2>
+            <span class="section-note" id="subjectsSummaryNote">—</span>
           </div>
-          <div class="toggle-list" style="margin-bottom:10px;">
+          <p class="section-desc">Her dersi seç, izlediğin hocayı ve bitmemiş konuları işaretle — <strong>kalan video sayısı ve süresini AI otomatik hesaplar</strong>. Kaynaklarını ayrı ayrı ekleyip <strong>% kaçının bittiğini</strong>, <strong>nasıl kullanacağını</strong> ve derse özel notlarını yaz.</p>
+
+          <div class="subj-tabs" id="subjTabs" role="tablist" aria-label="YKS Sayısal dersleri"></div>
+          <div class="subj-panel" id="subjPanel" role="tabpanel"></div>
+        </section>
+
+        <!-- 04. GLOBAL STUDY RULES & CAUTIONS -->
+        <section class="section" id="sec-rules">
+          <div class="section-head">
+            <h2 class="section-title">04. Genel çalışma kuralları ve dikkat edilecekler</h2>
+            <span class="section-note">AI'ın bozamayacağı kurallar</span>
+          </div>
+          <div class="toggle-list" style="margin-bottom:14px;">
             <label class="toggle-item">
               <input type="checkbox" id="optNextDayPair" onchange="updateOption('nextDayPair', this.checked)" />
               <div>
                 <strong>Konu + ertesi gün soru bankası</strong>
-                <span>Ağır Fizik/Kimya konu videosundan sonraki gün pekiştirme testi gelsin</span>
+                <span>Ağır Fizik/Kimya konu videosundan sonraki gün ilgili kaynak çözümü gelsin</span>
               </div>
             </label>
             <label class="toggle-item">
               <input type="checkbox" id="optBatchAnalysis" onchange="updateOption('batchAnalysis', this.checked)" />
               <div>
-                <strong>Planlı toplu analiz blokları</strong>
-                <span>Deneme analizlerini erteletmek yerine ayrı görev bloğu açsın</span>
+                <strong>Planlı toplu deneme analizi</strong>
+                <span>Deneme analizleri erteletilmeden ayrı blok olarak eklensin</span>
               </div>
             </label>
           </div>
-          <div class="subject-list" id="subjectList"></div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label class="lbl" for="fPeakTime">Verimli zaman dilimi</label>
+              <select id="fPeakTime" onchange="updateField('peakTime', this.value)">
+                <option value="Sabah zihin açıkken ağır dersler">Sabah</option>
+                <option value="Öğleden sonra ağır dersler">Öğleden sonra</option>
+                <option value="Akşam / gece derin odak">Akşam / gece</option>
+                <option value="Fark etmez, dengeli dağıt">Fark etmez</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="fBlockStyle">Blok uzunluğu tercihi</label>
+              <select id="fBlockStyle" onchange="updateField('blockStyle', this.value)">
+                <option value="1.5–2.5 saat dengeli bloklar">Dengeli (1.5–2.5s)</option>
+                <option value="2–4 saat uzun derin bloklar">Uzun derin (2–4s)</option>
+                <option value="1–1.5 saat kısa odaklı bloklar">Kısa odaklı (1–1.5s)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="fCutOff">Son çalışma saati sınırı</label>
+              <input type="time" id="fCutOff" onchange="updateField('cutOff', this.value)" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="field">
+              <label class="lbl" for="fExamRule">Deneme ve analiz düzeni</label>
+              <input type="text" id="fExamRule" placeholder="ör. Cmt TYT + Paz AYT, 3–4 denemede toplu analiz" oninput="updateField('examRule', this.value)" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="fMaxSameSubj">Aynı dersten günlük sınır</label>
+              <input type="text" id="fMaxSameSubj" placeholder="ör. Günde en fazla 1 yeni ağır fen konusu / maks 4s tek ders" oninput="updateField('maxSameSubj', this.value)" />
+            </div>
+            <div class="field full">
+              <label class="lbl" for="fGlobalWarnings">Diğer genel uyarılar ve kesin istemediklerin</label>
+              <textarea id="fGlobalWarnings" placeholder="ör. Kaynak bitirme önceliği olan kitaplar, okul yazılı haftası uyarısı, telefon/sosyal medya kısıtları, 1 saat altı bölük görev olmasın..." oninput="updateField('globalWarnings', this.value)"></textarea>
+            </div>
+          </div>
         </section>
 
-        <!-- 4. GAMIFICATION & REWARD SHOP -->
+        <!-- 05. GAMIFICATION, REWARDS & EVENTS -->
         <section class="section" id="sec-rewards">
           <div class="section-head">
-            <h2 class="section-title">04. Oyunlaştırma ve ödül mağazası</h2>
+            <h2 class="section-title">05. Uygulama, ödül mağazası ve dönem etkinlikleri</h2>
             <span class="section-note">Toplu alım maks -%35</span>
           </div>
           <div class="grid-2" style="margin-bottom:14px;">
@@ -905,50 +1032,35 @@
           <div class="toggle-list">
             <label class="toggle-item">
               <input type="checkbox" id="optFocus" onchange="updateOption('focusTimer', this.checked)" />
-              <div>
-                <strong>Odak sayacı (+%50 bonus)</strong>
-                <span>25/50 dk, görev süresi, kronometre ve serbest mod</span>
-              </div>
+              <div><strong>Odak sayacı (+%50 bonus)</strong><span>25/50 dk, görev süresi, kronometre ve serbest mod</span></div>
             </label>
             <label class="toggle-item">
               <input type="checkbox" id="optCombo" onchange="updateOption('combo', this.checked)" />
-              <div>
-                <strong>60 dk kombo çarpanı (x2.0)</strong>
-                <span>Peş peşe görev bitirdikçe ekstra XP ve puan</span>
-              </div>
+              <div><strong>60 dk kombo çarpanı (x2.0)</strong><span>Peş peşe görev kapatınca ekstra XP ve puan</span></div>
             </label>
             <label class="toggle-item">
               <input type="checkbox" id="optSound" onchange="updateOption('sounds', this.checked)" />
-              <div>
-                <strong>Sentez ses efektleri</strong>
-                <span>Harici MP3 olmadan Web Audio API sesleri</span>
-              </div>
+              <div><strong>Sentez ses efektleri</strong><span>Harici MP3 olmadan Web Audio API sesleri</span></div>
             </label>
             <label class="toggle-item">
               <input type="checkbox" id="optFinale" onchange="updateOption('grandFinale', this.checked)" />
-              <div>
-                <strong>N günlük Büyük Final grafiği</strong>
-                <span>Saat yüküne göre orantılı sütun grafiği + +2.500 XP</span>
-              </div>
+              <div><strong>N günlük Büyük Final grafiği</strong><span>Saat yüküne göre orantılı sütun grafiği + +2.500 XP</span></div>
             </label>
           </div>
 
-          <div style="margin-top:16px;">
-            <label class="lbl">Ödül mağazası listesi <span class="hint">adet seçici + 2/3/4/5+ toplu indirim</span></label>
-            <div class="item-table" id="rewardsTable"></div>
-            <div class="add-row-bar">
-              <button type="button" class="btn btn-ghost btn-sm" onclick="addRewardRow()">+ Ödül ekle</button>
-            </div>
+          <div class="sub-head">
+            <span class="sub-head-title">Ödül mağazası listesi</span>
+            <span class="sub-head-meta">2+: -%10 · 3+: -%15 · 4+: -%20 · 5+: -%25</span>
           </div>
-        </section>
+          <div class="item-table" id="rewardsTable"></div>
+          <div class="add-row-bar">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="addRewardRow()">+ Ödül ekle</button>
+          </div>
 
-        <!-- 5. SEASONAL EVENTS -->
-        <section class="section" id="sec-events">
-          <div class="section-head">
-            <h2 class="section-title">05. Dönemsel etkinlikler</h2>
-            <span class="section-note">Sadece tarihe göre otomatik</span>
+          <div class="sub-head">
+            <span class="sub-head-title">Dönemsel etkinlikler</span>
+            <span class="sub-head-meta">Sadece gerçek tarihe göre otomatik</span>
           </div>
-          <p style="margin:0 0 8px;font-size:12.5px;color:var(--text-2);">Etkinlikler gerçek yerel tarihe göre otomatik açılır. İstemiyorsan kutucuğun tikini kaldırabilir veya tarihlerini kendi programına uyarlayabilirsin.</p>
           <div class="item-table" id="eventsTable"></div>
           <div class="add-row-bar">
             <button type="button" class="btn btn-ghost btn-sm" onclick="addEventRow()">+ Etkinlik ekle</button>
@@ -957,17 +1069,15 @@
 
       </div>
 
-      <!-- RIGHT: LIVE AI PROMPT STUDIO -->
+      <!-- RIGHT: STICKY LIVE PROMPT STUDIO -->
       <aside class="output-col" aria-label="Canlı AI prompt çıktısı">
         <div class="output-head">
-          <div class="output-tabs-row">
-            <div class="seg-row" role="tablist" aria-label="Prompt aşamaları">
-              <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-tab="stage1" onclick="setOutputTab('stage1')">1. Program</button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="stage2" onclick="setOutputTab('stage2')">2. Uygulama</button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="stage3" onclick="setOutputTab('stage3')">3. Supabase</button>
-            </div>
-            <span class="output-stats" id="outputStats">0 kelime</span>
+          <div class="seg-row" role="tablist" aria-label="Prompt aşamaları">
+            <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-tab="stage1" onclick="setOutputTab('stage1')">1. Program</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="stage2" onclick="setOutputTab('stage2')">2. Uygulama</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="stage3" onclick="setOutputTab('stage3')">3. Supabase</button>
           </div>
+          <span class="output-stats" id="outputStats">0 kelime</span>
         </div>
         <div class="output-body">
           <pre class="prompt-pre" id="promptPreview"></pre>
@@ -989,59 +1099,57 @@
   </main>
 
   <script>
-    const DRAFT_KEY = 'yks_prompt_studio_v1';
+    const DRAFT_KEY = 'yks_prompt_studio_v2';
+    const LEGACY_DRAFT_KEY = 'yks_prompt_studio_v1';
 
     const DAY_KEYS = [
-      { key: 'mon', label: 'Pzt' },
-      { key: 'tue', label: 'Sal' },
-      { key: 'wed', label: 'Çar' },
-      { key: 'thu', label: 'Per' },
-      { key: 'fri', label: 'Cum' },
-      { key: 'sat', label: 'Cmt' },
-      { key: 'sun', label: 'Paz' }
+      { key: 'mon', label: 'Pzt', full: 'Pazartesi' },
+      { key: 'tue', label: 'Sal', full: 'Salı' },
+      { key: 'wed', label: 'Çar', full: 'Çarşamba' },
+      { key: 'thu', label: 'Per', full: 'Perşembe' },
+      { key: 'fri', label: 'Cum', full: 'Cuma' },
+      { key: 'sat', label: 'Cmt', full: 'Cumartesi' },
+      { key: 'sun', label: 'Paz', full: 'Pazar' }
     ];
+
+    const RESOURCE_TYPES = ['Soru Bankası', 'Fasikül', 'Branş Deneme', 'Konu Kitabı', 'Çıkmış / PDF'];
+    const PRIORITY_LEVELS = ['Yüksek', 'Orta', 'Hafif'];
 
     const SUBJECT_CATALOG = [
       {
         key: 'mat',
         label: 'AYT Mat',
         color: 'var(--c-mat)',
-        defaultChannel: 'Eyüp B / Mert Hoca + 345 / Orijinal',
         topics: ['Fonksiyonlar', 'Polinom', '2. Derece Denklem', 'Logaritma', 'Diziler', 'Trigonometri', 'Limit', 'Türev', 'İntegral', 'Permütasyon-Olasılık']
       },
       {
         key: 'fiz',
         label: 'AYT Fizik',
         color: 'var(--c-fiz)',
-        defaultChannel: 'Özcan Aykın + 345',
         topics: ['Vektör-Bağıl', 'Newton-Hareket', 'İtme-Momentum', 'Tork-Denge', 'Elektrik Alan', 'Paralel Levhalar', 'Manyetizma', 'İndüksiyon', 'Çembersel', 'Basit Harmonik', 'Modern Fizik']
       },
       {
         key: 'kim',
         label: 'AYT Kimya',
         color: 'var(--c-kim)',
-        defaultChannel: 'Ferrum + 345',
         topics: ['Modern Atom', 'Gazlar', 'Çözeltiler', 'Enerji', 'Hız', 'Denge', 'Asit-Baz', 'Çözünürlük (Kçç)', 'Elektrokimya', 'Organik Kimya']
       },
       {
         key: 'bio',
         label: 'AYT Biyoloji',
         color: 'var(--c-bio)',
-        defaultChannel: 'Dr. Biyoloji + Biyotik',
         topics: ['Sinir Sistemi', 'Endokrin', 'Duyu Organları', 'Destek-Hareket', 'Sindirim', 'Dolaşım', 'Solunum', 'Boşaltım', 'Üreme', 'Nükleik Asit-Protein', 'Fotosentez-Solunum', 'Bitki Biyolojisi']
       },
       {
         key: 'geo',
         label: 'Geometri',
         color: 'var(--c-geo)',
-        defaultChannel: 'Kenan Kara + Acil',
         topics: ['Üçgenler', 'Çokgenler', 'Dörtgenler', 'Çember-Daire', 'Katı Cisimler', 'Analitik Geo', 'Çember Analitiği']
       },
       {
         key: 'tyt',
         label: 'TYT Tekrar',
         color: 'var(--c-tyt)',
-        defaultChannel: 'Branş denemesi + hızlı tekrar',
         topics: ['TYT Türkçe Branş', 'TYT Mat Branş', 'Problemler', 'Paragraf', 'TYT Fizik', 'TYT Kimya', 'TYT Biyoloji', 'TYT Sosyal']
       }
     ];
@@ -1053,10 +1161,26 @@
       endDate: '2027-01-22',
       tytNet: '75 net',
       aytNet: '45 net · hedef ilk 20k',
-      hours: { mon: 1, tue: 4, wed: 4, thu: 4, fri: 4, sat: 10, sun: 10 },
-      scheduleNote: 'Pazartesi okul + dershane, 21:00 sonrası maks 1 saat',
+      weekPlan: {
+        mon: { hours: 1, freeFrom: '21:00', note: 'Okul + dershane' },
+        tue: { hours: 4, freeFrom: '17:00', note: 'Okul sonrası' },
+        wed: { hours: 4, freeFrom: '17:00', note: 'Okul sonrası' },
+        thu: { hours: 4, freeFrom: '17:00', note: 'Okul sonrası' },
+        fri: { hours: 4, freeFrom: '17:00', note: 'Okul sonrası' },
+        sat: { hours: 10, freeFrom: '09:00', note: 'Tam gün kamp' },
+        sun: { hours: 10, freeFrom: '09:00', note: 'Tam gün kamp' }
+      },
+      exceptions: [
+        { date: '2026-12-30', kind: 'partial', freeFrom: '18:30', hours: 2.5, note: 'Örnek: etüt / özel iş, 18:30 sonrası boş' },
+        { date: '2026-12-31', kind: 'partial', freeFrom: '14:00', hours: 4, note: 'Yılbaşı günü · akşam dinlenme' },
+        { date: '2027-01-01', kind: 'camp', freeFrom: '10:00', hours: 8, note: 'Yılbaşı kamp günü' }
+      ],
+      peakTime: 'Sabah zihin açıkken ağır dersler',
+      blockStyle: '1.5–2.5 saat dengeli bloklar',
+      cutOff: '23:30',
       examRule: 'Hafta sonu genel deneme, her 3–4 denemede toplu analiz bloğu',
-      avoid: 'Gece 23:30 sonrası çalışma, aynı güne iki ağır yeni fen konusu, 1 saat altı bölük pörçük görevler',
+      maxSameSubj: 'Günde en fazla 1 yeni ağır fen konusu / maks 4s tek ders',
+      globalWarnings: '1 saat altı bölük pörçük görevler koyma. Konu videosu ile soru çözümü arasına boş gün koyma. Bitmeye yakın kaynaklara öncelik ver.',
       defaultTheme: 'default',
       storageMode: 'supabase',
       options: {
@@ -1068,12 +1192,62 @@
         grandFinale: true
       },
       subjects: {
-        mat: { channel: 'Eyüp B + 345 / Orijinal', topics: ['Limit', 'Türev', 'İntegral'] },
-        fiz: { channel: 'Özcan Aykın + 345', topics: ['Elektrik Alan', 'Paralel Levhalar', 'Manyetizma', 'İndüksiyon', 'Çembersel'] },
-        kim: { channel: 'Ferrum + 345', topics: ['Denge', 'Asit-Baz', 'Çözünürlük (Kçç)', 'Elektrokimya'] },
-        bio: { channel: 'Dr. Biyoloji + Biyotik', topics: ['Dolaşım', 'Solunum', 'Boşaltım'] },
-        geo: { channel: 'Kenan Kara + Acil', topics: ['Çember-Daire', 'Analitik Geo'] },
-        tyt: { channel: 'Branş denemesi', topics: ['TYT Türkçe Branş', 'TYT Mat Branş'] }
+        mat: {
+          priority: 'Yüksek',
+          channel: 'Eyüp B',
+          topics: ['Limit', 'Türev', 'İntegral'],
+          resources: [
+            { name: '345 AYT Matematik', type: 'Soru Bankası', pct: 55, usage: 'Konu biter bitmez orta seviye testleri çöz, takılanları işaretle' },
+            { name: 'Orijinal AYT Matematik', type: 'Soru Bankası', pct: 20, usage: 'Sadece mavi/pembe ileri testler; konu oturduktan sonra pekiştirme' }
+          ],
+          notes: 'Türev öncesi Limit sağlam olmalı. Sabah zihin açıkken ilk blok olarak koy.'
+        },
+        fiz: {
+          priority: 'Yüksek',
+          channel: 'Özcan Aykın',
+          topics: ['Elektrik Alan', 'Paralel Levhalar', 'Manyetizma', 'İndüksiyon', 'Çembersel'],
+          resources: [
+            { name: '345 AYT Fizik', type: 'Soru Bankası', pct: 40, usage: 'Özcan Aykın konu videosu bittikten ertesi gün ilgili tüm testler' }
+          ],
+          notes: 'Aynı güne iki yeni Fizik konusu kesinlikle koyma. Video izlenen günün ertesi günü 345 çözümü şart.'
+        },
+        kim: {
+          priority: 'Orta',
+          channel: 'Ferrum',
+          topics: ['Denge', 'Asit-Baz', 'Çözünürlük (Kçç)', 'Elektrokimya'],
+          resources: [
+            { name: '345 AYT Kimya', type: 'Soru Bankası', pct: 35, usage: 'Video ertesi günü soru bankası; işlem hatalarını kenara not et' }
+          ],
+          notes: 'Denge → Asit-Baz → Kçç sırasını bozma, zincir konular.'
+        },
+        bio: {
+          priority: 'Orta',
+          channel: 'Dr. Biyoloji',
+          topics: ['Dolaşım', 'Solunum', 'Boşaltım'],
+          resources: [
+            { name: 'Biyotik AYT Biyoloji', type: 'Soru Bankası', pct: 50, usage: 'Konu tekrarıyla aynı gün veya akşam 2–3 test' }
+          ],
+          notes: 'Sözel ağırlıklı olduğu için akşam yorgun bloklarına konabilir; haftada 1 mini tekrar şart.'
+        },
+        geo: {
+          priority: 'Orta',
+          channel: 'Kenan Kara',
+          topics: ['Çember-Daire', 'Analitik Geo'],
+          resources: [
+            { name: 'Acil Geometri', type: 'Soru Bankası', pct: 30, usage: 'Her konu videosu sonrası karma testler, çözemediğini ertesi gün tekrar dene' }
+          ],
+          notes: 'Arayı 3 günden fazla açma; kısa rutin olarak haftaya yay.'
+        },
+        tyt: {
+          priority: 'Hafif',
+          channel: 'Branş denemesi',
+          topics: ['TYT Türkçe Branş', 'TYT Mat Branş'],
+          resources: [
+            { name: 'Bilgi Sarmal TYT Türkçe Branş', type: 'Branş Deneme', pct: 60, usage: 'Süre tutarak (maks 40 dk) çöz, yanlışları aynı gün analiz et' },
+            { name: '345 TYT Mat Branş', type: 'Branş Deneme', pct: 25, usage: 'Haftada 2 kez 75 dk süreyle; Pazartesi hafif gününe uygun değil' }
+          ],
+          notes: 'TYT konularına sıfırdan uzun kamp açma, sadece deneme ve yanlış üzerinden nokta atışı git.'
+        }
       },
       rewards: [
         { title: '15 dk müzik / edit molası', cost: 55, note: 'Kulaklık tak, kafa sıfırla' },
@@ -1089,35 +1263,64 @@
       ]
     });
 
+    function normalizeSubject(key, rawSubj, baseSubj) {
+      if (!rawSubj || typeof rawSubj !== 'object') return baseSubj;
+      const resArr = Array.isArray(rawSubj.resources)
+        ? rawSubj.resources.map(r => ({
+            name: String(r.name || ''),
+            type: RESOURCE_TYPES.includes(r.type) ? r.type : 'Soru Bankası',
+            pct: Math.max(0, Math.min(100, Number(r.pct) || 0)),
+            usage: String(r.usage || '')
+          }))
+        : baseSubj.resources;
+      return {
+        priority: PRIORITY_LEVELS.includes(rawSubj.priority) ? rawSubj.priority : baseSubj.priority,
+        channel: typeof rawSubj.channel === 'string' ? rawSubj.channel : baseSubj.channel,
+        topics: Array.isArray(rawSubj.topics) ? rawSubj.topics : baseSubj.topics,
+        resources: resArr,
+        notes: typeof rawSubj.notes === 'string' ? rawSubj.notes : ''
+      };
+    }
+
     function loadDraft() {
+      const base = DEFAULT_STATE();
       try {
-        const raw = localStorage.getItem(DRAFT_KEY);
-        if (!raw) return DEFAULT_STATE();
-        const parsed = JSON.parse(raw);
-        const base = DEFAULT_STATE();
+        const rawV2 = localStorage.getItem(DRAFT_KEY);
+        const raw = rawV2 || localStorage.getItem(LEGACY_DRAFT_KEY);
+        if (!raw) return base;
+        const p = JSON.parse(raw);
+        const weekPlan = {};
+        DAY_KEYS.forEach(d => {
+          if (p.weekPlan && p.weekPlan[d.key]) {
+            weekPlan[d.key] = { ...base.weekPlan[d.key], ...p.weekPlan[d.key] };
+          } else if (p.hours && typeof p.hours[d.key] === 'number') {
+            weekPlan[d.key] = { ...base.weekPlan[d.key], hours: p.hours[d.key] };
+          } else {
+            weekPlan[d.key] = { ...base.weekPlan[d.key] };
+          }
+        });
+        const subjects = {};
+        SUBJECT_CATALOG.forEach(s => {
+          subjects[s.key] = normalizeSubject(s.key, p.subjects && p.subjects[s.key], base.subjects[s.key]);
+        });
         return {
           ...base,
-          ...parsed,
-          hours: { ...base.hours, ...(parsed.hours || {}) },
-          options: { ...base.options, ...(parsed.options || {}) },
-          subjects: Object.fromEntries(SUBJECT_CATALOG.map(s => [
-            s.key,
-            parsed.subjects && parsed.subjects[s.key]
-              ? {
-                  channel: String(parsed.subjects[s.key].channel || ''),
-                  topics: Array.isArray(parsed.subjects[s.key].topics) ? parsed.subjects[s.key].topics : []
-                }
-              : base.subjects[s.key]
-          ])),
-          rewards: Array.isArray(parsed.rewards) ? parsed.rewards : base.rewards,
-          events: Array.isArray(parsed.events) ? parsed.events : base.events
+          ...p,
+          weekPlan,
+          exceptions: Array.isArray(p.exceptions) ? p.exceptions : base.exceptions,
+          options: { ...base.options, ...(p.options || {}) },
+          subjects,
+          rewards: Array.isArray(p.rewards) ? p.rewards : base.rewards,
+          events: Array.isArray(p.events) ? p.events : base.events,
+          globalWarnings: typeof p.globalWarnings === 'string' ? p.globalWarnings : (typeof p.avoid === 'string' ? p.avoid : base.globalWarnings)
         };
       } catch {
-        return DEFAULT_STATE();
+        return base;
       }
     }
 
     let state = loadDraft();
+    let activeSubjKey = 'mat';
     let activeTab = 'stage1';
     let copyTimer = null;
 
@@ -1139,96 +1342,201 @@
       return new Date(y, m - 1, d);
     }
 
-    function computeScheduleStats() {
-      const s = parseLocalDate(state.startDate);
-      const e = parseLocalDate(state.endDate);
-      if (!s || !e || e < s) return { days: 0, estHours: 0, weeklyHours: 0 };
-      const keyByJsDay = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-      let days = 0;
-      let estHours = 0;
-      const cur = new Date(s.getTime());
-      while (cur <= e && days < 366) {
-        const k = keyByJsDay[cur.getDay()];
-        estHours += Number(state.hours[k] || 0);
-        days++;
-        cur.setDate(cur.getDate() + 1);
-      }
-      const weeklyHours = Object.values(state.hours).reduce((a, b) => a + Number(b || 0), 0);
-      return {
-        days,
-        estHours: Math.round(estHours * 10) / 10,
-        weeklyHours: Math.round(weeklyHours * 10) / 10
-      };
+    function toIso(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function countSelectedTopics() {
-      return SUBJECT_CATALOG.reduce((sum, s) => sum + ((state.subjects[s.key]?.topics || []).length), 0);
+    function formatTrShort(iso) {
+      const d = parseLocalDate(iso);
+      if (!d) return iso || '—';
+      const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+      const days = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+      return `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${days[d.getDay()]}`;
     }
 
-    function formatTrDate(iso) {
+    function formatTrLong(iso) {
       const d = parseLocalDate(iso);
       if (!d) return iso || '—';
       const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
       return `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
     }
 
+    function computeScheduleTimeline() {
+      const s = parseLocalDate(state.startDate);
+      const e = parseLocalDate(state.endDate);
+      if (!s || !e || e < s) return { timeline: [], days: 0, activeDays: 0, offDays: 0, excCount: 0, estHours: 0, weeklyHours: 0 };
+
+      const keyByJsDay = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+      const excMap = new Map();
+      (state.exceptions || []).forEach(ex => {
+        if (ex && ex.date) excMap.set(ex.date, ex);
+      });
+
+      const timeline = [];
+      let estHours = 0, activeDays = 0, offDays = 0, excCount = 0;
+      const cur = new Date(s.getTime());
+      while (cur <= e && timeline.length < 180) {
+        const iso = toIso(cur);
+        const dayKey = keyByJsDay[cur.getDay()];
+        const baseDay = state.weekPlan[dayKey] || { hours: 0, freeFrom: '', note: '' };
+        const ex = excMap.get(iso);
+        let hours = Number(baseDay.hours || 0);
+        let freeFrom = baseDay.freeFrom || '';
+        let note = baseDay.note || '';
+        let kind = 'normal';
+
+        if (ex) {
+          excCount++;
+          kind = ex.kind || 'partial';
+          if (kind === 'off') {
+            hours = 0;
+            freeFrom = 'Kapalı';
+          } else {
+            hours = Math.max(0, Number(ex.hours ?? baseDay.hours ?? 0));
+            freeFrom = ex.freeFrom || freeFrom;
+          }
+          note = ex.note || note;
+        }
+
+        if (hours > 0) activeDays++;
+        else offDays++;
+        estHours += hours;
+
+        timeline.push({ iso, label: formatTrShort(iso), dayKey, hours, freeFrom, note, kind });
+        cur.setDate(cur.getDate() + 1);
+      }
+
+      const weeklyHours = DAY_KEYS.reduce((sum, d) => sum + Number(state.weekPlan[d.key]?.hours || 0), 0);
+      return {
+        timeline,
+        days: timeline.length,
+        activeDays,
+        offDays,
+        excCount,
+        estHours: Math.round(estHours * 10) / 10,
+        weeklyHours: Math.round(weeklyHours * 10) / 10
+      };
+    }
+
+    function countResources() {
+      let total = 0, pctSum = 0;
+      SUBJECT_CATALOG.forEach(s => {
+        const rs = state.subjects[s.key]?.resources || [];
+        rs.forEach(r => { total++; pctSum += Math.max(0, Math.min(100, Number(r.pct) || 0)); });
+      });
+      return { total, avgPct: total ? Math.round(pctSum / total) : 0 };
+    }
+
+    function countSelectedTopics() {
+      return SUBJECT_CATALOG.reduce((sum, s) => sum + ((state.subjects[s.key]?.topics || []).length), 0);
+    }
+
     /* ── Prompt Builders ── */
     function buildStage1Prompt() {
-      const st = computeScheduleStats();
-      const subjLines = SUBJECT_CATALOG.map(s => {
-        const data = state.subjects[s.key] || { channel: '', topics: [] };
-        const topicText = data.topics.length ? data.topics.join(', ') : '(boş / bu dönemde çalışılmayacak)';
-        const chText = data.channel.trim() ? ` | Kanal/Kaynak: ${data.channel.trim()}` : '';
-        return `  - ${s.label}: ${topicText}${chText}`;
+      const tl = computeScheduleTimeline();
+      const weekLines = DAY_KEYS.map(d => {
+        const w = state.weekPlan[d.key] || {};
+        const freeTxt = w.freeFrom ? `${w.freeFrom} sonrası müsait` : 'saat esnek';
+        const noteTxt = w.note && w.note.trim() ? ` (${w.note.trim()})` : '';
+        return `  - ${d.full}: maks **${w.hours || 0}s** · ${freeTxt}${noteTxt}`;
       }).join('\n');
 
-      const hoursLine = DAY_KEYS.map(d => `${d.label}: ${state.hours[d.key] || 0}s`).join(' · ');
-      const activeEvents = state.events.filter(ev => ev.enabled && ev.title.trim());
-      const eventsText = activeEvents.length
-        ? activeEvents.map(ev => `  - ${ev.title.trim()} (${ev.start} → ${ev.end}, +%${ev.bonusPct || 0} bonus)`).join('\n')
-        : '  - Yok';
+      const excLines = (state.exceptions || [])
+        .filter(ex => ex && ex.date)
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .map(ex => {
+          const kindLabel = ex.kind === 'off' ? 'TAM GÜN KAPALI (0s)' : (ex.kind === 'camp' ? 'EKSTRA KAMP' : 'KISMİ MÜSAİT');
+          const hrsTxt = ex.kind === 'off' ? '0s' : `maks ${Number(ex.hours) || 0}s`;
+          const timeTxt = ex.kind === 'off' ? '' : (ex.freeFrom ? ` · ${ex.freeFrom} sonrası boş` : '');
+          const noteTxt = ex.note && ex.note.trim() ? ` · Not: ${ex.note.trim()}` : '';
+          return `  - **${ex.date} (${formatTrShort(ex.date)})**: ${kindLabel} · ${hrsTxt}${timeTxt}${noteTxt}`;
+        }).join('\n');
+
+      const subjBlocks = SUBJECT_CATALOG.map(s => {
+        const d = state.subjects[s.key] || {};
+        const hasAnything = (d.topics?.length || 0) > 0 || (d.resources?.length || 0) > 0 || (d.channel || '').trim() || (d.notes || '').trim();
+        if (!hasAnything) return null;
+        const lines = [`#### ${s.label} (Öncelik: ${d.priority || 'Orta'})`];
+        if (d.channel && d.channel.trim()) {
+          lines.push(`- Video / Hoca: ${d.channel.trim()} (kalan video sayısı ve süresini SEN otomatik hesapla)`);
+        }
+        lines.push(`- Bitmemiş / Öncelikli Konular: ${d.topics && d.topics.length ? d.topics.join(', ') : '(belirtilmedi)'}`);
+        if (d.resources && d.resources.length) {
+          lines.push('- Kaynaklar ve Kullanım Stratejisi:');
+          d.resources.forEach(r => {
+            if (!r.name || !r.name.trim()) return;
+            const pct = Math.max(0, Math.min(100, Number(r.pct) || 0));
+            const rem = 100 - pct;
+            lines.push(`  - **${r.name.trim()}** [${r.type}] — **%${pct} bitti** (%${rem} kaldı) → Kullanım: ${r.usage && r.usage.trim() ? r.usage.trim() : 'Konu sonrası pekiştirme'}`);
+          });
+        }
+        if (d.notes && d.notes.trim()) {
+          lines.push(`- Bu derste dikkat edilecekler: ${d.notes.trim()}`);
+        }
+        return lines.join('\n');
+      }).filter(Boolean).join('\n\n');
+
+      const activeEvents = (state.events || []).filter(ev => ev.enabled && ev.title && ev.title.trim());
+      const eventsBlock = activeEvents.length
+        ? activeEvents.map(ev => `  - ${ev.title.trim()} (${ev.start} – ${ev.end}, +%${ev.bonusPct || 0} XP/puan bonus)`).join('\n')
+        : '  - Özel kamp/etkinlik tarihi tanımlanmadı.';
 
       const rules = [
-        '1. Her görev bloğunun benzersiz bir kimliği (`id`), ders kodu (`mat`, `fiz`, `kim`, `bio`, `geo`, `tyt`, `anl`), net süresi (`hrs`, ör. 1 / 1.5 / 2 / 3), başlığı ve kısa açıklaması (kanal + soru bankası) olsun.'
+        '1. **Video Sayısı ve Süreyi Otomatik Hesapla:** Sana verdiğim hoca/kanal ve bitmemiş konulara bakarak her konunun oynatma listesindeki yaklaşık video sayısını ve toplam süresini **SEN çıkar** (durdurma/not alma payı dahil). Emin olmadığın süreleri "tahmini" olarak işaretle ve programın başında **Video Süreleri** tablosu halinde göster.',
+        '2. Her görev bloğunda benzersiz `id`, ders kodu (`mat`, `fiz`, `kim`, `bio`, `geo`, `tyt`, `anl`), net saat (`hrs`), net görev başlığı ve kısa açıklama (kanal + hangi kaynak/test) yer alsın.',
+        '3. **İstisna tarihlerine kesin uy:** Yukarıdaki "Özel Gün İstisnaları" listesindeki her tarih, haftalık varsayılan saati EZER. Kapalı güne 0 görev koy; kısmi güne hem saat hem başlangıç vaktini aşmayan görev yaz.',
+        '4. **Kaynak yüzdesine göre planla:** Her kaynağın sadece **kalan %** kısmına göre gerçekçi soru çözümü koy (%80 bitmiş bir kitaba sıfırdan yeni kamp açma, %20 bitmiş zor kitabı uygun yere yay) ve yazılan "Kullanım" stratejisine birebir sadık kal.'
       ];
       if (state.options.nextDayPair) {
-        rules.push('2. **Tek Konu + Ertesi Gün Soru Bankası:** Ağır bir AYT Fizik veya AYT Kimya konu videosu hangi gün bitiyorsa, ertesi gün (veya sonraki müsait gün) mutlaka o konunun soru bankası çözüm bloğu gelsin.');
+        rules.push('5. **Konu + Ertesi Gün Soru Bankası:** Ağır AYT Fizik/Kimya konu videosu hangi gün bitiyorsa, ertesi müsait çalışma gününde o konunun ilgili kaynak çözüm bloğu mutlaka gelsin.');
       }
       if (state.options.batchAnalysis) {
-        rules.push(`${rules.length + 1}. Deneme çözdükten sonra ertelemek yerine planlı **toplu analiz** blokları (\`type: 'anl'\`) ekle.`);
+        rules.push(`${rules.length + 1}. Deneme analizlerini erteletmeden ayrı **toplu analiz** blokları (\`type: 'anl'\`) olarak yerleştir.`);
       }
-      rules.push(`${rules.length + 1}. Her günün toplam saati yukarıdaki günlük tavanı ASLA aşmasın.`);
-      rules.push(`${rules.length + 1}. En sonda doğrulama özeti ver: toplam gün, toplam blok, toplam saat, hafta hafta saat dağılımı, ders bazlı saat dağılımı${state.options.nextDayPair ? ' ve tüm "konu → ertesi gün soru bankası" eşleşmeleri' : ''}.`);
+      rules.push(`${rules.length + 1}. Her günün toplam saati o günün gerçek tavanını ASLA aşmasın.`);
+      rules.push(`${rules.length + 1}. En sonda **Doğrulama Özeti** tablosu ver: toplam gün, aktif/kapalı gün, toplam blok, toplam saat, hafta hafta saat toplamı, ders bazlı saat dağılımı, her istisna günün uyumluluk kontrolü ve tüm "konu → ertesi gün soru bankası" eşleşmeleri.`);
 
       return [
-        'Sen deneyimli bir YKS Sayısal çalışma koçusun. Bana tarih tarih, saat saat gerçekçi ve uygulanabilir bir çalışma programı hazırlayacaksın. Henüz kod yazma; önce sadece onaylayacağım programı tablo/liste halinde üret.',
+        'Sen deneyimli bir **YKS Sayısal** çalışma koçusun. Aşağıdaki tüm kısıtları, özel gün istisnalarını, kaynak bitirme yüzdelerini ve ders notlarını dikkate alarak bana tarih tarih, saat saat uygulanabilir bir program hazırlayacaksın. **Henüz kod yazma**; önce sadece onaylayacağım programı tablo/liste halinde üret.',
         '',
-        '### Kişisel Bilgilerim',
+        '### 1) Profil ve Tarih Özeti',
         `- Program Başlığı: ${state.appName.trim() || 'YKS Sayısal Çalışma Programım'}`,
         `- Sınıf / Durum: ${state.grade}`,
-        `- Tarih Aralığı: ${formatTrDate(state.startDate)} – ${formatTrDate(state.endDate)} (${st.days} gün, tavan toplam ~${st.estHours} saat)`,
+        `- Tarih Aralığı: ${formatTrLong(state.startDate)} – ${formatTrLong(state.endDate)} (**${tl.days} gün** · ${tl.activeDays} aktif · ${tl.offDays} kapalı)`,
+        `- İstisnalar Dahil Toplam Müsait Kapasite: **~${tl.estHours} saat**`,
         state.tytNet.trim() ? `- Güncel TYT Net: ${state.tytNet.trim()}` : null,
         state.aytNet.trim() ? `- Güncel AYT Sayısal & Hedef: ${state.aytNet.trim()}` : null,
-        `- Günlük Saat Tavanlarım: ${hoursLine}`,
-        state.scheduleNote.trim() ? `- Okul / Dershane Notu: ${state.scheduleNote.trim()}` : null,
+        '',
+        '### 2) Normal Haftalık Doluluk ve Saat Tavanı',
+        weekLines,
+        '',
+        '### 3) Özel Gün İstisnaları (Haftalık düzeni ezer!)',
+        excLines || '  - Özel istisna günü yok.',
+        '',
+        '### 4) Dersler, Kaynak Yüzdeleri, Kullanım Stratejisi ve Özel Notlar',
+        subjBlocks || '(Henüz ders/konu seçilmedi)',
+        '',
+        '### 5) Genel Ritim, Deneme ve Kesin Kurallar',
+        `- Verimli Zaman Dilimi: ${state.peakTime}`,
+        `- Blok Uzunluğu Tercihi: ${state.blockStyle}`,
+        state.cutOff ? `- Son Çalışma Saati Sınırı: ${state.cutOff} sonrası çalışma YOK` : null,
         state.examRule.trim() ? `- Deneme & Analiz Düzeni: ${state.examRule.trim()}` : null,
-        state.avoid.trim() ? `- Kesin İstemiyorum: ${state.avoid.trim()}` : null,
+        state.maxSameSubj.trim() ? `- Aynı Ders Günlük Sınırı: ${state.maxSameSubj.trim()}` : null,
+        state.globalWarnings.trim() ? `- Ek Uyarılar / Kesin İstemiyorum: ${state.globalWarnings.trim()}` : null,
         '',
-        '### Öncelikli Konularım ve Kaynaklarım',
-        subjLines,
+        '### 6) Plan İçi Özel Kamp / Dönem Tarihleri',
+        eventsBlock,
         '',
-        '### Planımdaki Özel Kamp / Etkinlik Tarihleri',
-        eventsText,
-        '',
-        '### Uyman Gereken Kurallar',
+        '### 7) Zorunlu Planlama ve Doğrulama Kuralları',
         ...rules,
         '',
-        'Programı verdikten sonra "Onaylıyor musun, değiştirmek istediğin gün/konu var mı?" diye sor ve ben onaylamadan kod üretme.'
+        'Programı verdikten sonra "Onaylıyor musun, değiştirmek istediğin gün/kaynak/kural var mı?" diye sor ve ben onaylamadan kod üretme.'
       ].filter(line => line !== null).join('\n');
     }
 
     function buildStage2Prompt() {
-      const st = computeScheduleStats();
+      const tl = computeScheduleTimeline();
+      const rc = countResources();
       const themeNames = {
         default: 'Koyu Arduvaz (`#0e1013` zemin, `#15181d` yüzey, `#eab308` altın vurgu)',
         newyear: 'Yılbaşı Kampı (`#0c1218` çam-lacivert zemin, `#f0c44d` şampanya altın, `#9ec5f0` buz mavisi + hafif CSS kar)',
@@ -1237,15 +1545,23 @@
         karne: 'Karne Günü Finali (`#11100b` bronz-slate zemin, `#f0c030` altın vurgu)'
       };
 
-      const rewardLines = state.rewards
+      const resourceSummary = SUBJECT_CATALOG.map(s => {
+        const d = state.subjects[s.key] || {};
+        const rList = (d.resources || []).filter(r => r.name && r.name.trim());
+        if (!rList.length && !(d.channel || '').trim()) return null;
+        const rStr = rList.map(r => `${r.name.trim()} (${r.type}, başlangıç %${r.pct})`).join('; ');
+        return `  - ${s.label}: ${d.channel ? d.channel + ' · ' : ''}${rStr || 'kaynak eklenecek'}`;
+      }).filter(Boolean).join('\n');
+
+      const rewardLines = (state.rewards || [])
         .filter(r => r.title && r.title.trim())
         .map((r, i) => `  - \`rw_${i + 1}\`: ${r.title.trim()} (\`${Number(r.cost) || 100}p\`) — ${r.note ? r.note.trim() : 'Ödül'}`)
         .join('\n');
 
-      const activeEvents = state.events.filter(ev => ev.enabled && ev.title.trim());
+      const activeEvents = (state.events || []).filter(ev => ev.enabled && ev.title && ev.title.trim());
       const eventLines = activeEvents.length
         ? activeEvents.map((ev, i) => `  - \`ev_${i + 1}\` **${ev.title.trim()}** (\`${ev.start}\` – \`${ev.end}\`): +%${ev.bonusPct || 0} XP/puan${ev.discountLabel ? ', ' + ev.discountLabel.trim() : ''}, mini görevler ve sezonluk rozetler`).join('\n')
-        : '  - Etkinlik yok (sadece standart tema ve kalıcı rozetler).';
+        : '  - Dönem etkinliği yok (sadece standart tema ve kalıcı rozetler).';
 
       const features = [];
       if (state.options.focusTimer) {
@@ -1255,22 +1571,22 @@
         features.push('- **60 Dakika Kombo Çarpanı:** 60 dk içinde peş peşe görev kapatınca `x1.0 → x1.25 → x1.5 → x1.75 → x2.0`. Ekstra kombo puanları görev kimliğiyle kaydedilir.');
       }
       if (state.options.sounds) {
-        features.push('- **Web Audio API Sentez Sesleri:** Harici ses dosyası olmadan tik, odak bitişi, seviye atlama, gün tamamlama, rozet, ödül ve final akoru (`soundEnabled` ayarı saklansın).');
+        features.push('- **Web Audio API Sentez Sesleri:** Harici ses dosyası olmadan tik, odak bitişi, seviye atlama, gün tamamlama, rozet, ödül ve final akoru (`soundEnabled` ayarı korunsun).');
       }
 
       const finaleBlock = state.options.grandFinale
         ? [
-            `### 6) ${st.days || 'N'} Günlük Büyük Final (Editoryal Yük Grafiği)`,
+            `### 6) ${tl.days || 'N'} Günlük Büyük Final (Editoryal Yük Grafiği)`,
             `- Sayfanın en altında tüm sekmelerde görünen kutusuz bir kapanış bölümü olsun: üstte \`1px\` ince sınır ve ilerleme oranıyla (\`transform: scaleX\`) dolan altın çizgi.`,
-            `- Solda tarih aralığı, başlık (\`${st.days || 'N'} Günlük Büyük Final\`) ve 1 satır açıklama; sağda büyük \`IBM Plex Mono\` tam gün sayacı (\`0/${st.days || 'N'}\` ve \`%0\`).`,
-            `- **Orantılı Sütun Grafiği:** Her gün için bir etkileşimli \`<button>\` sütun. Yükseklik o günün gerçek saat yüküyle orantılı olsun (\`1s\` kısa, \`4s\` orta, \`10s\` zirve). Dolgu alttan yukarı \`transform: scaleY\` ile dolsun.`,
+            `- Solda tarih aralığı, başlık (\`${tl.days || 'N'} Günlük Büyük Final\`) ve 1 satır açıklama; sağda büyük \`IBM Plex Mono\` tam gün sayacı (\`0/${tl.activeDays || 'N'}\` ve \`%0\`).`,
+            `- **Orantılı Sütun Grafiği:** Her gün için bir etkileşimli \`<button>\` sütun. Yükseklik o günün gerçek saat yüküyle orantılı olsun (kapalı günler düz taban çizgi, kamp günleri zirve). Dolgu alttan yukarı \`transform: scaleY\` ile dolsun.`,
             `- Hover/odakta alt satırda canlı \`Tarih · Saat · Biten/Toplam blok\` bilgisi görünsün; tıklayınca \`Program\` sekmesine geçip doğrudan o güne kaydırsın.`,
             `- %100 tamamlanınca altın tema (\`data-finale="unlocked"\`), **+2.500 XP / +1.250 puan**, konfeti, 8 istatistikli özet penceresi ve \`Özeti kopyala\` düğmesi aktif olsun.`
           ].join('\n')
         : '';
 
       return [
-        `Onayladığımız **YKS Sayısal** programını (\`${state.appName.trim() || 'YKS Programım'}\`, ${st.days} gün, ~${st.estHours} saat) kullanarak bana tek dosyalı (\`index.html\`), kurulumsuz, mobil uyumlu, çevrimdışı çalışan (\`localStorage\`) oyunlaştırılmış bir çalışma takip uygulaması (PWA) üret.`,
+        `Onayladığımız **YKS Sayısal** programını (\`${state.appName.trim() || 'YKS Programım'}\`, ${tl.days} gün, ${tl.activeDays} aktif gün, ~${tl.estHours} saat, ${rc.total} kaynak) kullanarak bana tek dosyalı (\`index.html\`), kurulumsuz, mobil uyumlu, çevrimdışı çalışan (\`localStorage\`) oyunlaştırılmış bir çalışma takip uygulaması (PWA) üret.`,
         '',
         'Harici framework veya build adımı KULLANMA (saf HTML + CSS + JavaScript).',
         '',
@@ -1281,10 +1597,11 @@
         '- **YKS Sayısal Ders Renkleri:** Mat `#83b2ec`, Fizik `#e0a76b`, Kimya `#b0a4e3`, Biyoloji `#7ec099`, Geometri `#d99ab1`, TYT `#9da6b5`, Analiz `#de909a`.',
         '- Statik metadata bilgilerinde hap kutusu (pill) kullanma; sade metin ve `·` ayırıcı kullan. Mobilde yatay taşma olmasın, butonlar en az `40–44px` dokunma yüksekliğinde olsun. `prefers-reduced-motion: reduce` ve `@media print` desteği ekle.',
         '',
-        '### 2) 4 Sekmeli Yapı',
+        '### 2) 4 Sekmeli Yapı ve Kaynak Bilgileri',
         '- Üst çubuk: başlık + `Program`, `Video Süreleri`, `Kaynaklar`, `Başarım` + `Yazdır`. Araç çubuğunda `Ses` ve satır içi onaylı `Sıfırla` (`window.alert/confirm` kullanma).',
         '- **Program:** genel `%`, biten/toplam blok & saat, seri, seviye/XP/kombo/puan/rozet şeridi, aktif etkinlik şeridi, tıklanabilir takvim ısı haritası, ders filtreleri, arama, hafta daralt/aç, görev erteleme/düzenleme (`overrides`).',
-        '- **Video Süreleri & Kaynaklar:** Onayladığım programdaki kanal, oynatma listesi ve soru bankası özetleri.',
+        '- **Video Süreleri & Kaynaklar:** Aşama 1\'de otomatik hesapladığın konu bazlı video sayı/süre tablosunu ve şu kaynak envanteri ile başlangıç `%` durumlarını düzenli tablo olarak göster:',
+        resourceSummary || '  - Programdaki kanal ve kaynak özetleri',
         '- **Başarım:** Ödül Mağazası (adet seçici + kullanım geçmişi + yeni özel ödül ekleme) + ayrı `Sezonluk` ve `Kalıcı` rozet bölümleri.',
         '',
         '### 3) Oyunlaştırma ve Kesin Matematik',
@@ -1348,7 +1665,7 @@
 
       if (state.storageMode !== 'supabase') {
         return [
-          'Not: Sol tarafta "Sadece çevrimdışı (localStorage)" seçeneği aktif — şu an Supabase kurman gerekmiyor.',
+          'Not: "Sadece çevrimdışı (localStorage)" seçeneği aktif — şu an Supabase kurman gerekmiyor.',
           'İleride telefon–bilgisayar eşitleme istersen "Veri saklama tercihi" alanını "Çevrimdışı + opsiyonel Supabase" yap.',
           '',
           '--- Referans SQL Şeması (Supabase SQL Editor) ---',
@@ -1383,85 +1700,197 @@
       return buildStage3Prompt();
     }
 
-    /* ── Render Helpers ── */
+    /* ── Renders ── */
     function renderSummary() {
-      const st = computeScheduleStats();
-      const topicCnt = countSelectedTopics();
-      const activeEvCnt = state.events.filter(e => e.enabled).length;
+      const tl = computeScheduleTimeline();
+      const rc = countResources();
+      const tc = countSelectedTopics();
       document.getElementById('heroMeta').innerHTML = `
-        <span><strong>${st.days}</strong> gün</span>
+        <span><strong>${tl.days}</strong> gün (${tl.activeDays} aktif)</span>
         <span aria-hidden="true">·</span>
-        <span><strong>~${st.estHours}s</strong> tavan çalışma</span>
+        <span><strong class="gold">~${tl.estHours}s</strong> gerçek kapasite</span>
         <span aria-hidden="true">·</span>
-        <span><strong>${topicCnt}</strong> konu seçili</span>
+        <span><strong>${tl.excCount}</strong> özel istisna</span>
         <span aria-hidden="true">·</span>
-        <span><strong class="gold">${state.rewards.length}</strong> ödül</span>
+        <span><strong>${tc}</strong> konu</span>
         <span aria-hidden="true">·</span>
-        <span><strong>${activeEvCnt}</strong> etkinlik</span>`;
-      document.getElementById('dateSummaryNote').textContent = st.days > 0 ? `${st.days} gün · ~${st.estHours}s` : 'Tarihleri kontrol et';
-      document.getElementById('hoursSummaryNote').textContent = `Haftalık ${st.weeklyHours}s`;
-      document.getElementById('topicsSummaryNote').textContent = `${topicCnt} konu seçili`;
+        <span><strong class="done">${rc.total}</strong> kaynak (ort. %${rc.avgPct} bitti)</span>`;
+      document.getElementById('dateSummaryNote').textContent = tl.days > 0 ? `${tl.days} gün · ${tl.activeDays} aktif` : 'Tarihleri kontrol et';
+      document.getElementById('hoursSummaryNote').textContent = `Haftalık ${tl.weeklyHours}s · Toplam ~${tl.estHours}s`;
+      document.getElementById('excSummaryMeta').textContent = `${state.exceptions.length} istisna`;
+      document.getElementById('subjectsSummaryNote').textContent = `${tc} konu · ${rc.total} kaynak`;
     }
 
-    function renderHoursGrid() {
-      const maxH = Math.max(10, ...Object.values(state.hours).map(v => Number(v || 0)));
-      document.getElementById('hoursGrid').innerHTML = DAY_KEYS.map(d => {
-        const val = Number(state.hours[d.key] ?? 0);
-        const ratio = Math.min(1, Math.max(0, val / maxH));
+    function renderWeekTable() {
+      const maxH = Math.max(10, ...DAY_KEYS.map(d => Number(state.weekPlan[d.key]?.hours || 0)));
+      const head = `<div class="week-row head"><span>Gün</span><span>Yük</span><span>Maks saat</span><span>Not (okul / dershane)</span><span>Boş başl.</span></div>`;
+      const rows = DAY_KEYS.map(d => {
+        const w = state.weekPlan[d.key] || { hours: 0, freeFrom: '', note: '' };
+        const ratio = Math.min(1, Math.max(0, Number(w.hours || 0) / maxH));
         return `
-          <div class="day-cell">
-            <span class="d-name">${d.label}</span>
-            <div class="d-bar-wrap" aria-hidden="true"><div class="d-bar"><span class="d-fill" style="transform:scaleY(${ratio.toFixed(3)})"></span></div></div>
-            <input type="number" min="0" max="16" step="0.5" value="${val}" aria-label="${d.label} maksimum saat" oninput="updateHour('${d.key}', this.value)" />
-            <span class="d-sub">saat</span>
+          <div class="week-row">
+            <span class="w-day">${d.label}</span>
+            <div class="w-bar" aria-hidden="true"><span class="w-bar-fill" style="transform:scaleX(${ratio.toFixed(3)})"></span></div>
+            <input type="number" min="0" max="16" step="0.5" value="${Number(w.hours || 0)}" aria-label="${d.full} maksimum saat" oninput="updateWeekField('${d.key}', 'hours', this.value)" />
+            <input type="text" class="w-note" value="${escapeHtml(w.note || '')}" placeholder="ör. Okul + dershane" aria-label="${d.full} notu" oninput="updateWeekField('${d.key}', 'note', this.value)" />
+            <input type="time" value="${escapeHtml(w.freeFrom || '')}" aria-label="${d.full} müsait başlangıç saati" onchange="updateWeekField('${d.key}', 'freeFrom', this.value)" />
           </div>`;
       }).join('');
+      document.getElementById('weekTable').innerHTML = head + rows;
     }
 
-    function renderSubjects() {
-      document.getElementById('subjectList').innerHTML = SUBJECT_CATALOG.map(s => {
-        const data = state.subjects[s.key] || { channel: s.defaultChannel, topics: [] };
-        const selSet = new Set(data.topics || []);
-        const chips = s.topics.map(t => {
-          const sel = selSet.has(t);
-          return `<button type="button" class="topic-btn${sel ? ' selected' : ''}" aria-pressed="${sel}" onclick="toggleTopic('${s.key}', '${escapeHtml(t).replace(/'/g, '&#39;')}')">${escapeHtml(t)}</button>`;
-        }).join('');
+    function previewHorizonDay(text) {
+      const el = document.getElementById('horizonHoverText');
+      if (el) el.textContent = text || 'Bir günün üzerine gelip doluluk ve istisna detayını gör';
+    }
+
+    function renderHorizon() {
+      const tl = computeScheduleTimeline();
+      const wrap = document.getElementById('horizonBars');
+      const totalEl = document.getElementById('horizonTotalText');
+      if (!tl.timeline.length) {
+        wrap.innerHTML = '';
+        totalEl.textContent = '';
+        return;
+      }
+      const maxH = Math.max(4, ...tl.timeline.map(x => x.hours));
+      wrap.style.setProperty('--h-cols', String(tl.timeline.length));
+      wrap.innerHTML = tl.timeline.map(d => {
+        const pct = d.hours > 0 ? Math.max(16, Math.round((d.hours / maxH) * 100)) : 12;
+        const cls = d.kind === 'off' ? 'is-off' : (d.kind === 'partial' ? 'is-partial' : (d.kind === 'camp' ? 'is-camp' : ''));
+        const txt = `${d.label} · ${d.kind === 'off' ? 'Kapalı (0s)' : d.hours + 's'}${d.freeFrom && d.kind !== 'off' ? ' · ' + d.freeFrom + ' sonrası' : ''}${d.note ? ' · ' + d.note : ''}`;
+        return `<div class="h-col ${cls}" style="--h-pct:${pct}%" title="${escapeHtml(txt)}" onmouseenter="previewHorizonDay(this.title)" onmouseleave="previewHorizonDay('')"></div>`;
+      }).join('');
+      totalEl.innerHTML = `<strong>${tl.activeDays}</strong> aktif · <strong>${tl.offDays}</strong> kapalı · <strong>~${tl.estHours}s</strong>`;
+    }
+
+    function renderExceptions() {
+      const el = document.getElementById('exceptionsList');
+      if (!state.exceptions.length) {
+        el.innerHTML = `<div style="padding:12px 0;font-size:12.5px;color:var(--muted);">Henüz özel gün istisnası yok. Ör. "30.12 şu saatten sonra boşum" için yukarıdaki düğmelerden ekle.</div>`;
+        return;
+      }
+      el.innerHTML = state.exceptions.map((ex, i) => {
+        const isOff = ex.kind === 'off';
+        const tagText = isOff ? 'Kapalı gün' : (ex.kind === 'camp' ? 'Kamp günü' : 'Kısmi müsait');
         return `
-          <div class="subject-row" style="--subj-color:${s.color}">
-            <div class="subject-top">
-              <div class="subj-name">${escapeHtml(s.label)}<span class="subj-count">${selSet.size} seçili</span></div>
-              <input type="text" value="${escapeHtml(data.channel)}" placeholder="Kanal / kaynak (ör. ${escapeHtml(s.defaultChannel)})" aria-label="${escapeHtml(s.label)} kanal ve kaynak" oninput="updateSubjectChannel('${s.key}', this.value)" />
-              <input type="text" placeholder="+ Özel konu yazıp Enter'a bas" aria-label="${escapeHtml(s.label)} özel konu ekle" onkeydown="handleCustomTopicKey(event, '${s.key}')" />
+          <div class="exc-row">
+            <div class="exc-top">
+              <input type="date" value="${escapeHtml(ex.date || '')}" aria-label="İstisna tarihi" onchange="updateException(${i}, 'date', this.value)" />
+              <select aria-label="İstisna türü" onchange="updateException(${i}, 'kind', this.value)">
+                <option value="partial" ${ex.kind === 'partial' ? 'selected' : ''}>Kısmi müsait</option>
+                <option value="off" ${ex.kind === 'off' ? 'selected' : ''}>Tam gün kapalı</option>
+                <option value="camp" ${ex.kind === 'camp' ? 'selected' : ''}>Ekstra kamp</option>
+              </select>
+              <input type="time" class="exc-time" value="${escapeHtml(ex.freeFrom || '16:00')}" ${isOff ? 'disabled' : ''} title="Bu saatten sonra boş" aria-label="Boş başlangıç saati" onchange="updateException(${i}, 'freeFrom', this.value)" />
+              <input type="number" class="exc-hrs" min="0" max="16" step="0.5" value="${isOff ? 0 : Number(ex.hours || 0)}" ${isOff ? 'disabled' : ''} title="Maks saat" aria-label="İstisna maksimum saat" oninput="updateException(${i}, 'hours', this.value)" />
+              <button type="button" class="icon-del" aria-label="İstisnayı sil" onclick="removeException(${i})">×</button>
             </div>
-            <div class="topic-group" role="group" aria-label="${escapeHtml(s.label)} konuları">${chips}${
-              (data.topics || []).filter(t => !s.topics.includes(t)).map(t =>
-                `<button type="button" class="topic-btn selected" aria-pressed="true" title="Kaldırmak için tıkla" onclick="toggleTopic('${s.key}', '${escapeHtml(t).replace(/'/g, '&#39;')}')">${escapeHtml(t)} ×</button>`
-              ).join('')
-            }</div>
+            <div class="exc-bottom">
+              <span class="exc-status-tag ${escapeHtml(ex.kind)}">${tagText}${!isOff && ex.freeFrom ? ' · ' + escapeHtml(ex.freeFrom) + '+' : ''}</span>
+              <input type="text" value="${escapeHtml(ex.note || '')}" placeholder="Sebep / açıklama (ör. etüt, doktor, yılbaşı akşamı)" aria-label="İstisna açıklaması" oninput="updateException(${i}, 'note', this.value)" />
+            </div>
           </div>`;
       }).join('');
+    }
+
+    function renderSubjectTabsAndPanel() {
+      document.getElementById('subjTabs').innerHTML = SUBJECT_CATALOG.map(s => {
+        const d = state.subjects[s.key] || { topics: [], resources: [] };
+        const act = s.key === activeSubjKey;
+        return `<button type="button" class="subj-tab${act ? ' active' : ''}" role="tab" aria-selected="${act}" style="--sc:${s.color}" onclick="setActiveSubject('${s.key}')">${escapeHtml(s.label)}<span class="st-meta">${(d.topics || []).length}k · ${(d.resources || []).length} kay</span></button>`;
+      }).join('');
+
+      const s = SUBJECT_CATALOG.find(x => x.key === activeSubjKey) || SUBJECT_CATALOG[0];
+      const d = state.subjects[s.key];
+      const selSet = new Set(d.topics || []);
+      const avgRes = d.resources.length ? Math.round(d.resources.reduce((a, r) => a + (Number(r.pct) || 0), 0) / d.resources.length) : 0;
+
+      const chips = s.topics.map(t => {
+        const sel = selSet.has(t);
+        return `<button type="button" class="topic-btn${sel ? ' selected' : ''}" aria-pressed="${sel}" onclick="toggleTopic('${s.key}', '${escapeHtml(t).replace(/'/g, '&#39;')}')">${escapeHtml(t)}</button>`;
+      }).join('') + (d.topics || []).filter(t => !s.topics.includes(t)).map(t =>
+        `<button type="button" class="topic-btn selected" aria-pressed="true" onclick="toggleTopic('${s.key}', '${escapeHtml(t).replace(/'/g, '&#39;')}')">${escapeHtml(t)} ×</button>`
+      ).join('');
+
+      const resRows = (d.resources || []).map((r, i) => {
+        const pct = Math.max(0, Math.min(100, Number(r.pct) || 0));
+        return `
+          <div class="res-row">
+            <div class="res-top">
+              <input type="text" value="${escapeHtml(r.name)}" placeholder="Kaynak adı (ör. 345 AYT Fizik)" aria-label="Kaynak adı" oninput="updateResource('${s.key}', ${i}, 'name', this.value)" />
+              <select aria-label="Kaynak türü" onchange="updateResource('${s.key}', ${i}, 'type', this.value)">
+                ${RESOURCE_TYPES.map(rt => `<option value="${rt}" ${r.type === rt ? 'selected' : ''}>${rt}</option>`).join('')}
+              </select>
+              <input type="number" class="res-pct-input" min="0" max="100" step="5" value="${pct}" title="Yüzde kaç bitti?" aria-label="Bitirme yüzdesi" oninput="updateResource('${s.key}', ${i}, 'pct', this.value)" />
+              <button type="button" class="icon-del" aria-label="Kaynağı sil" onclick="removeResource('${s.key}', ${i})">×</button>
+            </div>
+            <div class="res-bottom">
+              <input type="text" value="${escapeHtml(r.usage)}" placeholder="Nasıl kullanacağız? (ör. konu videosu ertesi günü tüm testler)" aria-label="Kaynak kullanım stratejisi" oninput="updateResource('${s.key}', ${i}, 'usage', this.value)" />
+              <div class="res-pct-wrap">
+                <div class="res-pct-bar"><span class="res-pct-fill" style="transform:scaleX(${(pct / 100).toFixed(2)})"></span></div>
+                <span class="res-pct-lbl">%${pct} · %${100 - pct} kal</span>
+              </div>
+            </div>
+          </div>`;
+      }).join('') || `<div style="padding:12px 0;font-size:12.5px;color:var(--muted);">Bu ders için henüz kaynak eklenmedi.</div>`;
+
+      document.getElementById('subjPanel').style.setProperty('--sc', s.color);
+      document.getElementById('subjPanel').innerHTML = `
+        <div class="subj-panel-head">
+          <span class="subj-panel-title">${escapeHtml(s.label)}</span>
+          <span class="subj-panel-meta">${selSet.size} konu · ${d.resources.length} kaynak${d.resources.length ? ' · ort. %' + avgRes + ' bitti' : ''}</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="spChannel">Video hocası / kanal <span class="hint">süreyi AI hesaplar</span></label>
+            <input type="text" id="spChannel" value="${escapeHtml(d.channel)}" placeholder="ör. Özcan Aykın" oninput="updateSubjectMeta('${s.key}', 'channel', this.value)" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="spPriority">Ders önceliği</label>
+            <select id="spPriority" onchange="updateSubjectMeta('${s.key}', 'priority', this.value)">
+              ${PRIORITY_LEVELS.map(pl => `<option value="${pl}" ${d.priority === pl ? 'selected' : ''}>${pl}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl">Bitmemiş / öncelikli konular <span class="hint">tıkla seç · alttan özel ekle</span></label>
+          <div class="topic-group">${chips}</div>
+          <input type="text" placeholder="+ Özel konu yazıp Enter'a bas" onkeydown="handleCustomTopicKey(event, '${s.key}')" style="margin-top:6px;max-width:320px;" />
+        </div>
+        <div>
+          <div class="sub-head" style="margin-top:6px;">
+            <span class="sub-head-title">${escapeHtml(s.label)} kaynakları ve bitirme durumu</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="addResource('${s.key}')">+ Kaynak ekle</button>
+          </div>
+          <div class="res-list">${resRows}</div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="spNotes">${escapeHtml(s.label)} için dikkat edilecekler</label>
+          <textarea id="spNotes" placeholder="ör. Aynı güne 2 ağır konu koyma; konu videosu bittikten ertesi gün soru bankası gelsin; önce eksik ön koşulu bitir..." oninput="updateSubjectMeta('${s.key}', 'notes', this.value)">${escapeHtml(d.notes)}</textarea>
+        </div>`;
     }
 
     function renderRewards() {
-      document.getElementById('rewardsTable').innerHTML = state.rewards.map((r, i) => `
+      document.getElementById('rewardsTable').innerHTML = (state.rewards || []).map((r, i) => `
         <div class="item-row">
           <input type="text" value="${escapeHtml(r.title)}" placeholder="Ödül adı" aria-label="Ödül adı" oninput="updateReward(${i}, 'title', this.value)" />
-          <input type="number" min="10" max="10000" step="5" value="${Number(r.cost) || 0}" aria-label="Ödül puan maliyeti" oninput="updateReward(${i}, 'cost', this.value)" />
+          <input type="number" min="10" max="10000" step="5" value="${Number(r.cost) || 0}" aria-label="Puan maliyeti" oninput="updateReward(${i}, 'cost', this.value)" />
           <input type="text" class="item-note" value="${escapeHtml(r.note || '')}" placeholder="Kısa not" aria-label="Ödül notu" oninput="updateReward(${i}, 'note', this.value)" />
           <button type="button" class="icon-del" aria-label="Ödülü sil" onclick="removeReward(${i})">×</button>
-        </div>`).join('') || `<div style="padding:12px 0;font-size:12.5px;color:var(--muted);">Henüz ödül yok. "+ Ödül ekle" ile ekleyebilirsin.</div>`;
+        </div>`).join('') || `<div style="padding:10px 0;font-size:12.5px;color:var(--muted);">Henüz ödül yok.</div>`;
     }
 
     function renderEvents() {
-      document.getElementById('eventsTable').innerHTML = state.events.map((ev, i) => `
+      document.getElementById('eventsTable').innerHTML = (state.events || []).map((ev, i) => `
         <div class="event-row">
           <input type="checkbox" ${ev.enabled ? 'checked' : ''} aria-label="${escapeHtml(ev.title)} aktif" onchange="updateEvent(${i}, 'enabled', this.checked)" />
           <input type="text" value="${escapeHtml(ev.title)}" placeholder="Etkinlik adı" aria-label="Etkinlik adı" oninput="updateEvent(${i}, 'title', this.value)" />
           <input type="date" class="ev-start" value="${escapeHtml(ev.start)}" aria-label="Başlangıç" onchange="updateEvent(${i}, 'start', this.value)" />
           <input type="date" class="ev-end" value="${escapeHtml(ev.end)}" aria-label="Bitiş" onchange="updateEvent(${i}, 'end', this.value)" />
-          <input type="number" class="ev-mult" min="0" max="100" step="5" value="${Number(ev.bonusPct) || 0}" title="Bonus yüzde" aria-label="Bonus XP yüzdesi" oninput="updateEvent(${i}, 'bonusPct', this.value)" />
+          <input type="number" class="ev-mult" min="0" max="100" step="5" value="${Number(ev.bonusPct) || 0}" title="Bonus yüzde" aria-label="Bonus yüzde" oninput="updateEvent(${i}, 'bonusPct', this.value)" />
           <button type="button" class="icon-del" aria-label="Etkinliği sil" onclick="removeEvent(${i})">×</button>
-        </div>`).join('') || `<div style="padding:12px 0;font-size:12.5px;color:var(--muted);">Henüz etkinlik yok. İstersen "+ Etkinlik ekle" ile ekleyebilirsin.</div>`;
+        </div>`).join('') || `<div style="padding:10px 0;font-size:12.5px;color:var(--muted);">Henüz etkinlik yok.</div>`;
     }
 
     function renderPromptPreview() {
@@ -1477,14 +1906,15 @@
       document.getElementById('fEndDate').value = state.endDate || '';
       document.getElementById('fTytNet').value = state.tytNet || '';
       document.getElementById('fAytNet').value = state.aytNet || '';
+      document.getElementById('fPeakTime').value = state.peakTime || 'Sabah zihin açıkken ağır dersler';
+      document.getElementById('fBlockStyle').value = state.blockStyle || '1.5–2.5 saat dengeli bloklar';
+      document.getElementById('fCutOff').value = state.cutOff || '';
       document.getElementById('fExamRule').value = state.examRule || '';
-      document.getElementById('fScheduleNote').value = state.scheduleNote || '';
-      document.getElementById('fAvoid').value = state.avoid || '';
+      document.getElementById('fMaxSameSubj').value = state.maxSameSubj || '';
+      document.getElementById('fGlobalWarnings').value = state.globalWarnings || '';
       document.getElementById('fDefaultTheme').value = state.defaultTheme || 'default';
       document.getElementById('fStorageMode').value = state.storageMode || 'supabase';
-      document.querySelectorAll('#gradeSeg .seg-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.val === state.grade);
-      });
+      document.querySelectorAll('#gradeSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === state.grade));
       document.getElementById('optNextDayPair').checked = !!state.options.nextDayPair;
       document.getElementById('optBatchAnalysis').checked = !!state.options.batchAnalysis;
       document.getElementById('optFocus').checked = !!state.options.focusTimer;
@@ -1495,18 +1925,21 @@
 
     function renderAll() {
       syncFormControls();
-      renderHoursGrid();
-      renderSubjects();
+      renderWeekTable();
+      renderHorizon();
+      renderExceptions();
+      renderSubjectTabsAndPanel();
       renderRewards();
       renderEvents();
       renderSummary();
       renderPromptPreview();
     }
 
-    /* ── State Mutators ── */
+    /* ── Mutators ── */
     function updateField(key, val) {
       state[key] = val;
       saveDraft();
+      if (key === 'startDate' || key === 'endDate') renderHorizon();
       renderSummary();
       renderPromptPreview();
     }
@@ -1521,45 +1954,113 @@
       saveDraft();
       renderPromptPreview();
     }
-    function updateHour(dayKey, val) {
-      const num = Math.max(0, Math.min(16, Number(val) || 0));
-      state.hours[dayKey] = num;
+    function updateWeekField(dayKey, field, val) {
+      if (!state.weekPlan[dayKey]) state.weekPlan[dayKey] = { hours: 0, freeFrom: '', note: '' };
+      state.weekPlan[dayKey][field] = field === 'hours' ? Math.max(0, Math.min(16, Number(val) || 0)) : val;
       saveDraft();
-      renderHoursGrid();
+      if (field === 'hours') {
+        const idx = DAY_KEYS.findIndex(d => d.key === dayKey);
+        const fills = document.querySelectorAll('#weekTable .w-bar-fill');
+        const maxH = Math.max(10, ...DAY_KEYS.map(d => Number(state.weekPlan[d.key]?.hours || 0)));
+        fills.forEach((f, i) => {
+          const r = Math.min(1, Math.max(0, Number(state.weekPlan[DAY_KEYS[i].key]?.hours || 0) / maxH));
+          f.style.transform = `scaleX(${r.toFixed(3)})`;
+        });
+        if (idx >= 0) renderHorizon();
+      }
       renderSummary();
       renderPromptPreview();
     }
     function applyHoursPreset(preset) {
       if (preset === 'school') {
-        state.hours = { mon: 1, tue: 4, wed: 4, thu: 4, fri: 4, sat: 10, sun: 10 };
-        state.scheduleNote = 'Pazartesi okul + dershane, 21:00 sonrası maks 1 saat';
+        state.weekPlan = {
+          mon: { hours: 1, freeFrom: '21:00', note: 'Okul + dershane' },
+          tue: { hours: 4, freeFrom: '17:00', note: 'Okul sonrası' },
+          wed: { hours: 4, freeFrom: '17:00', note: 'Okul sonrası' },
+          thu: { hours: 4, freeFrom: '17:00', note: 'Okul sonrası' },
+          fri: { hours: 4, freeFrom: '17:00', note: 'Okul sonrası' },
+          sat: { hours: 10, freeFrom: '09:00', note: 'Tam gün kamp' },
+          sun: { hours: 10, freeFrom: '09:00', note: 'Tam gün kamp' }
+        };
       } else if (preset === 'mezun') {
-        state.hours = { mon: 8, tue: 8, wed: 8, thu: 8, fri: 8, sat: 6, sun: 4 };
-        state.scheduleNote = 'Mezun tam gün düzeni; hafta sonu daha hafif deneme ve tekrar';
+        state.weekPlan = {
+          mon: { hours: 8, freeFrom: '09:00', note: 'Tam gün' },
+          tue: { hours: 8, freeFrom: '09:00', note: 'Tam gün' },
+          wed: { hours: 8, freeFrom: '09:00', note: 'Tam gün' },
+          thu: { hours: 8, freeFrom: '09:00', note: 'Tam gün' },
+          fri: { hours: 8, freeFrom: '09:00', note: 'Tam gün' },
+          sat: { hours: 6, freeFrom: '10:00', note: 'Deneme + analiz' },
+          sun: { hours: 4, freeFrom: '13:00', note: 'Hafif tekrar' }
+        };
       } else {
-        state.hours = { mon: 1, tue: 2.5, wed: 2.5, thu: 2.5, fri: 2.5, sat: 5, sun: 5 };
-        state.scheduleNote = 'Sürdürülebilir hafif başlangıç temposu';
+        state.weekPlan = {
+          mon: { hours: 1, freeFrom: '21:00', note: 'Hafif başlangıç' },
+          tue: { hours: 2.5, freeFrom: '18:00', note: 'Okul sonrası' },
+          wed: { hours: 2.5, freeFrom: '18:00', note: 'Okul sonrası' },
+          thu: { hours: 2.5, freeFrom: '18:00', note: 'Okul sonrası' },
+          fri: { hours: 2.5, freeFrom: '18:00', note: 'Okul sonrası' },
+          sat: { hours: 5, freeFrom: '11:00', note: 'Yarım gün' },
+          sun: { hours: 5, freeFrom: '11:00', note: 'Yarım gün' }
+        };
       }
       saveDraft();
-      syncFormControls();
-      renderHoursGrid();
+      renderWeekTable();
+      renderHorizon();
       renderSummary();
       renderPromptPreview();
     }
-    function updateSubjectChannel(subjKey, val) {
-      if (!state.subjects[subjKey]) state.subjects[subjKey] = { channel: '', topics: [] };
-      state.subjects[subjKey].channel = val;
+    function addException(kind) {
+      state.exceptions.push({
+        date: state.startDate || '2026-12-30',
+        kind,
+        freeFrom: kind === 'camp' ? '09:00' : (kind === 'off' ? '' : '16:00'),
+        hours: kind === 'off' ? 0 : (kind === 'camp' ? 8 : 3),
+        note: ''
+      });
+      saveDraft();
+      renderExceptions();
+      renderHorizon();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function updateException(i, key, val) {
+      if (!state.exceptions[i]) return;
+      if (key === 'hours') state.exceptions[i].hours = Math.max(0, Math.min(16, Number(val) || 0));
+      else state.exceptions[i][key] = val;
+      if (key === 'kind') {
+        if (val === 'off') { state.exceptions[i].hours = 0; state.exceptions[i].freeFrom = ''; }
+        else if (state.exceptions[i].hours === 0) state.exceptions[i].hours = val === 'camp' ? 8 : 3;
+        renderExceptions();
+      }
+      saveDraft();
+      renderHorizon();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function removeException(i) {
+      state.exceptions.splice(i, 1);
+      saveDraft();
+      renderExceptions();
+      renderHorizon();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function setActiveSubject(key) {
+      activeSubjKey = key;
+      renderSubjectTabsAndPanel();
+    }
+    function updateSubjectMeta(key, field, val) {
+      state.subjects[key][field] = val;
       saveDraft();
       renderPromptPreview();
     }
     function toggleTopic(subjKey, topic) {
-      const arr = state.subjects[subjKey]?.topics || [];
+      const arr = state.subjects[subjKey].topics;
       const idx = arr.indexOf(topic);
       if (idx >= 0) arr.splice(idx, 1);
       else arr.push(topic);
-      state.subjects[subjKey].topics = arr;
       saveDraft();
-      renderSubjects();
+      renderSubjectTabsAndPanel();
       renderSummary();
       renderPromptPreview();
     }
@@ -1568,12 +2069,42 @@
       e.preventDefault();
       const val = e.target.value.trim();
       if (!val) return;
-      const arr = state.subjects[subjKey]?.topics || [];
+      const arr = state.subjects[subjKey].topics;
       if (!arr.includes(val)) arr.push(val);
-      state.subjects[subjKey].topics = arr;
       e.target.value = '';
       saveDraft();
-      renderSubjects();
+      renderSubjectTabsAndPanel();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function addResource(subjKey) {
+      state.subjects[subjKey].resources.push({ name: '', type: 'Soru Bankası', pct: 0, usage: '' });
+      saveDraft();
+      renderSubjectTabsAndPanel();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function updateResource(subjKey, i, field, val) {
+      const r = state.subjects[subjKey].resources[i];
+      if (!r) return;
+      r[field] = field === 'pct' ? Math.max(0, Math.min(100, Number(val) || 0)) : val;
+      saveDraft();
+      if (field === 'pct') {
+        const rows = document.querySelectorAll('#subjPanel .res-row');
+        if (rows[i]) {
+          const fill = rows[i].querySelector('.res-pct-fill');
+          const lbl = rows[i].querySelector('.res-pct-lbl');
+          if (fill) fill.style.transform = `scaleX(${(r.pct / 100).toFixed(2)})`;
+          if (lbl) lbl.textContent = `%${r.pct} · %${100 - r.pct} kal`;
+        }
+      }
+      renderSummary();
+      renderPromptPreview();
+    }
+    function removeResource(subjKey, i) {
+      state.subjects[subjKey].resources.splice(i, 1);
+      saveDraft();
+      renderSubjectTabsAndPanel();
       renderSummary();
       renderPromptPreview();
     }
@@ -1581,49 +2112,36 @@
       if (!state.rewards[i]) return;
       state.rewards[i][key] = key === 'cost' ? Math.max(0, Number(val) || 0) : val;
       saveDraft();
-      renderSummary();
       renderPromptPreview();
     }
     function addRewardRow() {
       state.rewards.push({ title: 'Yeni ödül', cost: 100, note: '' });
       saveDraft();
       renderRewards();
-      renderSummary();
       renderPromptPreview();
     }
     function removeReward(i) {
       state.rewards.splice(i, 1);
       saveDraft();
       renderRewards();
-      renderSummary();
       renderPromptPreview();
     }
     function updateEvent(i, key, val) {
       if (!state.events[i]) return;
       state.events[i][key] = key === 'bonusPct' ? Math.max(0, Math.min(100, Number(val) || 0)) : val;
       saveDraft();
-      renderSummary();
       renderPromptPreview();
     }
     function addEventRow() {
-      state.events.push({
-        enabled: true,
-        title: 'Kamp Günü',
-        start: state.startDate || '2026-12-28',
-        end: state.startDate || '2026-12-28',
-        bonusPct: 20,
-        discountLabel: 'Tüm mağazada ekstra -%10'
-      });
+      state.events.push({ enabled: true, title: 'Kamp Günü', start: state.startDate || '2026-12-28', end: state.startDate || '2026-12-28', bonusPct: 20, discountLabel: 'Tüm mağazada ekstra -%10' });
       saveDraft();
       renderEvents();
-      renderSummary();
       renderPromptPreview();
     }
     function removeEvent(i) {
       state.events.splice(i, 1);
       saveDraft();
       renderEvents();
-      renderSummary();
       renderPromptPreview();
     }
     function setOutputTab(tab) {
@@ -1707,10 +2225,11 @@
         appName: '',
         tytNet: '',
         aytNet: '',
-        scheduleNote: '',
         examRule: '',
-        avoid: '',
-        subjects: Object.fromEntries(SUBJECT_CATALOG.map(s => [s.key, { channel: '', topics: [] }])),
+        maxSameSubj: '',
+        globalWarnings: '',
+        exceptions: [],
+        subjects: Object.fromEntries(SUBJECT_CATALOG.map(s => [s.key, { priority: 'Orta', channel: '', topics: [], resources: [], notes: '' }])),
         rewards: [],
         events: []
       };
