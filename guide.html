@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="YKS Sayısal öğrencileri için etkileşimli çalışma programı ve AI uygulama promptu oluşturucu" />
+  <meta property="og:title" content="YKS Prompt Stüdyosu" />
+  <meta property="og:description" content="Bilgilerini formdan doldur, kendi AI'ına yapıştıracağın eksiksiz YKS Sayısal program ve uygulama promptlarını tek tıkla üret." />
+  <meta name="theme-color" content="#0e1013" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <title>YKS Prompt Stüdyosu · Kişisel Program &amp; Uygulama Üretici</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e1013;
+      --surface: #15181d;
+      --surface-hover: #1b1f26;
+      --surface-inset: #101317;
+      --border: #252a33;
+      --border-strong: #323946;
+      --divider: #1f242d;
+
+      --text: #eceef2;
+      --text-2: #a9b1be;
+      --muted: #767f8e;
+
+      --done: #38a879;
+      --done-soft: rgba(56, 168, 121, 0.14);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.13);
+      --danger: #dc6a6a;
+
+      --c-mat: #83b2ec;
+      --c-fiz: #e0a76b;
+      --c-kim: #b0a4e3;
+      --c-bio: #7ec099;
+      --c-geo: #d99ab1;
+      --c-tyt: #9da6b5;
+      --c-anl: #de909a;
+
+      --radius: 10px;
+      --radius-sm: 7px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    /* Top Bar (3-zone contract) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(14, 16, 19, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--divider);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .topnav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .topnav a:hover {
+      color: var(--text);
+      border-bottom-color: var(--border-strong);
+    }
+    .topbar-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .topbar-cta:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Page Container */
+    .shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px 32px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--divider);
+      margin-bottom: 28px;
+    }
+    .hero-copy { max-width: 66ch; }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      line-height: 1.15;
+      color: var(--text);
+      text-wrap: balance;
+    }
+    .hero p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Live Summary Strip (unboxed metadata) */
+    .meta-line {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+    }
+    .meta-line strong { color: var(--text); font-weight: 600; }
+    .meta-line .gold { color: var(--gold); }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #11100a;
+    }
+    .btn-gold:hover { background: #f2be22; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-2);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border-strong);
+    }
+    .btn-danger-link {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 6px;
+      white-space: nowrap;
+    }
+    .btn-danger-link:hover { color: var(--danger); }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    /* Two-column Workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Form Sections (flat hairline editorial rhythm — NO nested cards) */
+    .form-col {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      min-width: 0;
+    }
+    .section {
+      padding-top: 24px;
+      border-top: 1px solid var(--divider);
+      scroll-margin-top: 76px;
+    }
+    .section:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .section-note {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Inputs */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .field.full { grid-column: 1 / -1; }
+    label.lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    label.lbl span.hint {
+      font-weight: 400;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--surface-inset);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13.5px;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+    input[type="date"] {
+      color-scheme: dark;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    input[type="number"] {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 68px;
+      line-height: 1.5;
+    }
+    input:hover, select:hover, textarea:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Segmented Controls */
+    .seg-row {
+      display: inline-flex;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: var(--surface-hover);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Weekly Hour Matrix */
+    .preset-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .preset-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .day-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .day-cell .d-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+    .day-cell .d-bar-wrap {
+      width: 100%;
+      height: 36px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .day-cell .d-bar {
+      width: 10px;
+      height: 100%;
+      background: var(--surface-inset);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    .day-cell .d-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform-origin: bottom center;
+      transition: transform 200ms var(--ease);
+    }
+    .day-cell input {
+      width: 100%;
+      padding: 5px 4px;
+      text-align: center;
+      font-size: 13px;
+      font-family: var(--font-mono);
+    }
+    .day-cell .d-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Subject Rows & Topic Toggles */
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .subject-row {
+      padding: 16px 0;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .subject-row:first-child {
+      padding-top: 4px;
+      border-top: 0;
+    }
+    .subject-top {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+    .subj-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--subj-color, var(--text));
+      letter-spacing: -0.01em;
+    }
+    .subj-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 400;
+      display: block;
+      margin-top: 1px;
+    }
+    .topic-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .topic-btn {
+      appearance: none;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 5px;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .topic-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .topic-btn.selected {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--subj-color, var(--gold));
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Check Toggles */
+    .toggle-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+    }
+    .toggle-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      cursor: pointer;
+    }
+    .toggle-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toggle-item strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .toggle-item span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    /* Editable Item Lists (Rewards / Events) */
+    .item-table {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--divider);
+      margin-top: 10px;
+    }
+    .item-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) 86px minmax(0, 1.15fr) 36px;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+    .event-row {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1.1fr) 128px 128px 66px 36px;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+    .event-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .icon-del {
+      width: 34px;
+      height: 34px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 6px;
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-del:hover {
+      color: var(--danger);
+      background: var(--surface);
+      border-color: var(--border);
+    }
+    .add-row-bar {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    /* Right Column — Sticky Output Studio */
+    .output-col {
+      position: sticky;
+      top: 76px;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .output-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .output-tabs-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .output-stats {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .output-stats strong { color: var(--text-2); font-weight: 600; }
+    .output-body {
+      position: relative;
+      background: var(--surface-inset);
+    }
+    .prompt-pre {
+      margin: 0;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.62;
+      color: var(--text-2);
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-y: auto;
+      max-height: calc(100vh - 280px);
+      min-height: 360px;
+    }
+    .output-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--divider);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .output-foot-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .copy-feedback {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--done);
+      opacity: 0;
+      transition: opacity 160ms var(--ease);
+    }
+    .copy-feedback.show { opacity: 1; }
+
+    /* Inline Confirm */
+    .confirm-inline {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    .confirm-inline.open { display: inline-flex; }
+
+    /* Footer */
+    .page-foot {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .page-foot a {
+      color: var(--text-2);
+      text-decoration: none;
+    }
+    .page-foot a:hover { color: var(--text); }
+
+    @media (max-width: 1024px) {
+      .workbench {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .output-col {
+        position: static;
+      }
+      .prompt-pre {
+        max-height: 520px;
+      }
+    }
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 0 16px; gap: 12px; }
+      .topnav { display: none; }
+      .shell { padding: 22px 16px 48px; }
+      .grid-2, .grid-3, .toggle-list { grid-template-columns: 1fr; }
+      .subject-top { grid-template-columns: 1fr; gap: 8px; }
+      .hours-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .item-row { grid-template-columns: minmax(0, 1fr) 76px 36px; }
+      .item-row .item-note { grid-column: 1 / -2; }
+      .event-row { grid-template-columns: 22px minmax(0, 1fr) 36px; }
+      .event-row .ev-start,
+      .event-row .ev-end,
+      .event-row .ev-mult { grid-column: 2 / 3; }
+      .btn, .seg-btn, .topic-btn { min-height: 40px; }
+      .output-foot-left { width: 100%; }
+      .output-foot-left .btn { flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">YKS Prompt Stüdyosu</a>
+      <nav class="topnav" aria-label="Form bölümleri">
+        <a href="#sec-profile">Profil</a>
+        <a href="#sec-hours">Saatler</a>
+        <a href="#sec-subjects">Dersler</a>
+        <a href="#sec-rewards">Ödüller</a>
+        <a href="#sec-events">Etkinlikler</a>
+      </nav>
+      <a href="/" class="topbar-cta">Uygulamaya dön</a>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>YKS Sayısal AI Prompt Stüdyosu</h1>
+        <p>Kendi tarihlerini, günlük saat sınırını, izlediğin hocaları ve bitmemiş konularını seç — sağdaki panel ChatGPT, Claude veya Gemini'ye doğrudan yapıştıracağın eksiksiz program ve uygulama promptlarını canlı üretsin.</p>
+        <div class="meta-line" id="heroMeta"></div>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="loadSampleProfile()">Örnek doldur</button>
+        <button type="button" class="btn-danger-link" id="clearTrigger" onclick="toggleClearConfirm(true)">Formu temizle</button>
+        <span class="confirm-inline" id="clearConfirmBox">
+          <span>Sıfırla?</span>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="clearAllFields()">Evet</button>
+          <button type="button" class="btn-danger-link" onclick="toggleClearConfirm(false)">Vazgeç</button>
+        </span>
+      </div>
+    </section>
+
+    <div class="workbench">
+      <!-- LEFT: STRUCTURED FORM -->
+      <div class="form-col">
+
+        <!-- 1. PROFILE & DATES -->
+        <section class="section" id="sec-profile">
+          <div class="section-head">
+            <h2 class="section-title">01. Profil ve tarih aralığı</h2>
+            <span class="section-note" id="dateSummaryNote">26 gün</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="lbl" for="fAppName">Program başlığı <span class="hint">opsiyonel</span></label>
+              <input type="text" id="fAppName" placeholder="ör. 15 Tatile Kadar Çalışma Programı" oninput="updateField('appName', this.value)" />
+            </div>
+            <div class="field">
+              <label class="lbl">Sınıf / durum</label>
+              <div class="seg-row" role="group" aria-label="Sınıf durumu" id="gradeSeg">
+                <button type="button" class="seg-btn" data-val="11. Sınıf" onclick="setGrade('11. Sınıf')">11. Sınıf</button>
+                <button type="button" class="seg-btn" data-val="12. Sınıf" onclick="setGrade('12. Sınıf')">12. Sınıf</button>
+                <button type="button" class="seg-btn" data-val="Mezun" onclick="setGrade('Mezun')">Mezun</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="fStartDate">Başlangıç tarihi</label>
+              <input type="date" id="fStartDate" onchange="updateField('startDate', this.value)" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="fEndDate">Bitiş tarihi</label>
+              <input type="date" id="fEndDate" onchange="updateField('endDate', this.value)" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="fTytNet">Güncel TYT net <span class="hint">opsiyonel</span></label>
+              <input type="text" id="fTytNet" placeholder="ör. 75 net" oninput="updateField('tytNet', this.value)" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="fAytNet">Güncel AYT Sayısal net &amp; hedef</label>
+              <input type="text" id="fAytNet" placeholder="ör. 45 net · hedef ilk 20k" oninput="updateField('aytNet', this.value)" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. WEEKLY HOURS & CONSTRAINTS -->
+        <section class="section" id="sec-hours">
+          <div class="section-head">
+            <h2 class="section-title">02. Günlük saat tavanı ve kurallar</h2>
+            <span class="section-note" id="hoursSummaryNote">Haftalık 37s</span>
+          </div>
+          <div class="preset-strip">
+            <span class="preset-lbl">Hızlı ayar:</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="applyHoursPreset('school')">Okul + Kamp</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="applyHoursPreset('mezun')">Mezun Tam Gün</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="applyHoursPreset('light')">Hafif Başlangıç</button>
+          </div>
+          <div class="hours-grid" id="hoursGrid"></div>
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="field">
+              <label class="lbl" for="fExamRule">Deneme ve toplu analiz düzeni</label>
+              <input type="text" id="fExamRule" placeholder="ör. Hafta sonu deneme, her 3–4 denemede toplu analiz" oninput="updateField('examRule', this.value)" />
+            </div>
+            <div class="field">
+              <label class="lbl" for="fScheduleNote">Okul / dershane notu</label>
+              <input type="text" id="fScheduleNote" placeholder="ör. Pzt okul + dershane, 21:00 sonrası maks 1s" oninput="updateField('scheduleNote', this.value)" />
+            </div>
+            <div class="field full">
+              <label class="lbl" for="fAvoid">Kesin istemediklerin</label>
+              <textarea id="fAvoid" placeholder="ör. Gece 23:30 sonrası çalışma, aynı güne iki ağır yeni fen konusu, 1 saat altı bölük görevler" oninput="updateField('avoid', this.value)"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SAYISAL SUBJECTS & TOPICS -->
+        <section class="section" id="sec-subjects">
+          <div class="section-head">
+            <h2 class="section-title">03. YKS Sayısal dersler, hocalar ve konular</h2>
+            <span class="section-note" id="topicsSummaryNote">0 konu seçili</span>
+          </div>
+          <div class="toggle-list" style="margin-bottom:10px;">
+            <label class="toggle-item">
+              <input type="checkbox" id="optNextDayPair" onchange="updateOption('nextDayPair', this.checked)" />
+              <div>
+                <strong>Konu + ertesi gün soru bankası</strong>
+                <span>Ağır Fizik/Kimya konu videosundan sonraki gün pekiştirme testi gelsin</span>
+              </div>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="optBatchAnalysis" onchange="updateOption('batchAnalysis', this.checked)" />
+              <div>
+                <strong>Planlı toplu analiz blokları</strong>
+                <span>Deneme analizlerini erteletmek yerine ayrı görev bloğu açsın</span>
+              </div>
+            </label>
+          </div>
+          <div class="subject-list" id="subjectList"></div>
+        </section>
+
+        <!-- 4. GAMIFICATION & REWARD SHOP -->
+        <section class="section" id="sec-rewards">
+          <div class="section-head">
+            <h2 class="section-title">04. Oyunlaştırma ve ödül mağazası</h2>
+            <span class="section-note">Toplu alım maks -%35</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field">
+              <label class="lbl" for="fDefaultTheme">Varsayılan açılış teması</label>
+              <select id="fDefaultTheme" onchange="updateField('defaultTheme', this.value)">
+                <option value="default">Koyu Arduvaz (varsayılan)</option>
+                <option value="newyear">Yılbaşı Kampı (çam-lacivert + kar)</option>
+                <option value="camp2">Hafta Sonu Kampı (kobalt)</option>
+                <option value="exam">Deneme Hafta Sonu (kül-bordo)</option>
+                <option value="karne">Karne Günü Finali (bronz-altın)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="fStorageMode">Veri saklama tercihi</label>
+              <select id="fStorageMode" onchange="updateField('storageMode', this.value)">
+                <option value="offline">Sadece çevrimdışı (localStorage)</option>
+                <option value="supabase">Çevrimdışı + opsiyonel Supabase</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <input type="checkbox" id="optFocus" onchange="updateOption('focusTimer', this.checked)" />
+              <div>
+                <strong>Odak sayacı (+%50 bonus)</strong>
+                <span>25/50 dk, görev süresi, kronometre ve serbest mod</span>
+              </div>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="optCombo" onchange="updateOption('combo', this.checked)" />
+              <div>
+                <strong>60 dk kombo çarpanı (x2.0)</strong>
+                <span>Peş peşe görev bitirdikçe ekstra XP ve puan</span>
+              </div>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="optSound" onchange="updateOption('sounds', this.checked)" />
+              <div>
+                <strong>Sentez ses efektleri</strong>
+                <span>Harici MP3 olmadan Web Audio API sesleri</span>
+              </div>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="optFinale" onchange="updateOption('grandFinale', this.checked)" />
+              <div>
+                <strong>N günlük Büyük Final grafiği</strong>
+                <span>Saat yüküne göre orantılı sütun grafiği + +2.500 XP</span>
+              </div>
+            </label>
+          </div>
+
+          <div style="margin-top:16px;">
+            <label class="lbl">Ödül mağazası listesi <span class="hint">adet seçici + 2/3/4/5+ toplu indirim</span></label>
+            <div class="item-table" id="rewardsTable"></div>
+            <div class="add-row-bar">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="addRewardRow()">+ Ödül ekle</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. SEASONAL EVENTS -->
+        <section class="section" id="sec-events">
+          <div class="section-head">
+            <h2 class="section-title">05. Dönemsel etkinlikler</h2>
+            <span class="section-note">Sadece tarihe göre otomatik</span>
+          </div>
+          <p style="margin:0 0 8px;font-size:12.5px;color:var(--text-2);">Etkinlikler gerçek yerel tarihe göre otomatik açılır. İstemiyorsan kutucuğun tikini kaldırabilir veya tarihlerini kendi programına uyarlayabilirsin.</p>
+          <div class="item-table" id="eventsTable"></div>
+          <div class="add-row-bar">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="addEventRow()">+ Etkinlik ekle</button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT: LIVE AI PROMPT STUDIO -->
+      <aside class="output-col" aria-label="Canlı AI prompt çıktısı">
+        <div class="output-head">
+          <div class="output-tabs-row">
+            <div class="seg-row" role="tablist" aria-label="Prompt aşamaları">
+              <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-tab="stage1" onclick="setOutputTab('stage1')">1. Program</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="stage2" onclick="setOutputTab('stage2')">2. Uygulama</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="stage3" onclick="setOutputTab('stage3')">3. Supabase</button>
+            </div>
+            <span class="output-stats" id="outputStats">0 kelime</span>
+          </div>
+        </div>
+        <div class="output-body">
+          <pre class="prompt-pre" id="promptPreview"></pre>
+        </div>
+        <div class="output-foot">
+          <div class="output-foot-left">
+            <button type="button" class="btn btn-gold" id="copyPromptBtn" onclick="copyCurrentPrompt()">Promptu kopyala</button>
+            <button type="button" class="btn btn-ghost" onclick="downloadFullPack()">Tümünü .md indir</button>
+          </div>
+          <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite">Kopyalandı</span>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="page-foot">
+      <span>Tüm bilgiler sadece tarayıcında (localStorage) saklanır · Hiçbir sunucuya gönderilmez.</span>
+      <a href="/">YKS Programım'a dön</a>
+    </footer>
+  </main>
+
+  <script>
+    const DRAFT_KEY = 'yks_prompt_studio_v1';
+
+    const DAY_KEYS = [
+      { key: 'mon', label: 'Pzt' },
+      { key: 'tue', label: 'Sal' },
+      { key: 'wed', label: 'Çar' },
+      { key: 'thu', label: 'Per' },
+      { key: 'fri', label: 'Cum' },
+      { key: 'sat', label: 'Cmt' },
+      { key: 'sun', label: 'Paz' }
+    ];
+
+    const SUBJECT_CATALOG = [
+      {
+        key: 'mat',
+        label: 'AYT Mat',
+        color: 'var(--c-mat)',
+        defaultChannel: 'Eyüp B / Mert Hoca + 345 / Orijinal',
+        topics: ['Fonksiyonlar', 'Polinom', '2. Derece Denklem', 'Logaritma', 'Diziler', 'Trigonometri', 'Limit', 'Türev', 'İntegral', 'Permütasyon-Olasılık']
+      },
+      {
+        key: 'fiz',
+        label: 'AYT Fizik',
+        color: 'var(--c-fiz)',
+        defaultChannel: 'Özcan Aykın + 345',
+        topics: ['Vektör-Bağıl', 'Newton-Hareket', 'İtme-Momentum', 'Tork-Denge', 'Elektrik Alan', 'Paralel Levhalar', 'Manyetizma', 'İndüksiyon', 'Çembersel', 'Basit Harmonik', 'Modern Fizik']
+      },
+      {
+        key: 'kim',
+        label: 'AYT Kimya',
+        color: 'var(--c-kim)',
+        defaultChannel: 'Ferrum + 345',
+        topics: ['Modern Atom', 'Gazlar', 'Çözeltiler', 'Enerji', 'Hız', 'Denge', 'Asit-Baz', 'Çözünürlük (Kçç)', 'Elektrokimya', 'Organik Kimya']
+      },
+      {
+        key: 'bio',
+        label: 'AYT Biyoloji',
+        color: 'var(--c-bio)',
+        defaultChannel: 'Dr. Biyoloji + Biyotik',
+        topics: ['Sinir Sistemi', 'Endokrin', 'Duyu Organları', 'Destek-Hareket', 'Sindirim', 'Dolaşım', 'Solunum', 'Boşaltım', 'Üreme', 'Nükleik Asit-Protein', 'Fotosentez-Solunum', 'Bitki Biyolojisi']
+      },
+      {
+        key: 'geo',
+        label: 'Geometri',
+        color: 'var(--c-geo)',
+        defaultChannel: 'Kenan Kara + Acil',
+        topics: ['Üçgenler', 'Çokgenler', 'Dörtgenler', 'Çember-Daire', 'Katı Cisimler', 'Analitik Geo', 'Çember Analitiği']
+      },
+      {
+        key: 'tyt',
+        label: 'TYT Tekrar',
+        color: 'var(--c-tyt)',
+        defaultChannel: 'Branş denemesi + hızlı tekrar',
+        topics: ['TYT Türkçe Branş', 'TYT Mat Branş', 'Problemler', 'Paragraf', 'TYT Fizik', 'TYT Kimya', 'TYT Biyoloji', 'TYT Sosyal']
+      }
+    ];
+
+    const DEFAULT_STATE = () => ({
+      appName: '15 Tatile Kadar Çalışma Programı',
+      grade: '12. Sınıf',
+      startDate: '2026-12-28',
+      endDate: '2027-01-22',
+      tytNet: '75 net',
+      aytNet: '45 net · hedef ilk 20k',
+      hours: { mon: 1, tue: 4, wed: 4, thu: 4, fri: 4, sat: 10, sun: 10 },
+      scheduleNote: 'Pazartesi okul + dershane, 21:00 sonrası maks 1 saat',
+      examRule: 'Hafta sonu genel deneme, her 3–4 denemede toplu analiz bloğu',
+      avoid: 'Gece 23:30 sonrası çalışma, aynı güne iki ağır yeni fen konusu, 1 saat altı bölük pörçük görevler',
+      defaultTheme: 'default',
+      storageMode: 'supabase',
+      options: {
+        nextDayPair: true,
+        batchAnalysis: true,
+        focusTimer: true,
+        combo: true,
+        sounds: true,
+        grandFinale: true
+      },
+      subjects: {
+        mat: { channel: 'Eyüp B + 345 / Orijinal', topics: ['Limit', 'Türev', 'İntegral'] },
+        fiz: { channel: 'Özcan Aykın + 345', topics: ['Elektrik Alan', 'Paralel Levhalar', 'Manyetizma', 'İndüksiyon', 'Çembersel'] },
+        kim: { channel: 'Ferrum + 345', topics: ['Denge', 'Asit-Baz', 'Çözünürlük (Kçç)', 'Elektrokimya'] },
+        bio: { channel: 'Dr. Biyoloji + Biyotik', topics: ['Dolaşım', 'Solunum', 'Boşaltım'] },
+        geo: { channel: 'Kenan Kara + Acil', topics: ['Çember-Daire', 'Analitik Geo'] },
+        tyt: { channel: 'Branş denemesi', topics: ['TYT Türkçe Branş', 'TYT Mat Branş'] }
+      },
+      rewards: [
+        { title: '15 dk müzik / edit molası', cost: 55, note: 'Kulaklık tak, kafa sıfırla' },
+        { title: '30 dk oyun veya YouTube', cost: 110, note: 'Adet seçerek toplu indirimli uzat' },
+        { title: 'Anime bölümü', cost: 150, note: '2–5 bölüm birden indirimli aç' },
+        { title: 'Film', cost: 550, note: 'Hafta sonu kampı %100 bitince' }
+      ],
+      events: [
+        { enabled: true, title: 'Yılbaşı Kampı', start: '2026-12-31', end: '2027-01-03', bonusPct: 25, discountLabel: 'Tüm mağazada ekstra -%10' },
+        { enabled: true, title: 'Hafta Sonu Kampı', start: '2027-01-09', end: '2027-01-10', bonusPct: 20, discountLabel: '2+ adet alımda ekstra -%10' },
+        { enabled: true, title: 'Deneme Hafta Sonu', start: '2027-01-16', end: '2027-01-17', bonusPct: 25, discountLabel: 'Film/Anime ekstra -%10' },
+        { enabled: true, title: 'Karne Günü Finali', start: '2027-01-22', end: '2027-01-22', bonusPct: 50, discountLabel: 'Tüm mağazada ekstra -%15' }
+      ]
+    });
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return DEFAULT_STATE();
+        const parsed = JSON.parse(raw);
+        const base = DEFAULT_STATE();
+        return {
+          ...base,
+          ...parsed,
+          hours: { ...base.hours, ...(parsed.hours || {}) },
+          options: { ...base.options, ...(parsed.options || {}) },
+          subjects: Object.fromEntries(SUBJECT_CATALOG.map(s => [
+            s.key,
+            parsed.subjects && parsed.subjects[s.key]
+              ? {
+                  channel: String(parsed.subjects[s.key].channel || ''),
+                  topics: Array.isArray(parsed.subjects[s.key].topics) ? parsed.subjects[s.key].topics : []
+                }
+              : base.subjects[s.key]
+          ])),
+          rewards: Array.isArray(parsed.rewards) ? parsed.rewards : base.rewards,
+          events: Array.isArray(parsed.events) ? parsed.events : base.events
+        };
+      } catch {
+        return DEFAULT_STATE();
+      }
+    }
+
+    let state = loadDraft();
+    let activeTab = 'stage1';
+    let copyTimer = null;
+
+    function saveDraft() {
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function parseLocalDate(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function computeScheduleStats() {
+      const s = parseLocalDate(state.startDate);
+      const e = parseLocalDate(state.endDate);
+      if (!s || !e || e < s) return { days: 0, estHours: 0, weeklyHours: 0 };
+      const keyByJsDay = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+      let days = 0;
+      let estHours = 0;
+      const cur = new Date(s.getTime());
+      while (cur <= e && days < 366) {
+        const k = keyByJsDay[cur.getDay()];
+        estHours += Number(state.hours[k] || 0);
+        days++;
+        cur.setDate(cur.getDate() + 1);
+      }
+      const weeklyHours = Object.values(state.hours).reduce((a, b) => a + Number(b || 0), 0);
+      return {
+        days,
+        estHours: Math.round(estHours * 10) / 10,
+        weeklyHours: Math.round(weeklyHours * 10) / 10
+      };
+    }
+
+    function countSelectedTopics() {
+      return SUBJECT_CATALOG.reduce((sum, s) => sum + ((state.subjects[s.key]?.topics || []).length), 0);
+    }
+
+    function formatTrDate(iso) {
+      const d = parseLocalDate(iso);
+      if (!d) return iso || '—';
+      const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+      return `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    /* ── Prompt Builders ── */
+    function buildStage1Prompt() {
+      const st = computeScheduleStats();
+      const subjLines = SUBJECT_CATALOG.map(s => {
+        const data = state.subjects[s.key] || { channel: '', topics: [] };
+        const topicText = data.topics.length ? data.topics.join(', ') : '(boş / bu dönemde çalışılmayacak)';
+        const chText = data.channel.trim() ? ` | Kanal/Kaynak: ${data.channel.trim()}` : '';
+        return `  - ${s.label}: ${topicText}${chText}`;
+      }).join('\n');
+
+      const hoursLine = DAY_KEYS.map(d => `${d.label}: ${state.hours[d.key] || 0}s`).join(' · ');
+      const activeEvents = state.events.filter(ev => ev.enabled && ev.title.trim());
+      const eventsText = activeEvents.length
+        ? activeEvents.map(ev => `  - ${ev.title.trim()} (${ev.start} → ${ev.end}, +%${ev.bonusPct || 0} bonus)`).join('\n')
+        : '  - Yok';
+
+      const rules = [
+        '1. Her görev bloğunun benzersiz bir kimliği (`id`), ders kodu (`mat`, `fiz`, `kim`, `bio`, `geo`, `tyt`, `anl`), net süresi (`hrs`, ör. 1 / 1.5 / 2 / 3), başlığı ve kısa açıklaması (kanal + soru bankası) olsun.'
+      ];
+      if (state.options.nextDayPair) {
+        rules.push('2. **Tek Konu + Ertesi Gün Soru Bankası:** Ağır bir AYT Fizik veya AYT Kimya konu videosu hangi gün bitiyorsa, ertesi gün (veya sonraki müsait gün) mutlaka o konunun soru bankası çözüm bloğu gelsin.');
+      }
+      if (state.options.batchAnalysis) {
+        rules.push(`${rules.length + 1}. Deneme çözdükten sonra ertelemek yerine planlı **toplu analiz** blokları (\`type: 'anl'\`) ekle.`);
+      }
+      rules.push(`${rules.length + 1}. Her günün toplam saati yukarıdaki günlük tavanı ASLA aşmasın.`);
+      rules.push(`${rules.length + 1}. En sonda doğrulama özeti ver: toplam gün, toplam blok, toplam saat, hafta hafta saat dağılımı, ders bazlı saat dağılımı${state.options.nextDayPair ? ' ve tüm "konu → ertesi gün soru bankası" eşleşmeleri' : ''}.`);
+
+      return [
+        'Sen deneyimli bir YKS Sayısal çalışma koçusun. Bana tarih tarih, saat saat gerçekçi ve uygulanabilir bir çalışma programı hazırlayacaksın. Henüz kod yazma; önce sadece onaylayacağım programı tablo/liste halinde üret.',
+        '',
+        '### Kişisel Bilgilerim',
+        `- Program Başlığı: ${state.appName.trim() || 'YKS Sayısal Çalışma Programım'}`,
+        `- Sınıf / Durum: ${state.grade}`,
+        `- Tarih Aralığı: ${formatTrDate(state.startDate)} – ${formatTrDate(state.endDate)} (${st.days} gün, tavan toplam ~${st.estHours} saat)`,
+        state.tytNet.trim() ? `- Güncel TYT Net: ${state.tytNet.trim()}` : null,
+        state.aytNet.trim() ? `- Güncel AYT Sayısal & Hedef: ${state.aytNet.trim()}` : null,
+        `- Günlük Saat Tavanlarım: ${hoursLine}`,
+        state.scheduleNote.trim() ? `- Okul / Dershane Notu: ${state.scheduleNote.trim()}` : null,
+        state.examRule.trim() ? `- Deneme & Analiz Düzeni: ${state.examRule.trim()}` : null,
+        state.avoid.trim() ? `- Kesin İstemiyorum: ${state.avoid.trim()}` : null,
+        '',
+        '### Öncelikli Konularım ve Kaynaklarım',
+        subjLines,
+        '',
+        '### Planımdaki Özel Kamp / Etkinlik Tarihleri',
+        eventsText,
+        '',
+        '### Uyman Gereken Kurallar',
+        ...rules,
+        '',
+        'Programı verdikten sonra "Onaylıyor musun, değiştirmek istediğin gün/konu var mı?" diye sor ve ben onaylamadan kod üretme.'
+      ].filter(line => line !== null).join('\n');
+    }
+
+    function buildStage2Prompt() {
+      const st = computeScheduleStats();
+      const themeNames = {
+        default: 'Koyu Arduvaz (`#0e1013` zemin, `#15181d` yüzey, `#eab308` altın vurgu)',
+        newyear: 'Yılbaşı Kampı (`#0c1218` çam-lacivert zemin, `#f0c44d` şampanya altın, `#9ec5f0` buz mavisi + hafif CSS kar)',
+        camp2: 'Hafta Sonu Kampı (`#0d1018` lacivert zemin, `#7ea6f5` kobalt vurgu)',
+        exam: 'Deneme Hafta Sonu (`#110e12` kül-bordo zemin, `#df8088` gül vurgu)',
+        karne: 'Karne Günü Finali (`#11100b` bronz-slate zemin, `#f0c030` altın vurgu)'
+      };
+
+      const rewardLines = state.rewards
+        .filter(r => r.title && r.title.trim())
+        .map((r, i) => `  - \`rw_${i + 1}\`: ${r.title.trim()} (\`${Number(r.cost) || 100}p\`) — ${r.note ? r.note.trim() : 'Ödül'}`)
+        .join('\n');
+
+      const activeEvents = state.events.filter(ev => ev.enabled && ev.title.trim());
+      const eventLines = activeEvents.length
+        ? activeEvents.map((ev, i) => `  - \`ev_${i + 1}\` **${ev.title.trim()}** (\`${ev.start}\` – \`${ev.end}\`): +%${ev.bonusPct || 0} XP/puan${ev.discountLabel ? ', ' + ev.discountLabel.trim() : ''}, mini görevler ve sezonluk rozetler`).join('\n')
+        : '  - Etkinlik yok (sadece standart tema ve kalıcı rozetler).';
+
+      const features = [];
+      if (state.options.focusTimer) {
+        features.push('- **Odak Sayacı (`Date.now()` tabanlı):** `25 dk`, `50 dk`, `Görev`, `Sayaç` ve özel `1–240 dk` modları. Görevli odak bitince tek seferlik `+%50` XP/puan bonusu, serbest odak bitince `+40 XP / +20 puan`.');
+      }
+      if (state.options.combo) {
+        features.push('- **60 Dakika Kombo Çarpanı:** 60 dk içinde peş peşe görev kapatınca `x1.0 → x1.25 → x1.5 → x1.75 → x2.0`. Ekstra kombo puanları görev kimliğiyle kaydedilir.');
+      }
+      if (state.options.sounds) {
+        features.push('- **Web Audio API Sentez Sesleri:** Harici ses dosyası olmadan tik, odak bitişi, seviye atlama, gün tamamlama, rozet, ödül ve final akoru (`soundEnabled` ayarı saklansın).');
+      }
+
+      const finaleBlock = state.options.grandFinale
+        ? [
+            `### 6) ${st.days || 'N'} Günlük Büyük Final (Editoryal Yük Grafiği)`,
+            `- Sayfanın en altında tüm sekmelerde görünen kutusuz bir kapanış bölümü olsun: üstte \`1px\` ince sınır ve ilerleme oranıyla (\`transform: scaleX\`) dolan altın çizgi.`,
+            `- Solda tarih aralığı, başlık (\`${st.days || 'N'} Günlük Büyük Final\`) ve 1 satır açıklama; sağda büyük \`IBM Plex Mono\` tam gün sayacı (\`0/${st.days || 'N'}\` ve \`%0\`).`,
+            `- **Orantılı Sütun Grafiği:** Her gün için bir etkileşimli \`<button>\` sütun. Yükseklik o günün gerçek saat yüküyle orantılı olsun (\`1s\` kısa, \`4s\` orta, \`10s\` zirve). Dolgu alttan yukarı \`transform: scaleY\` ile dolsun.`,
+            `- Hover/odakta alt satırda canlı \`Tarih · Saat · Biten/Toplam blok\` bilgisi görünsün; tıklayınca \`Program\` sekmesine geçip doğrudan o güne kaydırsın.`,
+            `- %100 tamamlanınca altın tema (\`data-finale="unlocked"\`), **+2.500 XP / +1.250 puan**, konfeti, 8 istatistikli özet penceresi ve \`Özeti kopyala\` düğmesi aktif olsun.`
+          ].join('\n')
+        : '';
+
+      return [
+        `Onayladığımız **YKS Sayısal** programını (\`${state.appName.trim() || 'YKS Programım'}\`, ${st.days} gün, ~${st.estHours} saat) kullanarak bana tek dosyalı (\`index.html\`), kurulumsuz, mobil uyumlu, çevrimdışı çalışan (\`localStorage\`) oyunlaştırılmış bir çalışma takip uygulaması (PWA) üret.`,
+        '',
+        'Harici framework veya build adımı KULLANMA (saf HTML + CSS + JavaScript).',
+        '',
+        '### 1) Tasarım Sistemi ve Anti-Slop Kuralları',
+        `- **Açılış Teması:** ${themeNames[state.defaultTheme] || themeNames.default}.`,
+        '- **Yasaklar:** Parlak mor/pembe gradient, kalın sol kenar çizgileri, yanıp sönen sahte durum noktaları, kutu içinde kutu yığını, köşe süsleri ve rol yapma/fantezi dili ("mühür kırılır" vb.) KESİNLİKLE YASAK.',
+        '- **Fontlar:** `Plus Jakarta Sans` (400–700) ve rakamlar için `IBM Plex Mono` (`font-variant-numeric: tabular-nums`).',
+        '- **YKS Sayısal Ders Renkleri:** Mat `#83b2ec`, Fizik `#e0a76b`, Kimya `#b0a4e3`, Biyoloji `#7ec099`, Geometri `#d99ab1`, TYT `#9da6b5`, Analiz `#de909a`.',
+        '- Statik metadata bilgilerinde hap kutusu (pill) kullanma; sade metin ve `·` ayırıcı kullan. Mobilde yatay taşma olmasın, butonlar en az `40–44px` dokunma yüksekliğinde olsun. `prefers-reduced-motion: reduce` ve `@media print` desteği ekle.',
+        '',
+        '### 2) 4 Sekmeli Yapı',
+        '- Üst çubuk: başlık + `Program`, `Video Süreleri`, `Kaynaklar`, `Başarım` + `Yazdır`. Araç çubuğunda `Ses` ve satır içi onaylı `Sıfırla` (`window.alert/confirm` kullanma).',
+        '- **Program:** genel `%`, biten/toplam blok & saat, seri, seviye/XP/kombo/puan/rozet şeridi, aktif etkinlik şeridi, tıklanabilir takvim ısı haritası, ders filtreleri, arama, hafta daralt/aç, görev erteleme/düzenleme (`overrides`).',
+        '- **Video Süreleri & Kaynaklar:** Onayladığım programdaki kanal, oynatma listesi ve soru bankası özetleri.',
+        '- **Başarım:** Ödül Mağazası (adet seçici + kullanım geçmişi + yeni özel ödül ekleme) + ayrı `Sezonluk` ve `Kalıcı` rozet bölümleri.',
+        '',
+        '### 3) Oyunlaştırma ve Kesin Matematik',
+        '- **Görev Puanı:** `1 saat = 100 XP / 50 puan`.',
+        '- **Gün `%100` Bonusu:** `+150 XP / +80 puan` ve ertesi güne geçiş modalı.',
+        '- **10 Rütbe:** `0` Başlangıç · `700` Isınma · `1.800` Düzenli · `3.200` Odak Çırağı · `5.000` Sistem Ustası · `7.200` Ritim Avcısı · `9.800` Kampçı · `12.800` Deneme Fatihi · `16.200` Son Düzlük · `20.000` YKS Efsanesi.',
+        ...features,
+        '',
+        '### 4) Ödül Mağazası ve Toplu İndirim',
+        '- **Başlangıç Ödülleri (`REWARDS_VERSION = 1`):**',
+        rewardLines || '  - (Kendi ödüllerimi ekleyeceğim)',
+        '- Her kartta `− / +` adet seçici (`1–8`) ve toplu indirim kademeleri: `2+: -%10`, `3+: -%15`, `4+: -%20`, `5+: -%25`.',
+        '- Aktif dönem indirimiyle birleşik tavan **maksimum `-%35`** olsun. Üstü çizili eski fiyat, indirimli tutar ve tasarruf miktarı gösterilsin. Versiyon güncellense bile kullanıcının özel ödülleri silinmesin.',
+        '',
+        '### 5) Otomatik Tarihli Dönem Etkinlikleri & Rozetler',
+        '- Etkinlikler manuel buton olmadan **sadece gerçek yerel tarihe** (`YYYY-MM-DD`) göre devreye girsin:',
+        eventLines,
+        '- Kalıcı rozetler (seri, pazartesi disiplini, odak dakikası, toplu tasarruf, AYT Fizik/Kimya/Türev/İntegral/Sistemler/Geometri/Analiz) ve sadece kendi tarih penceresinde açılabilen sezonluk rozetler tanımla.',
+        '',
+        finaleBlock,
+        finaleBlock ? '' : null,
+        '### 7) Geri Alma ve Tam Sıfırlama Güvenliği',
+        '- **`reconcileGameAwards()`:** Tik kaldırılırsa ilgili gün `%100` bonusu, kombo, etkinlik görevi, rozet ve final bonusu otomatik geri sarılsın.',
+        '- **`Her şeyi sıfırla?`:** Çalışan odak sayacı ve modallar kapatılsın; tüm XP, puan, kombo, odak, rozet ve `claimLog` kayıtları **eksiksiz sıfırlansın**. Sadece `soundEnabled`, `rewards` ve `rewardsVersion` korunsun.',
+        state.storageMode === 'supabase'
+          ? '- **Depolama:** Varsayılan `localStorage` çalışsın; bulut fonksiyonlarını (`loadCloudProgress`, `saveTaskToggle`, `savePlanState`) temiz ayır ki Aşama 3 ile Supabase ekleyebileyim.'
+          : '- **Depolama:** Tamamen çevrimdışı `localStorage` (`yks_program_state_v1` ve `yks_program_game_v1`).'
+      ].filter(line => line !== null).join('\n');
+    }
+
+    function buildStage3Prompt() {
+      const sqlBlock = [
+        'create table if not exists public.task_progress (',
+        '  user_id uuid not null references auth.users(id) on delete cascade,',
+        '  task_id text not null,',
+        '  completed boolean not null default false,',
+        '  updated_at timestamptz not null default now(),',
+        '  primary key (user_id, task_id)',
+        ');',
+        '',
+        'alter table public.task_progress enable row level security;',
+        '',
+        'create policy "users_manage_own_task_progress"',
+        '  on public.task_progress for all',
+        '  using (auth.uid() = user_id)',
+        '  with check (auth.uid() = user_id);',
+        '',
+        'create table if not exists public.user_plan_state (',
+        '  user_id uuid primary key references auth.users(id) on delete cascade,',
+        "  overrides jsonb not null default '{}'::jsonb,",
+        '  updated_at timestamptz not null default now()',
+        ');',
+        '',
+        'alter table public.user_plan_state enable row level security;',
+        '',
+        'create policy "users_manage_own_plan_state"',
+        '  on public.user_plan_state for all',
+        '  using (auth.uid() = user_id)',
+        '  with check (auth.uid() = user_id);'
+      ].join('\n');
+
+      if (state.storageMode !== 'supabase') {
+        return [
+          'Not: Sol tarafta "Sadece çevrimdışı (localStorage)" seçeneği aktif — şu an Supabase kurman gerekmiyor.',
+          'İleride telefon–bilgisayar eşitleme istersen "Veri saklama tercihi" alanını "Çevrimdışı + opsiyonel Supabase" yap.',
+          '',
+          '--- Referans SQL Şeması (Supabase SQL Editor) ---',
+          sqlBlock
+        ].join('\n');
+      }
+
+      return [
+        '### Adım 1 — Supabase SQL Editor\'da çalıştıracağın şema',
+        '```sql',
+        sqlBlock,
+        '```',
+        '',
+        '### Adım 2 — Yapay zekana vereceğin bağlama promptu',
+        'Mevcut `index.html` dosyama opsiyonel Supabase Auth + Realtime çoklu cihaz eşitleme ekle. Tasarımı ve çevrimdışı çalışmayı bozma; giriş yapılmadığında uygulama yine tamamen `localStorage` üzerinden çalışsın.',
+        '',
+        '- `@supabase/supabase-js@2` CDN kullan.',
+        '- Bağlantı değişkenlerini yer tutucu bırak (service_role anahtarı ASLA kullanma):',
+        "  `const SUPABASE_URL = '<YOUR_SUPABASE_URL>';`",
+        "  `const SUPABASE_ANON_KEY = '<YOUR_SUPABASE_ANON_KEY>';`",
+        '- Üst araç çubuğuna açılır/kapanır `Bulut Eşitleme` çekmecesi ekle (Kayıt Ol, Giriş Yap, Çıkış Yap, eşitleme durumu).',
+        "- Görev tiklerini `public.task_progress` (`onConflict: 'user_id,task_id'`) tablosuna kaydet.",
+        "- Erteleme/düzenleme ve oyunlaştırma durumunu `public.user_plan_state` tablosunun `overrides` JSONB alanında (`__gameState` anahtarıyla, `onConflict: 'user_id'`) sakla.",
+        '- İlk girişte bulut boş ama cihazda yerel veri varsa tek seferlik otomatik taşıma (migration) yap.',
+        '- Realtime ile iki cihaz açıkken değişiklikler anında yansısın; `42P01` / `PGRST205` tablo eksik hatalarında çökmek yerine çekmecede kopyalanabilir SQL uyarısı göster.'
+      ].join('\n');
+    }
+
+    function getCurrentPromptText() {
+      if (activeTab === 'stage1') return buildStage1Prompt();
+      if (activeTab === 'stage2') return buildStage2Prompt();
+      return buildStage3Prompt();
+    }
+
+    /* ── Render Helpers ── */
+    function renderSummary() {
+      const st = computeScheduleStats();
+      const topicCnt = countSelectedTopics();
+      const activeEvCnt = state.events.filter(e => e.enabled).length;
+      document.getElementById('heroMeta').innerHTML = `
+        <span><strong>${st.days}</strong> gün</span>
+        <span aria-hidden="true">·</span>
+        <span><strong>~${st.estHours}s</strong> tavan çalışma</span>
+        <span aria-hidden="true">·</span>
+        <span><strong>${topicCnt}</strong> konu seçili</span>
+        <span aria-hidden="true">·</span>
+        <span><strong class="gold">${state.rewards.length}</strong> ödül</span>
+        <span aria-hidden="true">·</span>
+        <span><strong>${activeEvCnt}</strong> etkinlik</span>`;
+      document.getElementById('dateSummaryNote').textContent = st.days > 0 ? `${st.days} gün · ~${st.estHours}s` : 'Tarihleri kontrol et';
+      document.getElementById('hoursSummaryNote').textContent = `Haftalık ${st.weeklyHours}s`;
+      document.getElementById('topicsSummaryNote').textContent = `${topicCnt} konu seçili`;
+    }
+
+    function renderHoursGrid() {
+      const maxH = Math.max(10, ...Object.values(state.hours).map(v => Number(v || 0)));
+      document.getElementById('hoursGrid').innerHTML = DAY_KEYS.map(d => {
+        const val = Number(state.hours[d.key] ?? 0);
+        const ratio = Math.min(1, Math.max(0, val / maxH));
+        return `
+          <div class="day-cell">
+            <span class="d-name">${d.label}</span>
+            <div class="d-bar-wrap" aria-hidden="true"><div class="d-bar"><span class="d-fill" style="transform:scaleY(${ratio.toFixed(3)})"></span></div></div>
+            <input type="number" min="0" max="16" step="0.5" value="${val}" aria-label="${d.label} maksimum saat" oninput="updateHour('${d.key}', this.value)" />
+            <span class="d-sub">saat</span>
+          </div>`;
+      }).join('');
+    }
+
+    function renderSubjects() {
+      document.getElementById('subjectList').innerHTML = SUBJECT_CATALOG.map(s => {
+        const data = state.subjects[s.key] || { channel: s.defaultChannel, topics: [] };
+        const selSet = new Set(data.topics || []);
+        const chips = s.topics.map(t => {
+          const sel = selSet.has(t);
+          return `<button type="button" class="topic-btn${sel ? ' selected' : ''}" aria-pressed="${sel}" onclick="toggleTopic('${s.key}', '${escapeHtml(t).replace(/'/g, '&#39;')}')">${escapeHtml(t)}</button>`;
+        }).join('');
+        return `
+          <div class="subject-row" style="--subj-color:${s.color}">
+            <div class="subject-top">
+              <div class="subj-name">${escapeHtml(s.label)}<span class="subj-count">${selSet.size} seçili</span></div>
+              <input type="text" value="${escapeHtml(data.channel)}" placeholder="Kanal / kaynak (ör. ${escapeHtml(s.defaultChannel)})" aria-label="${escapeHtml(s.label)} kanal ve kaynak" oninput="updateSubjectChannel('${s.key}', this.value)" />
+              <input type="text" placeholder="+ Özel konu yazıp Enter'a bas" aria-label="${escapeHtml(s.label)} özel konu ekle" onkeydown="handleCustomTopicKey(event, '${s.key}')" />
+            </div>
+            <div class="topic-group" role="group" aria-label="${escapeHtml(s.label)} konuları">${chips}${
+              (data.topics || []).filter(t => !s.topics.includes(t)).map(t =>
+                `<button type="button" class="topic-btn selected" aria-pressed="true" title="Kaldırmak için tıkla" onclick="toggleTopic('${s.key}', '${escapeHtml(t).replace(/'/g, '&#39;')}')">${escapeHtml(t)} ×</button>`
+              ).join('')
+            }</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderRewards() {
+      document.getElementById('rewardsTable').innerHTML = state.rewards.map((r, i) => `
+        <div class="item-row">
+          <input type="text" value="${escapeHtml(r.title)}" placeholder="Ödül adı" aria-label="Ödül adı" oninput="updateReward(${i}, 'title', this.value)" />
+          <input type="number" min="10" max="10000" step="5" value="${Number(r.cost) || 0}" aria-label="Ödül puan maliyeti" oninput="updateReward(${i}, 'cost', this.value)" />
+          <input type="text" class="item-note" value="${escapeHtml(r.note || '')}" placeholder="Kısa not" aria-label="Ödül notu" oninput="updateReward(${i}, 'note', this.value)" />
+          <button type="button" class="icon-del" aria-label="Ödülü sil" onclick="removeReward(${i})">×</button>
+        </div>`).join('') || `<div style="padding:12px 0;font-size:12.5px;color:var(--muted);">Henüz ödül yok. "+ Ödül ekle" ile ekleyebilirsin.</div>`;
+    }
+
+    function renderEvents() {
+      document.getElementById('eventsTable').innerHTML = state.events.map((ev, i) => `
+        <div class="event-row">
+          <input type="checkbox" ${ev.enabled ? 'checked' : ''} aria-label="${escapeHtml(ev.title)} aktif" onchange="updateEvent(${i}, 'enabled', this.checked)" />
+          <input type="text" value="${escapeHtml(ev.title)}" placeholder="Etkinlik adı" aria-label="Etkinlik adı" oninput="updateEvent(${i}, 'title', this.value)" />
+          <input type="date" class="ev-start" value="${escapeHtml(ev.start)}" aria-label="Başlangıç" onchange="updateEvent(${i}, 'start', this.value)" />
+          <input type="date" class="ev-end" value="${escapeHtml(ev.end)}" aria-label="Bitiş" onchange="updateEvent(${i}, 'end', this.value)" />
+          <input type="number" class="ev-mult" min="0" max="100" step="5" value="${Number(ev.bonusPct) || 0}" title="Bonus yüzde" aria-label="Bonus XP yüzdesi" oninput="updateEvent(${i}, 'bonusPct', this.value)" />
+          <button type="button" class="icon-del" aria-label="Etkinliği sil" onclick="removeEvent(${i})">×</button>
+        </div>`).join('') || `<div style="padding:12px 0;font-size:12.5px;color:var(--muted);">Henüz etkinlik yok. İstersen "+ Etkinlik ekle" ile ekleyebilirsin.</div>`;
+    }
+
+    function renderPromptPreview() {
+      const txt = getCurrentPromptText();
+      document.getElementById('promptPreview').textContent = txt;
+      const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+      document.getElementById('outputStats').innerHTML = `<strong>${words}</strong> kelime · ${txt.length} krk`;
+    }
+
+    function syncFormControls() {
+      document.getElementById('fAppName').value = state.appName || '';
+      document.getElementById('fStartDate').value = state.startDate || '';
+      document.getElementById('fEndDate').value = state.endDate || '';
+      document.getElementById('fTytNet').value = state.tytNet || '';
+      document.getElementById('fAytNet').value = state.aytNet || '';
+      document.getElementById('fExamRule').value = state.examRule || '';
+      document.getElementById('fScheduleNote').value = state.scheduleNote || '';
+      document.getElementById('fAvoid').value = state.avoid || '';
+      document.getElementById('fDefaultTheme').value = state.defaultTheme || 'default';
+      document.getElementById('fStorageMode').value = state.storageMode || 'supabase';
+      document.querySelectorAll('#gradeSeg .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.val === state.grade);
+      });
+      document.getElementById('optNextDayPair').checked = !!state.options.nextDayPair;
+      document.getElementById('optBatchAnalysis').checked = !!state.options.batchAnalysis;
+      document.getElementById('optFocus').checked = !!state.options.focusTimer;
+      document.getElementById('optCombo').checked = !!state.options.combo;
+      document.getElementById('optSound').checked = !!state.options.sounds;
+      document.getElementById('optFinale').checked = !!state.options.grandFinale;
+    }
+
+    function renderAll() {
+      syncFormControls();
+      renderHoursGrid();
+      renderSubjects();
+      renderRewards();
+      renderEvents();
+      renderSummary();
+      renderPromptPreview();
+    }
+
+    /* ── State Mutators ── */
+    function updateField(key, val) {
+      state[key] = val;
+      saveDraft();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function setGrade(val) {
+      state.grade = val;
+      saveDraft();
+      syncFormControls();
+      renderPromptPreview();
+    }
+    function updateOption(key, val) {
+      state.options[key] = !!val;
+      saveDraft();
+      renderPromptPreview();
+    }
+    function updateHour(dayKey, val) {
+      const num = Math.max(0, Math.min(16, Number(val) || 0));
+      state.hours[dayKey] = num;
+      saveDraft();
+      renderHoursGrid();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function applyHoursPreset(preset) {
+      if (preset === 'school') {
+        state.hours = { mon: 1, tue: 4, wed: 4, thu: 4, fri: 4, sat: 10, sun: 10 };
+        state.scheduleNote = 'Pazartesi okul + dershane, 21:00 sonrası maks 1 saat';
+      } else if (preset === 'mezun') {
+        state.hours = { mon: 8, tue: 8, wed: 8, thu: 8, fri: 8, sat: 6, sun: 4 };
+        state.scheduleNote = 'Mezun tam gün düzeni; hafta sonu daha hafif deneme ve tekrar';
+      } else {
+        state.hours = { mon: 1, tue: 2.5, wed: 2.5, thu: 2.5, fri: 2.5, sat: 5, sun: 5 };
+        state.scheduleNote = 'Sürdürülebilir hafif başlangıç temposu';
+      }
+      saveDraft();
+      syncFormControls();
+      renderHoursGrid();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function updateSubjectChannel(subjKey, val) {
+      if (!state.subjects[subjKey]) state.subjects[subjKey] = { channel: '', topics: [] };
+      state.subjects[subjKey].channel = val;
+      saveDraft();
+      renderPromptPreview();
+    }
+    function toggleTopic(subjKey, topic) {
+      const arr = state.subjects[subjKey]?.topics || [];
+      const idx = arr.indexOf(topic);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(topic);
+      state.subjects[subjKey].topics = arr;
+      saveDraft();
+      renderSubjects();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function handleCustomTopicKey(e, subjKey) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      const val = e.target.value.trim();
+      if (!val) return;
+      const arr = state.subjects[subjKey]?.topics || [];
+      if (!arr.includes(val)) arr.push(val);
+      state.subjects[subjKey].topics = arr;
+      e.target.value = '';
+      saveDraft();
+      renderSubjects();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function updateReward(i, key, val) {
+      if (!state.rewards[i]) return;
+      state.rewards[i][key] = key === 'cost' ? Math.max(0, Number(val) || 0) : val;
+      saveDraft();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function addRewardRow() {
+      state.rewards.push({ title: 'Yeni ödül', cost: 100, note: '' });
+      saveDraft();
+      renderRewards();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function removeReward(i) {
+      state.rewards.splice(i, 1);
+      saveDraft();
+      renderRewards();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function updateEvent(i, key, val) {
+      if (!state.events[i]) return;
+      state.events[i][key] = key === 'bonusPct' ? Math.max(0, Math.min(100, Number(val) || 0)) : val;
+      saveDraft();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function addEventRow() {
+      state.events.push({
+        enabled: true,
+        title: 'Kamp Günü',
+        start: state.startDate || '2026-12-28',
+        end: state.startDate || '2026-12-28',
+        bonusPct: 20,
+        discountLabel: 'Tüm mağazada ekstra -%10'
+      });
+      saveDraft();
+      renderEvents();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function removeEvent(i) {
+      state.events.splice(i, 1);
+      saveDraft();
+      renderEvents();
+      renderSummary();
+      renderPromptPreview();
+    }
+    function setOutputTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.output-head .seg-btn').forEach(b => {
+        const isAct = b.dataset.tab === tab;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', String(isAct));
+      });
+      renderPromptPreview();
+    }
+    function showFeedback(text) {
+      const el = document.getElementById('copyFeedback');
+      el.textContent = text;
+      el.classList.add('show');
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+    async function copyCurrentPrompt() {
+      const txt = getCurrentPromptText();
+      try {
+        await navigator.clipboard.writeText(txt);
+        showFeedback('Panoya kopyalandı');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showFeedback('Panoya kopyalandı');
+      }
+    }
+    function downloadFullPack() {
+      const md = [
+        `# ${state.appName.trim() || 'YKS Sayısal AI Prompt Paketi'}`,
+        '',
+        '> Bu dosya **YKS Prompt Stüdyosu** ile kişisel bilgilerine göre üretilmiştir.',
+        '',
+        '## Aşama 1 — Program Çıkarma Promptu',
+        '```text',
+        buildStage1Prompt(),
+        '```',
+        '',
+        '## Aşama 2 — Uygulama İnşa Master Promptu',
+        '```text',
+        buildStage2Prompt(),
+        '```',
+        '',
+        '## Aşama 3 — Opsiyonel Supabase Eşitleme',
+        '```text',
+        buildStage3Prompt(),
+        '```'
+      ].join('\n');
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'yks-sayisal-ai-prompt-paketi.md';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showFeedback('.md dosyası indirildi');
+    }
+    function loadSampleProfile() {
+      state = DEFAULT_STATE();
+      saveDraft();
+      renderAll();
+      showFeedback('Örnek profil yüklendi');
+    }
+    function toggleClearConfirm(open) {
+      document.getElementById('clearTrigger').style.display = open ? 'none' : '';
+      document.getElementById('clearConfirmBox').classList.toggle('open', open);
+    }
+    function clearAllFields() {
+      state = {
+        ...DEFAULT_STATE(),
+        appName: '',
+        tytNet: '',
+        aytNet: '',
+        scheduleNote: '',
+        examRule: '',
+        avoid: '',
+        subjects: Object.fromEntries(SUBJECT_CATALOG.map(s => [s.key, { channel: '', topics: [] }])),
+        rewards: [],
+        events: []
+      };
+      toggleClearConfirm(false);
+      saveDraft();
+      renderAll();
+      showFeedback('Form temizlendi');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

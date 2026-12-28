@@ -28,6 +28,10 @@ app.get(['/', '/index.html'], (_req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+app.get(['/guide', '/guide.html'], (_req, res) => {
+  res.sendFile(path.join(__dirname, 'guide.html'));
+});
+
 app.get('*', (_req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
