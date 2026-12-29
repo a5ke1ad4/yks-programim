@@ -557,6 +557,9 @@
     /* Topic Chips */
     .topic-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .topic-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .topic-add-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; max-width: 420px; }
+    .topic-add-row input { flex: 1; min-width: 0; }
+    .topic-add-row .btn { flex-shrink: 0; white-space: nowrap; }
     .topic-btn {
       appearance: none;
       background: var(--surface-inset);
@@ -1891,7 +1894,10 @@
             </div>
           </div>
           <div class="topic-group">${chips}</div>
-          <input type="text" placeholder="+ Özel konu yazıp Enter'a bas" onkeydown="handleCustomTopicKey(event, '${s.key}')" style="margin-top:6px;max-width:340px;" />
+          <div class="topic-add-row">
+            <input type="text" id="customTopicInput" placeholder="Özel konu yaz" enterkeyhint="done" onkeydown="handleCustomTopicKey(event, '${s.key}')" />
+            <button type="button" class="btn btn-ghost btn-sm" onclick="addCustomTopic('${s.key}')">+ Ekle</button>
+          </div>
         </div>
         <div>
           <div class="sub-head" style="margin-top:4px;">
@@ -2131,15 +2137,22 @@
       else arr.push(topic);
       saveDraft(); renderSubjectTabsAndPanel(); renderSummary(); renderPromptPreview();
     }
+    function addCustomTopic(subjKey) {
+      const inp = document.getElementById('customTopicInput');
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) { inp.focus(); return; }
+      const arr = state.subjects[subjKey].topics;
+      if (!arr.includes(val)) arr.push(val);
+      inp.value = '';
+      saveDraft(); renderSubjectTabsAndPanel(); renderSummary(); renderPromptPreview();
+      const nextInp = document.getElementById('customTopicInput');
+      if (nextInp) nextInp.focus();
+    }
     function handleCustomTopicKey(e, subjKey) {
       if (e.key !== 'Enter') return;
       e.preventDefault();
-      const val = e.target.value.trim();
-      if (!val) return;
-      const arr = state.subjects[subjKey].topics;
-      if (!arr.includes(val)) arr.push(val);
-      e.target.value = '';
-      saveDraft(); renderSubjectTabsAndPanel(); renderSummary(); renderPromptPreview();
+      addCustomTopic(subjKey);
     }
     function appendSubjectNote(subjKey, snippet) {
       const cur = (state.subjects[subjKey].notes || '').trim();
