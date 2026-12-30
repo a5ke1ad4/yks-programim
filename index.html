@@ -1438,6 +1438,268 @@
       white-space: pre;
     }
 
+    /* Roadmap (proportional segmented bars) */
+    .roadmap-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .roadmap-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+    .roadmap-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .roadmap-kpis {
+      display: flex;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .roadmap-kpis strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .roadmap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .roadmap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px 16px;
+    }
+    .roadmap-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .roadmap-subj-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .roadmap-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .roadmap-subj {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .roadmap-stats {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .roadmap-pct {
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .roadmap-goal {
+      font-size: 12.5px;
+      color: var(--text-2);
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+    .roadmap-track {
+      display: flex;
+      width: 100%;
+      height: 24px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+    }
+    .rm-seg {
+      position: relative;
+      height: 100%;
+      min-width: 0;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      border-right: 2px solid var(--bg);
+      background: transparent;
+      cursor: pointer;
+      overflow: hidden;
+      transition: filter 140ms var(--ease), opacity 140ms var(--ease);
+    }
+    .rm-seg:last-child { border-right: 0; }
+    .rm-seg:hover, .rm-seg:focus-visible {
+      filter: brightness(1.08);
+      outline: none;
+    }
+    .rm-seg.active {
+      box-shadow: inset 0 0 0 2px var(--text);
+      z-index: 2;
+    }
+    .rm-seg-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      height: 100%;
+      transition: width 260ms var(--ease);
+    }
+    .rm-seg-done {
+      opacity: 1;
+    }
+    .roadmap-ticks {
+      display: flex;
+      width: 100%;
+      margin-top: 2px;
+    }
+    .rm-tick {
+      min-width: 0;
+      padding: 6px 4px 2px 5px;
+      border: 0;
+      border-left: 1px solid var(--border-strong);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--text-2);
+      transition: color 140ms var(--ease), background 140ms var(--ease);
+    }
+    .rm-tick:first-child { border-left-color: var(--border); }
+    .rm-tick:hover, .rm-tick.active {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .rm-tick.done .rm-tick-name {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .rm-tick-name {
+      font-size: 11px;
+      line-height: 1.25;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      word-break: break-word;
+    }
+    .rm-tick-hrs {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .rm-chip-list {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .rm-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: border-color 140ms var(--ease), background 140ms var(--ease);
+    }
+    .rm-chip.active {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+    .rm-chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid currentColor;
+      background: transparent;
+    }
+    .rm-chip.done .rm-chip-dot {
+      background: currentColor;
+    }
+    .rm-chip.partial .rm-chip-dot {
+      background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+    }
+    .rm-chip-hrs {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .roadmap-detail {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-inset);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .roadmap-detail-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .roadmap-detail-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .roadmap-detail-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .roadmap-jump-btn {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 140ms var(--ease);
+    }
+    .roadmap-jump-btn:hover {
+      background: var(--surface-hover);
+    }
+
     /* Responsive */
     @media (max-width: 960px) {
       .subjects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1468,6 +1730,10 @@
       .game-strip { flex-direction: column; align-items: stretch; gap: 10px; }
       .game-stats-right { justify-content: space-between; flex-wrap: wrap; }
       .reward-form { grid-template-columns: 1fr; }
+      .roadmap-card { padding: 14px 14px 12px; }
+      .roadmap-ticks { display: none; }
+      .rm-chip-list { display: flex; }
+      .roadmap-track { height: 22px; }
       .reward-row { flex-direction: column; align-items: stretch; gap: 10px; }
       .reward-actions { justify-content: space-between; width: 100%; }
       .reward-price-wrap { margin-left: auto; }
@@ -2805,6 +3071,7 @@
       <a class="brand" href="#top" onclick="event.preventDefault(); window.scrollTo({top:0, behavior:'smooth'});">YKS Programım</a>
       <nav class="nav" aria-label="Bölümler">
         <button type="button" class="nav-btn active" onclick="switchTab('plan', this)">Program</button>
+        <button type="button" class="nav-btn" id="navRoadmapBtn" onclick="switchTab('roadmap', this)">Yol Haritası</button>
         <button type="button" class="nav-btn" onclick="switchTab('durations', this)">Video Süreleri</button>
         <button type="button" class="nav-btn" onclick="switchTab('advice', this)">Kaynaklar</button>
         <button type="button" class="nav-btn" id="navRewardsBtn" onclick="switchTab('rewards', this)">Başarım</button>
@@ -2895,13 +3162,13 @@ end $$;</pre>
             <div class="metrics-row">
               <div class="metric">
                 <span class="metric-label">Tamamlanan</span>
-                <span class="metric-val" id="doneMetric">0 / 122,4s</span>
-                <span class="metric-sub" id="doneBlocksSub">0 / 78 blok</span>
+                <span class="metric-val" id="doneMetric">0 / 132,8s</span>
+                <span class="metric-sub" id="doneBlocksSub">0 / 92 blok</span>
               </div>
               <div class="metric">
                 <span class="metric-label">Kalan yük</span>
-                <span class="metric-val" id="leftMetric">122,4s</span>
-                <span class="metric-sub" id="leftBlocksSub">78 blok kaldı</span>
+                <span class="metric-val" id="leftMetric">132,8s</span>
+                <span class="metric-sub" id="leftBlocksSub">92 blok kaldı</span>
               </div>
               <div class="metric">
                 <span class="metric-label">Kalan gün</span>
@@ -3070,6 +3337,34 @@ end $$;</pre>
 
       <div class="data-section">
         <div class="data-head">
+          <h2>Eyüp B — AYT Matematik (11. Sınıf)</h2>
+          <span>1.5x hız + %15 not payı · Polinomlar, Karmaşık Sayılar ve kolay Fonksiyon kısımları hariç</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Konu</th>
+                <th class="num">Ham Video</th>
+                <th class="num">1.5x</th>
+                <th class="num">Not Paylı</th>
+                <th>Konu Günü</th>
+                <th>Orijinal Ertesi Gün</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2. Dereceden Denklemler</td><td class="num">~1,5s</td><td class="num">1,0s</td><td class="num strong">1,2s</td><td class="mono">01.01 Cum</td><td>02.01 Cmt (1,0s)</td></tr>
+              <tr><td>Parabol</td><td class="num">~1,5s</td><td class="num">1,0s</td><td class="num strong">1,2s</td><td class="mono">03.01 Paz</td><td>05.01 Sal (1,2s)</td></tr>
+              <tr><td>Eşitsizlikler ve Sistemleri</td><td class="num">~1,2s</td><td class="num">0,8s</td><td class="num strong">1,0s</td><td class="mono">07.01 Per</td><td>08.01 Cum (1,0s)</td></tr>
+              <tr><td>Fonksiyon Uygulamaları (zor kısım)</td><td class="num">~2,2s</td><td class="num">1,5s</td><td class="num strong">1,7s</td><td class="mono">10.01 Paz</td><td>12.01 Sal (1,2s)</td></tr>
+              <tr class="total-row"><td>11. Sınıf Seçili Toplam</td><td class="num">~6,4s</td><td class="num">4,3s</td><td class="num">5,1s</td><td colspan="2">Öteleme, simetri, ÖSYM/beceri temelli dahil</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="data-section">
+        <div class="data-head">
           <h2>16 Birikmiş Deneme Toplu Analiz Takvimi</h2>
           <span>100+ TYT hızına göre ayarlandı</span>
         </div>
@@ -3094,6 +3389,18 @@ end $$;</pre>
       </div>
     </section>
 
+    <!-- TAB: ROADMAP -->
+    <section id="tab-roadmap" class="tab-panel" aria-label="Konu Yol Haritası">
+      <div class="roadmap-head">
+        <div>
+          <h2 class="roadmap-title">Konu Yol Haritası</h2>
+          <p class="roadmap-sub">Her bölme o konunun toplam süresine orantılıdır. Konuya tıkla veya dokun: detayı gör, programa atla.</p>
+        </div>
+        <div class="roadmap-kpis" id="roadmapKpis"></div>
+      </div>
+      <div class="roadmap-list" id="roadmapList"></div>
+    </section>
+
     <!-- TAB 3: ADVICE -->
     <section id="tab-advice" class="tab-panel">
       <div class="advice-grid">
@@ -3109,7 +3416,7 @@ end $$;</pre>
           <div class="advice-kicker k-keep">Altın set</div>
           <h3>Öncelikli Çöz</h3>
           <ul class="advice-list">
-            <li><strong>Barış GEO TYT-AYT (20):</strong> Raporunda en çok net kaçan yer Geometri (Üçgen 11/27, Dörtgen 8/27, Katı 6/27).</li>
+            <li><strong>345 Geometri &amp; Apotemi Analitik:</strong> Raporunda en çok net kaçan yer Geometri (Üçgen 11/27, Dörtgen 8/27, Katı 6/27). Önce TYT Üçgen/Dörtgen eksiklerini ve okulla paralel Analitik’i kapat; <em>Barış GEO TYT-AYT (20)</em> sonraya bırakılabilir.</li>
             <li><strong>Barış PKOB TYT-AYT (19)</strong> ve <strong>Anıl Hoca AYT İlk 10 (20)</strong></li>
             <li><strong>Özcan Aykın TYT (30) &amp; AYT (14) Fizik</strong> <em>(AYT’ye 11 bitince başla)</em></li>
             <li><strong>Apotemi Sosyal (15) · BS Türkçe (15) · Orijinal Problemler (11)</strong></li>
@@ -3284,7 +3591,7 @@ end $$;</pre>
       {
         title: '1. Hafta · 28 Aralık – 3 Ocak',
         note: 'Yılbaşı kampı dahil',
-        hoursLabel: '41,2 saat',
+        hoursLabel: '42,2 saat',
         days: [
           {
             date: '28.12 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif gün',
@@ -3314,13 +3621,14 @@ end $$;</pre>
             ]
           },
           {
-            date: '01.01 Cum', meta: 'Boş gün · 9s', kind: 'camp', tag: 'Yılbaşı kampı 1/3',
+            date: '01.01 Cum', meta: 'Boş gün · 10s', kind: 'camp', tag: 'Yılbaşı kampı 1/3',
             tasks: [
               { id: 'v3_2_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'İtme ve Momentum ertesi gün soru (345 kolay–orta)' },
               { id: 'v3_6_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Tepkimelerde Enerji soru (345)' },
               { id: 'v3_7_3', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2, spd: '1.5x', full: true, text: 'Kimyasal Tepkimelerde Hız — TÜM videolar (Ferrum)' },
               { id: 'v3_7_4', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Endokrin Sistem ve Hormonlar — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_7_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2.5, text: 'Türev 1. kısım — okul paraleli (Apotemi LTİ)' }
+              { id: 'v3_7_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2.3, text: 'Türev — okul paraleli, geldiğin yere kadar eksik kapatma (Apotemi LTİ)' },
+              { id: 'v3_eyup_2d', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, spd: '1.5x', full: true, text: '2. Dereceden Denklemler — TÜM konu anlatımı (Eyüp B)' }
             ]
           },
           {
@@ -3329,8 +3637,9 @@ end $$;</pre>
               { id: 'v3_5_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.2, spd: '1.25x', full: true, text: 'Kuvvet, Tork ve Denge — TÜM videolar (Özcan Aykın)' },
               { id: 'v3_8_4', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Tepkimelerde Hız ertesi gün soru (345)' },
               { id: 'v3_8_5', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Duyu Organları — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_8_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2.8, text: 'Türev — artan/azalan, ekstremum, max-min (Apotemi LTİ)' },
-              { id: 'v3_8_6', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'Barış GEO branş (1 TYT) + analiz' }
+              { id: 'v3_8_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.8, text: 'Türev — okul paraleli, geldiğin yere kadar soru (Apotemi LTİ)' },
+              { id: 'v3_eyup_2d_q', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1, text: '2. Dereceden Denklemler ertesi gün soru (Orijinal AYT Mat)' },
+              { id: 'v3_8_6', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'TYT Üçgenler eksik kapatma (345 Geometri)' }
             ]
           },
           {
@@ -3340,7 +3649,8 @@ end $$;</pre>
               { id: 'v3_6_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'Kuvvet, Tork ve Denge ertesi gün soru (345 kolay–orta)' },
               { id: 'v3_9_3', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2.7, spd: '1.5x', full: true, text: 'Kimyasal Tepkimelerde Denge — TÜM videolar (Ferrum)' },
               { id: 'v3_9_4', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Destek ve Hareket Sistemi — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_9_5', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.8, text: 'Parabol + 2. Derece + Eşitsizlik tarama (Orijinal)' }
+              { id: 'v3_9_5', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, spd: '1.5x', full: true, text: 'Parabol — TÜM konu anlatımı (Eyüp B)' },
+              { id: 'v3_prob_1', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 0.6, text: 'Orijinal Problemler (1 tam deneme) + analiz' }
             ]
           }
         ]
@@ -3348,21 +3658,21 @@ end $$;</pre>
       {
         title: '2. Hafta · 4 Ocak – 10 Ocak',
         note: '',
-        hoursLabel: '35,2 saat',
+        hoursLabel: '34,7 saat',
         days: [
           {
             date: '04.01 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif gün',
             tasks: [
               { id: 'v3_10_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.5, text: 'Logaritma tekrar — 1–2 test (Orijinal Log-Dizi Fasikülü)' },
-              { id: 'v3_10_2', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 0.5, text: 'Apotemi Sosyal / BS Türkçe (yarım branş)' }
+              { id: 'v3_10_2', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 0.5, text: 'Apotemi Sosyal (1 tam branş denemesi) + analiz' }
             ]
           },
           {
-            date: '05.01 Sal', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
+            date: '05.01 Sal', meta: 'Okul · 17:00 sonrası · 3,9s', kind: '', tag: '',
             tasks: [
               { id: 'v3_7_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 2, spd: '1.25x', full: true, text: 'Kütle / Ağırlık Merkezi — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_13_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, text: 'Türev grafik + karma testler (Apotemi LTİ)' },
-              { id: 'v3_6_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.8, text: 'Doğrunun Analitiği (Apotemi Analitik)' }
+              { id: 'v3_20_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, text: 'Parabol ertesi gün soru çözümü (Orijinal AYT Mat)' },
+              { id: 'v3_bio_end_q', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 0.7, text: 'Endokrin Sistem kalan testler ve hormon tekrarı (Paraf)' }
             ]
           },
           {
@@ -3370,23 +3680,22 @@ end $$;</pre>
             tasks: [
               { id: 'v3_8_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'Kütle / Ağırlık Merkezi ertesi gün soru (345)' },
               { id: 'v3_12_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2, text: 'Kimyasal Tepkimelerde Denge soru çözümü (345)' },
-              { id: 'v3_13_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'Doğrunun Analitiği bitir (Apotemi Analitik)' }
+              { id: 'v3_bio_duyu_dh_q', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1, text: 'Duyu Organları + Destek ve Hareket soru/test bitirme (Paraf)' }
             ]
           },
           {
-            date: '07.01 Per', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
+            date: '07.01 Per', meta: 'Okul · 17:00 sonrası · 3s', kind: '', tag: '',
             tasks: [
               { id: 'v3_8_3', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 2, spd: '1.25x', full: true, text: 'Basit Makineler — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_13_2', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1, full: true, text: 'Sindirim Sistemi — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_15_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1, text: 'Türev bitiriş — maraton testler (Apotemi LTİ)' }
+              { id: 'v3_23_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1, spd: '1.5x', full: true, text: 'Eşitsizlikler ve Sistemleri — TÜM konu anlatımı (Eyüp B)' }
             ]
           },
           {
-            date: '08.01 Cum', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
+            date: '08.01 Cum', meta: 'Okul · 17:00 sonrası · 2,8s', kind: '', tag: '',
             tasks: [
               { id: 'v3_9_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'Basit Makineler ertesi gün soru (345)' },
-              { id: 'v3_14_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Organik okul tekrarı (BS + 345)' },
-              { id: 'v3_20_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.5, text: 'İntegral başlangıç — belirsiz integral (Apotemi LTİ)' }
+              { id: 'v3_22_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1, text: 'Eşitsizlikler ertesi gün soru çözümü (Orijinal AYT Mat)' },
+              { id: 'v3_6_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.8, text: 'Nokta ve Doğrunun Analitiği kalan %20 bitiriş (Apotemi Analitik)' }
             ]
           },
           {
@@ -3395,17 +3704,18 @@ end $$;</pre>
               { id: 'v3_11_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.7, spd: '1.25x', full: true, text: 'Elektrik Alan ve Potansiyel — TÜM videolar (Özcan Aykın)' },
               { id: 'v3_15_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 3.1, spd: '1.5x', full: true, text: 'Asit-Baz Dengesi — TÜM videolar (Ferrum)' },
               { id: 'v3_15_4', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 2, full: true, text: 'Dolaşım ve Bağışıklık — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_22_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, text: 'İntegral — belirli integral ve özellikler (Apotemi LTİ)' }
+              { id: 'v3_13_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, text: 'Türev — okul paraleli, geldiğin yere kadar tekrar (Apotemi LTİ)' }
             ]
           },
           {
-            date: '10.01 Paz', meta: 'Boş gün · 8,2s', kind: 'camp', tag: 'Toplu analiz 2/3 · Kamp 2/2',
+            date: '10.01 Paz', meta: 'Boş gün · 10s', kind: 'camp', tag: 'Toplu analiz 2/3 · Kamp 2/2',
             tasks: [
               { id: 'v3_16_1', subj: 'ANALİZ', cls: 's-anl', type: 'anl', hrs: 1.5, text: 'Biriken 9–12. denemelerin toplu analizi (4 adet · 100+ TYT · 4 kaldı)' },
               { id: 'v3_12_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'Elektrik Alan ve Potansiyel ertesi gün soru (345)' },
               { id: 'v3_14_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 2.3, spd: '1.25x', full: true, text: 'Paralel Levhalar ve Sığa — TÜM videolar (Özcan Aykın)' },
               { id: 'v3_16_3', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2, text: 'Asit-Baz Dengesi ertesi gün soru (345)' },
-              { id: 'v3_23_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.9, text: 'İntegral kısa pekiştirme (Apotemi LTİ)' }
+              { id: 'v3_eyup_fonk', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.7, spd: '1.5x', full: true, text: 'Fonksiyon Uygulamaları (zor kısım: öteleme, simetri, ÖSYM) — Eyüp B' },
+              { id: 'v3_prob_2', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 1, text: 'BS Türkçe (1 tam branş denemesi) + analiz' }
             ]
           }
         ]
@@ -3413,7 +3723,7 @@ end $$;</pre>
       {
         title: '3. Hafta · 11 Ocak – 17 Ocak',
         note: '',
-        hoursLabel: '29 saat',
+        hoursLabel: '27,7 saat',
         days: [
           {
             date: '11.01 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif gün',
@@ -3422,34 +3732,33 @@ end $$;</pre>
             ]
           },
           {
-            date: '12.01 Sal', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
+            date: '12.01 Sal', meta: 'Okul · 17:00 sonrası · 4,2s', kind: '', tag: '',
             tasks: [
               { id: 'v3_18_1', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2, spd: '1.5x', full: true, text: 'Çözünürlük Dengesi (KÇÇ) — TÜM videolar (Ferrum)' },
-              { id: 'v3_18_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, text: 'Türev seçme sorular (Orijinal AYT Mat)' },
-              { id: 'v3_18_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.8, text: 'Diziler tekrar — 1–2 test (Orijinal Log-Dizi Fasikülü)' }
+              { id: 'v3_25_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, text: 'Fonksiyon Uygulamaları (zor kısım) ertesi gün soru (Orijinal AYT Mat)' },
+              { id: 'v3_bio_dol_q', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1, text: 'Dolaşım ve Bağışıklık kalan testler + yanlış analizi (Paraf)' }
             ]
           },
           {
-            date: '13.01 Çar', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
+            date: '13.01 Çar', meta: 'Okul · 17:00 sonrası · 3,5s', kind: '', tag: '',
             tasks: [
               { id: 'v3_19_1', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Çözünürlük Dengesi (KÇÇ) ertesi gün soru (345)' },
-              { id: 'v3_19_2', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Üriner (Boşaltım) Sistemi — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_19_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'Çember ve Daire (345 Geometri)' }
+              { id: 'v3_13_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'Analitik Geometri — okul paraleli, geldiğin yere kadar (Apotemi Analitik)' },
+              { id: 'v3_bio_sind_konu', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1, text: 'Sindirim Sistemi konu çalışması (Paraf Sistemler)' }
             ]
           },
           {
-            date: '14.01 Per', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
+            date: '14.01 Per', meta: 'Okul · 17:00 sonrası · 3,7s', kind: '', tag: '',
             tasks: [
-              { id: 'v3_16_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.7, spd: '1.25x', full: true, text: 'Manyetik Alan ve Kuvvet — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_11_2', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.3, text: 'Kısa 345 Geometri sorusu (ısınma)' }
+              { id: 'v3_16_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.7, spd: '1.25x', full: true, text: 'Manyetik Alan ve Kuvvet — TÜM videolar (Özcan Aykın)' }
             ]
           },
           {
-            date: '15.01 Cum', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
+            date: '15.01 Cum', meta: 'Okul · 17:00 sonrası · 3,3s', kind: '', tag: '',
             tasks: [
               { id: 'v3_17_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'Manyetik Alan ve Kuvvet ertesi gün soru (345)' },
-              { id: 'v3_21_2', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Üreme & Embriyonik Gelişim — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_21_3', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Organik Kimya genel tarama (Bilgi Sarmal)' }
+              { id: 'v3_15_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.5, text: 'Türev — okul paraleli, geldiğin yere kadar soru (Apotemi LTİ)' },
+              { id: 'v3_bio_urin_pre', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 0.8, text: 'Üriner (Boşaltım) Sistemi ön hazırlık ve notlar (Paraf)' }
             ]
           },
           {
@@ -3458,7 +3767,7 @@ end $$;</pre>
               { id: 'v3_22_1', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 1.5, text: 'Günün denemesi / kısa bakış' },
               { id: 'v3_20_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 2.3, spd: '1.25x', full: true, text: 'İndüksiyon, AC ve Transformatör — TÜM videolar (Özcan Aykın)' },
               { id: 'v3_16_4', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Solunum Sistemi — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_22_4', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.7, text: 'Barış GEO (1 TYT branş) + analiz' }
+              { id: 'v3_22_4', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.7, text: 'TYT Dörtgenler eksik kapatma (345 Geometri)' }
             ]
           },
           {
@@ -3474,7 +3783,7 @@ end $$;</pre>
       {
         title: '4. Hafta · 18 Ocak – 22 Ocak',
         note: 'Karne haftası',
-        hoursLabel: '17 saat',
+        hoursLabel: '28,2 saat',
         days: [
           {
             date: '18.01 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif gün',
@@ -3483,36 +3792,48 @@ end $$;</pre>
             ]
           },
           {
-            date: '19.01 Sal', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
+            date: '19.01 Sal', meta: 'Okul · 17:00 sonrası · 3,7s', kind: '', tag: '',
             tasks: [
               { id: 'v3_25_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'Düzgün Çembersel Hareket soru (345)' },
-              { id: 'v3_25_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2.5, text: 'İntegral — değişken değiştirme (Apotemi LTİ)' }
+              { id: 'v3_18_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.5, text: 'Türev — geldiğin yere kadar seçme sorular (Orijinal AYT Mat)' },
+              { id: 'v3_bio_sol_q', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 0.7, text: 'Solunum Sistemi kalan testler ve not tekrarı (Paraf)' }
             ]
           },
           {
-            date: '20.01 Çar', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
+            date: '20.01 Çar', meta: 'Okul · 17:00 sonrası · 3,5s', kind: '', tag: '',
             tasks: [
-              { id: 'v3_26_1', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, text: 'Tüm Sistemler işaretli sorular tekrarı (Paraf)' },
-              { id: 'v3_26_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Kimya ve Elektrik tekrar (345)' },
-              { id: 'v3_26_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'Katı Cisimler bitirme (345 Geometri)' }
+              { id: 'v3_26_1', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 2, text: 'Tüm Sistemler işaretli sorular + Üreme ön tekrar (Paraf)' },
+              { id: 'v3_26_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Kimya ve Elektrik tekrar (345)' }
             ]
           },
           {
-            date: '21.01 Per', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
+            date: '21.01 Per', meta: 'Okul yok (e-Okul kapalı) · 10s', kind: 'camp', tag: 'Boş gün',
             tasks: [
               { id: 'v3_27_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, text: 'Logaritma & Diziler tekrar — 2 test (Orijinal Log-Dizi Fasikülü)' },
+              { id: 'v3_18_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.8, text: 'Diziler tekrar — 1–2 test (Orijinal Log-Dizi Fasikülü)' },
               { id: 'v3_27_4', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.8, text: 'Trigonometri 1–2 işaretli sorular (Apotemi Fasikülü)' },
+              { id: 'v3_26_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'Analitik Geometri — okul paraleli, geldiğin yere kadar (Apotemi Analitik)' },
+              { id: 'v3_19_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'TYT Üçgenler ve Dörtgenler karma eksik kapatma (345 Geometri)' },
+              { id: 'v3_geo_ucgen_dortgen', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.8, text: 'TYT Üçgenler & Dörtgenler işaretli sorular (345 Geometri)' },
+              { id: 'v3_11_2', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.3, text: 'Kısa TYT Üçgenler ısınma (345 Geometri)' },
+              { id: 'v3_19_2', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Üriner (Boşaltım) Sistemi — TÜM konu (Paraf Sistemler)' },
               { id: 'v3_27_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1, text: '11. Sınıf Kimya işaretli yanlışlara dönüş' },
-              { id: 'v3_27_3', subj: 'TYT FİZ', cls: 's-fiz', type: 'tyt', hrs: 1, text: 'Özcan Aykın TYT Fizik (2 branş)' }
+              { id: 'v3_27_3', subj: 'TYT FİZ', cls: 's-fiz', type: 'tyt', hrs: 1, text: 'Özcan Aykın TYT Fizik (2 branş)' },
+              { id: 'v3_prob_3', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 0.6, text: 'Orijinal Problemler (1 tam deneme) + analiz' }
             ]
           },
           {
-            date: '22.01 Cum', meta: 'Karne günü · 17:00 sonrası · 4s', kind: 'camp', tag: 'Karne günü',
+            date: '22.01 Cum', meta: 'Okul yok (Karne günü) · 10s', kind: 'camp', tag: 'Karne günü',
             tasks: [
               { id: 'v3_28_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'İlk AYT Fizik Branş Denemesi (Özcan Aykın)' },
               { id: 'v3_28_2', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1, text: 'Canlılarda Enerji Dönüşümleri okul tekrarı' },
               { id: 'v3_28_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1, text: 'Barış PKOB (1 branş)' },
-              { id: 'v3_28_4', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 1, text: '15 tatil kamp kontrolü (Dönme→BHH→Modern Fizik + İntegral + Bitki)' }
+              { id: 'v3_13_2', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1, full: true, text: 'Sindirim Sistemi testler ve bitiriş (Paraf Sistemler)' },
+              { id: 'v3_21_2', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Üreme & Embriyonik Gelişim — TÜM konu (Paraf Sistemler)' },
+              { id: 'v3_14_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Organik okul tekrarı (BS + 345)' },
+              { id: 'v3_21_3', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Organik Kimya genel tarama (Bilgi Sarmal)' },
+              { id: 'v3_turev_final', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.5, text: 'Türev — işaretli sorular ve genel kontrol (Apotemi LTİ)' },
+              { id: 'v3_28_4', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 1, text: '15 tatil kamp kontrolü (Dönme→BHH→Modern Fizik + 15 tatil AYT Mat planı + Bitki)' }
             ]
           }
         ]
@@ -4297,6 +4618,7 @@ end $$;</pre>
       const panel = document.getElementById('tab-' + id);
       if (panel) panel.classList.add('active');
       if (id === 'rewards') renderRewardsAndBadges();
+      if (id === 'roadmap') renderRoadmap(buildEffectivePlan());
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -5043,19 +5365,234 @@ end $$;</pre>
       }
 
       updateCollapseLabel();
+      renderRoadmap(effPlan);
       renderGameStrip();
       renderRewardsAndBadges();
     }
 
     // ──────────────────────────────────────────────────────────────────
+    // PROPORTIONAL TOPIC ROADMAP
+    // ──────────────────────────────────────────────────────────────────
+    const ROADMAP_GROUPS = [
+      {
+        key: 'fiz', label: 'Fizik', color: 'var(--c-fiz)',
+        goal: '11. sınıf tüm elektrik–manyetizma + 12. sınıf Düzgün Çembersel Hareket + ilk AYT & 2 TYT branş denemesi.',
+        segments: [
+          { key: 'fiz_ie', short: 'İş-Enerji', title: 'İş ve Enerji (Özcan Aykın + 345)', ids: ['v3_ie_1', 'v3_ie_2'] },
+          { key: 'fiz_im', short: 'İtme-Mom.', title: 'İtme ve Momentum (Özcan Aykın + 345)', ids: ['v3_1_1', 'v3_2_2'] },
+          { key: 'fiz_td', short: 'Tork-Denge', title: 'Kuvvet, Tork ve Denge (Özcan Aykın + 345)', ids: ['v3_5_1', 'v3_6_1'] },
+          { key: 'fiz_km', short: 'Kütle M.', title: 'Kütle / Ağırlık Merkezi (Özcan Aykın + 345)', ids: ['v3_7_2', 'v3_8_2'] },
+          { key: 'fiz_bm', short: 'Basit Mak.', title: 'Basit Makineler (Özcan Aykın + 345)', ids: ['v3_8_3', 'v3_9_2'] },
+          { key: 'fiz_ea', short: 'Elektrik Alan', title: 'Elektrik Alan ve Potansiyel (Özcan Aykın + 345)', ids: ['v3_11_1', 'v3_12_1'] },
+          { key: 'fiz_pl', short: 'Levha-Sığa', title: 'Paralel Levhalar ve Sığa (Özcan Aykın + 345)', ids: ['v3_14_1', 'v3_15_1'] },
+          { key: 'fiz_ma', short: 'Manyetizma', title: 'Manyetik Alan ve Kuvvet (Özcan Aykın + 345)', ids: ['v3_16_2', 'v3_17_1'] },
+          { key: 'fiz_ac', short: 'İnd.-AC', title: 'İndüksiyon, AC ve Transformatör (Özcan Aykın + 345)', ids: ['v3_20_1', 'v3_21_1'] },
+          { key: 'fiz_ch', short: 'Çembersel', title: 'Düzgün Çembersel Hareket (Özcan Aykın + 345)', ids: ['v3_23_2', 'v3_25_1'] },
+          { key: 'fiz_br', short: 'Branş', title: 'TYT Fizik (2 branş) + İlk AYT Fizik Branşı', ids: ['v3_27_3', 'v3_28_1'] }
+        ]
+      },
+      {
+        key: 'mat', label: 'AYT Matematik', color: 'var(--c-mat)',
+        goal: 'Limit biter, Türev okulla paralel ilerler; 11. sınıf (2. Der., Parabol, Eşitsizlik, Fonk. Uyg. zor) Eyüp B + Orijinal’den kapanır.',
+        segments: [
+          { key: 'mat_lim', short: 'Limit', title: 'Limit (Apotemi LTİ)', ids: ['v3_4_2', 'v3_5_2'] },
+          { key: 'mat_tur', short: 'Türev (okul)', title: 'Türev — okul paraleli, geldiğin yere kadar (Apotemi LTİ + Orijinal)', ids: ['v3_7_1', 'v3_8_1', 'v3_13_1', 'v3_15_3', 'v3_18_2', 'v3_turev_final'] },
+          { key: 'mat_2d', short: '2. Der.', title: '2. Dereceden Denklemler (Eyüp B + Orijinal)', ids: ['v3_eyup_2d', 'v3_eyup_2d_q'] },
+          { key: 'mat_par', short: 'Parabol', title: 'Parabol (Eyüp B + Orijinal)', ids: ['v3_9_5', 'v3_20_2'] },
+          { key: 'mat_es', short: 'Eşitsizlik', title: 'Eşitsizlikler ve Sistemleri (Eyüp B + Orijinal)', ids: ['v3_23_3', 'v3_22_2'] },
+          { key: 'mat_fn', short: 'Fonk. (zor)', title: 'Fonksiyon Uygulamaları — zor kısım (Eyüp B + Orijinal)', ids: ['v3_eyup_fonk', 'v3_25_2'] },
+          { key: 'mat_tek', short: 'Log·Dizi·Trig', title: 'Logaritma, Diziler ve Trigonometri işaretli tekrar', ids: ['v3_10_1', 'v3_27_1', 'v3_18_3', 'v3_27_4'] },
+          { key: 'mat_br', short: 'Branş', title: 'Anıl Hoca İlk 10 + Barış PKOB branş', ids: ['v3_24_1', 'v3_28_3'] }
+        ]
+      },
+      {
+        key: 'kim', label: 'AYT Kimya', color: 'var(--c-kim)',
+        goal: '11. sınıf Kimya’nın tamamı (Enerji → KÇÇ) biter; Kimya–Elektrik ve Organik okul tekrarı yapılır.',
+        segments: [
+          { key: 'kim_en', short: 'Enerji', title: 'Kimyasal Tepkimelerde Enerji (Ferrum + 345)', ids: ['v3_4_1', 'v3_6_2'] },
+          { key: 'kim_hz', short: 'Hız', title: 'Kimyasal Tepkimelerde Hız (Ferrum + 345)', ids: ['v3_7_3', 'v3_8_4'] },
+          { key: 'kim_dn', short: 'Denge', title: 'Kimyasal Tepkimelerde Denge (Ferrum + 345)', ids: ['v3_9_3', 'v3_12_2'] },
+          { key: 'kim_ab', short: 'Asit-Baz', title: 'Asit-Baz Dengesi (Ferrum + 345)', ids: ['v3_15_2', 'v3_16_3'] },
+          { key: 'kim_kc', short: 'KÇÇ', title: 'Çözünürlük Dengesi — KÇÇ (Ferrum + 345)', ids: ['v3_18_1', 'v3_19_1'] },
+          { key: 'kim_el', short: 'Elektrik/11', title: 'Kimya ve Elektrik + 11. sınıf yanlışlara dönüş', ids: ['v3_26_2', 'v3_27_2'] },
+          { key: 'kim_or', short: 'Organik', title: 'Organik Kimya okul tekrarı ve genel tarama (BS + 345)', ids: ['v3_14_2', 'v3_21_3'] }
+        ]
+      },
+      {
+        key: 'bio', label: 'AYT Biyoloji', color: 'var(--c-bio)',
+        goal: '11. sınıf Sistemler (İnsan Fizyolojisi) eksiksiz biter + Canlılarda Enerji Dönüşümleri okul tekrarı yapılır.',
+        segments: [
+          { key: 'bio_sn', short: 'Sinir', title: 'Sinir Sistemi (Paraf Sistemler)', ids: ['v3_4_3'] },
+          { key: 'bio_en', short: 'Endokrin', title: 'Endokrin Sistem ve Hormonlar + testler (Paraf)', ids: ['v3_7_4', 'v3_bio_end_q'] },
+          { key: 'bio_dy', short: 'Duyu·Destek', title: 'Duyu Organları + Destek ve Hareket (Paraf)', ids: ['v3_8_5', 'v3_9_4', 'v3_bio_duyu_dh_q'] },
+          { key: 'bio_dl', short: 'Dolaşım', title: 'Dolaşım ve Bağışıklık + testler (Paraf)', ids: ['v3_15_4', 'v3_bio_dol_q'] },
+          { key: 'bio_sd', short: 'Sindirim', title: 'Sindirim Sistemi konu + testler (Paraf)', ids: ['v3_bio_sind_konu', 'v3_13_2'] },
+          { key: 'bio_sl', short: 'Solunum', title: 'Solunum Sistemi + kalan testler (Paraf)', ids: ['v3_16_4', 'v3_bio_sol_q'] },
+          { key: 'bio_ur', short: 'Üriner', title: 'Üriner (Boşaltım) Sistemi hazırlık + konu (Paraf)', ids: ['v3_bio_urin_pre', 'v3_19_2'] },
+          { key: 'bio_um', short: 'Üreme', title: 'Üreme ve Embriyonik Gelişim (Paraf)', ids: ['v3_21_2'] },
+          { key: 'bio_tk', short: 'Tekrar', title: 'Tüm Sistemler + Üreme tekrar + Enerji Dönüşümleri', ids: ['v3_26_1', 'v3_28_2'] }
+        ]
+      },
+      {
+        key: 'geo', label: 'Geometri', color: 'var(--c-geo)',
+        goal: 'Çember/Katı Cisim yok; Apotemi Analitik okulla paralel ilerler, 345’ten TYT Üçgenler & Dörtgenler eksikleri kapanır.',
+        segments: [
+          { key: 'geo_uc', short: 'Üçgen', title: 'TYT Üçgenler eksik kapatma + ısınma (345 Geometri)', ids: ['v3_8_6', 'v3_11_2'] },
+          { key: 'geo_nd', short: 'Nokta-Doğru', title: 'Nokta ve Doğrunun Analitiği kalan %20 (Apotemi)', ids: ['v3_6_3'] },
+          { key: 'geo_an', short: 'Analitik', title: 'Analitik Geometri — okul paraleli (Apotemi)', ids: ['v3_13_3', 'v3_26_3'] },
+          { key: 'geo_dk', short: 'Dörtgen/Karma', title: 'TYT Dörtgenler ve Üçgen–Dörtgen karma (345 Geometri)', ids: ['v3_22_4', 'v3_19_3', 'v3_geo_ucgen_dortgen'] }
+        ]
+      },
+      {
+        key: 'tyt', label: 'TYT & Analiz', color: 'var(--c-anl)',
+        goal: '16 biriken denemenin tamamı analiz edilir + Problemler, Sosyal ve Türkçe branşları ile 15 tatil plan kontrolü.',
+        segments: [
+          { key: 'tyt_a1', short: '1–8 Analiz', title: 'Biriken 1–8. denemelerin toplu analizi', ids: ['v3_9_1'] },
+          { key: 'tyt_a2', short: '9–12 Analiz', title: 'Biriken 9–12. denemelerin toplu analizi', ids: ['v3_16_1'] },
+          { key: 'tyt_a3', short: '13–16 Analiz', title: 'Biriken 13–16. denemelerin toplu analizi', ids: ['v3_23_1'] },
+          { key: 'tyt_pr', short: 'Problemler', title: 'Orijinal Problemler (2 tam deneme + analiz)', ids: ['v3_prob_1', 'v3_prob_3'] },
+          { key: 'tyt_st', short: 'Sos·Türkçe', title: 'Apotemi Sosyal + BS Türkçe branş denemeleri', ids: ['v3_10_2', 'v3_prob_2'] },
+          { key: 'tyt_fn', short: 'Deneme·Plan', title: 'Günün denemesi + 15 tatil kamp kontrolü', ids: ['v3_22_1', 'v3_28_4'] }
+        ]
+      }
+    ];
+
+    const roadmapSelected = {};
+
+    function selectRoadmapSeg(groupKey, segKey) {
+      roadmapSelected[groupKey] = segKey;
+      renderRoadmap(buildEffectivePlan());
+    }
+
+    function jumpToRoadmapDay(iso) {
+      const planBtn = document.querySelector('.nav-btn');
+      switchTab('plan', planBtn);
+      setTimeout(() => jumpToDay(iso), 40);
+    }
+
+    function renderRoadmap(effPlan) {
+      const listEl = document.getElementById('roadmapList');
+      const kpiEl = document.getElementById('roadmapKpis');
+      if (!listEl) return;
+
+      const taskIndex = {};
+      effPlan.forEach(w => w.days.forEach(d => d.tasks.forEach(t => {
+        taskIndex[t.id] = { task: t, date: d.date, iso: d.iso };
+      })));
+
+      let totalSegs = 0, doneSegs = 0;
+      let grandHrs = 0, grandDone = 0;
+
+      const cardsHtml = ROADMAP_GROUPS.map(g => {
+        const segStats = g.segments.map(s => {
+          let total = 0, done = 0, count = 0, doneCount = 0;
+          const dates = [];
+          let targetIso = '';
+          let firstIso = '';
+          s.ids.forEach(id => {
+            const hit = taskIndex[id];
+            if (!hit) return;
+            count++;
+            total += hit.task.hrs;
+            if (!firstIso) firstIso = hit.iso;
+            if (checks[id]) {
+              done += hit.task.hrs;
+              doneCount++;
+            } else if (!targetIso) {
+              targetIso = hit.iso;
+            }
+            if (!dates.includes(hit.date)) dates.push(hit.date);
+          });
+          if (!targetIso) targetIso = firstIso;
+          const ratio = total > 0 ? Math.min(1, done / total) : 0;
+          const isDone = count > 0 && doneCount === count;
+          const isPartial = doneCount > 0 && doneCount < count;
+          if (count > 0) {
+            totalSegs++;
+            if (isDone) doneSegs++;
+          }
+          grandHrs += total;
+          grandDone += done;
+          return {
+            ...s, total, done, count, doneCount, ratio, isDone, isPartial,
+            dates, targetIso
+          };
+        }).filter(s => s.count > 0);
+
+        const gTotal = segStats.reduce((a, s) => a + s.total, 0);
+        const gDone = segStats.reduce((a, s) => a + s.done, 0);
+        const gPct = gTotal > 0 ? Math.round((gDone / gTotal) * 100) : 0;
+
+        let activeSeg = segStats.find(s => s.key === roadmapSelected[g.key]);
+        if (!activeSeg) {
+          activeSeg = segStats.find(s => !s.isDone) || segStats[segStats.length - 1];
+        }
+        const activeKey = activeSeg ? activeSeg.key : '';
+
+        const segsBar = segStats.map(s => {
+          const pct = Math.round(s.ratio * 100);
+          const cls = `rm-seg${s.key === activeKey ? ' active' : ''}`;
+          const label = `${s.title} · ${formatHours(s.done)} / ${formatHours(s.total)}s (%${pct})`;
+          return `<button type="button" class="${cls}" style="flex:${s.total.toFixed(2)} 1 0%" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}" onclick="selectRoadmapSeg('${g.key}','${s.key}')"><span class="rm-seg-fill${s.isDone ? ' rm-seg-done' : ''}" style="width:${(s.ratio * 100).toFixed(1)}%; background:${g.color};"></span></button>`;
+        }).join('');
+
+        const ticksHtml = segStats.map(s => {
+          const cls = `rm-tick${s.key === activeKey ? ' active' : ''}${s.isDone ? ' done' : ''}`;
+          return `<button type="button" class="${cls}" style="flex:${s.total.toFixed(2)} 1 0%" onclick="selectRoadmapSeg('${g.key}','${s.key}')"><span class="rm-tick-name">${escapeHtml(s.short)}</span><span class="rm-tick-hrs">${formatHours(s.total)}s</span></button>`;
+        }).join('');
+
+        const chipsHtml = segStats.map(s => {
+          const cls = `rm-chip${s.key === activeKey ? ' active' : ''}${s.isDone ? ' done' : (s.isPartial ? ' partial' : '')}`;
+          return `<button type="button" class="${cls}" onclick="selectRoadmapSeg('${g.key}','${s.key}')"><span class="rm-chip-dot" style="color:${g.color}"></span><span>${escapeHtml(s.short)}</span><span class="rm-chip-hrs">${formatHours(s.total)}s</span></button>`;
+        }).join('');
+
+        const dateSpan = activeSeg && activeSeg.dates.length
+          ? (activeSeg.dates.length === 1 ? activeSeg.dates[0] : `${activeSeg.dates[0]} → ${activeSeg.dates[activeSeg.dates.length - 1]}`)
+          : '';
+        const detailHtml = activeSeg ? `
+          <div class="roadmap-detail">
+            <div class="roadmap-detail-info">
+              <span class="roadmap-detail-title">${escapeHtml(activeSeg.title)}</span>
+              <span class="roadmap-detail-meta">${formatHours(activeSeg.done)} / ${formatHours(activeSeg.total)}s · ${activeSeg.doneCount}/${activeSeg.count} blok${dateSpan ? ' · ' + escapeHtml(dateSpan) : ''}${activeSeg.isDone ? ' · Bitti' : ''}</span>
+            </div>
+            ${activeSeg.targetIso ? `<button type="button" class="roadmap-jump-btn" onclick="jumpToRoadmapDay('${activeSeg.targetIso}')">Programa git →</button>` : ''}
+          </div>` : '';
+
+        return `
+          <article class="roadmap-card">
+            <div class="roadmap-card-head">
+              <span class="roadmap-subj-wrap">
+                <span class="roadmap-dot" style="background:${g.color}"></span>
+                <span class="roadmap-subj">${escapeHtml(g.label)}</span>
+              </span>
+              <span class="roadmap-stats">
+                <span>${formatHours(gDone)} / ${formatHours(gTotal)}s</span>
+                <span class="roadmap-pct" style="color:${g.color}">%${gPct}</span>
+              </span>
+            </div>
+            <p class="roadmap-goal">${escapeHtml(g.goal)}</p>
+            <div class="roadmap-track" role="group" aria-label="${escapeHtml(g.label)} konu barı">${segsBar}</div>
+            <div class="roadmap-ticks">${ticksHtml}</div>
+            <div class="rm-chip-list">${chipsHtml}</div>
+            ${detailHtml}
+          </article>`;
+      }).join('');
+
+      listEl.innerHTML = cardsHtml;
+      if (kpiEl) {
+        kpiEl.innerHTML = `<span><strong>${doneSegs} / ${totalSegs}</strong> konu</span><span>·</span><span><strong>${formatHours(grandDone)} / ${formatHours(grandHrs)}s</strong></span>`;
+      }
+    }
+
+    // ──────────────────────────────────────────────────────────────────
     // GAMIFICATION & DOPAMINE ENGINE
     // ──────────────────────────────────────────────────────────────────
-    const REWARDS_VERSION = 4;
+    const REWARDS_VERSION = 5;
     const DEFAULT_REWARDS = [
-      { id: 'rw_music', title: '15 dk müzik / edit molası', cost: 55, note: 'Kulaklık tak, kafa sıfırla', createdAt: 1 },
-      { id: 'rw_game', title: '30 dk oyun veya YouTube', cost: 110, note: 'Adet artırınca 1 sa, 1.5 sa olur · toplu alımda indirimli', createdAt: 2 },
-      { id: 'rw_anime', title: 'Anime bölümü', cost: 150, note: 'Adet seçerek 2–5 bölüm birden indirimli aç', createdAt: 3 },
-      { id: 'rw_film', title: 'Film', cost: 550, note: 'Hafta sonu kampını %100 kapatınca', createdAt: 4 }
+      { id: 'rw_music', title: '15 dk müzik / edit molası', cost: 90, note: 'Kulaklık tak, kafa sıfırla', createdAt: 1 },
+      { id: 'rw_game', title: '30 dk oyun veya YouTube', cost: 220, note: 'Adet artırınca 1 sa, 1.5 sa olur · toplu alımda indirimli', createdAt: 2 },
+      { id: 'rw_anime', title: 'Anime bölümü', cost: 350, note: 'Adet seçerek 2–5 bölüm birden indirimli aç · ~1 dolu kamp günü ≈ 2 bölüm', createdAt: 3 },
+      { id: 'rw_film', title: 'Film', cost: 1200, note: 'Hafta sonu kampını %100 kapatınca hakkın', createdAt: 4 }
     ];
 
     const RANK_LEVELS = [
@@ -5073,10 +5610,10 @@ end $$;</pre>
 
     const FIZ_11_IDS = ['v3_ie_1', 'v3_1_1', 'v3_5_1', 'v3_7_2', 'v3_8_3', 'v3_11_1', 'v3_14_1', 'v3_16_2', 'v3_20_1'];
     const KIM_FERRUM_IDS = ['v3_4_1', 'v3_7_3', 'v3_9_3', 'v3_15_2', 'v3_18_1'];
-    const TUREV_IDS = ['v3_7_1', 'v3_8_1', 'v3_13_1', 'v3_15_3', 'v3_18_2'];
-    const INTEGRAL_IDS = ['v3_20_2', 'v3_22_2', 'v3_23_3', 'v3_25_2'];
+    const TUREV_IDS = ['v3_7_1', 'v3_8_1', 'v3_13_1', 'v3_15_3', 'v3_18_2', 'v3_turev_final'];
+    const INTEGRAL_IDS = ['v3_eyup_2d', 'v3_eyup_2d_q', 'v3_9_5', 'v3_20_2', 'v3_23_3', 'v3_22_2', 'v3_eyup_fonk', 'v3_25_2'];
     const BIO_SYS_IDS = ['v3_4_3', 'v3_7_4', 'v3_8_5', 'v3_9_4', 'v3_13_2', 'v3_15_4', 'v3_16_4', 'v3_19_2', 'v3_21_2'];
-    const GEO_IDS = ['v3_6_3', 'v3_13_3', 'v3_8_6', 'v3_19_3', 'v3_22_4', 'v3_26_3'];
+    const GEO_IDS = ['v3_6_3', 'v3_13_3', 'v3_8_6', 'v3_19_3', 'v3_22_4', 'v3_26_3', 'v3_geo_ucgen_dortgen'];
     const EXAM_ALL_IDS = ['v3_9_1', 'v3_16_1', 'v3_23_1'];
 
     // ── Automatic Date-Driven Seasonal Events ──
@@ -5292,7 +5829,7 @@ end $$;</pre>
         eval: () => ({ cur: TUREV_IDS.filter(id => checks[id]).length, max: TUREV_IDS.length })
       },
       {
-        id: 'integral_start', title: 'İntegral Avcısı', desc: 'Tüm İntegral bloklarını tamamla.', bonusXp: 300, bonusCoins: 150, icon: 'layers',
+        id: 'integral_start', title: 'AYT Mat 11 Ustası', desc: 'Eyüp B 11. sınıf konu ve Orijinal soru bloklarını bitir.', bonusXp: 300, bonusCoins: 150, icon: 'layers',
         eval: () => ({ cur: INTEGRAL_IDS.filter(id => checks[id]).length, max: INTEGRAL_IDS.length })
       },
       {
@@ -5300,7 +5837,7 @@ end $$;</pre>
         eval: () => ({ cur: BIO_SYS_IDS.filter(id => checks[id]).length, max: BIO_SYS_IDS.length })
       },
       {
-        id: 'geo_hunter', title: 'Geo Avcısı', desc: 'Geo branş ve konu bloklarını kapat.', bonusXp: 250, bonusCoins: 125, icon: 'target',
+        id: 'geo_hunter', title: 'Geo Avcısı', desc: 'Geo eksik kapatma ve analitik bloklarını kapat.', bonusXp: 250, bonusCoins: 125, icon: 'target',
         eval: () => ({ cur: GEO_IDS.filter(id => checks[id]).length, max: GEO_IDS.length })
       },
       {
@@ -6059,16 +6596,17 @@ end $$;</pre>
         ? gameState.grandFinaleDate.split('-').reverse().join('.')
         : '28 Ara – 22 Oca';
 
+      const totalHrs = ctx.dayEntries.reduce((s, d) => s + (d.totalHrs || 0), 0);
       vaultDefaultReadoutHtml = unlocked
         ? `<strong>${total}/${total}</strong> blok · <strong>${formatHours(doneHrs)}s</strong> · <span class="gold-txt">Altın Efsane aktif</span> · Bir güne tıklayıp incele`
-        : `<strong>${done}</strong>/${total} blok · <strong>${formatHours(doneHrs)}</strong>/122,4s · Finalde <span class="gold-txt">+2.500 XP · +1.250 p</span>`;
+        : `<strong>${done}</strong>/${total} blok · <strong>${formatHours(doneHrs)}</strong>/${formatHours(totalHrs)}s · Finalde <span class="gold-txt">+2.500 XP · +1.250 p</span>`;
 
       const kickerText = unlocked
         ? `Sezon tamamlandı · ${escapeHtml(dStr)}`
         : '28 Aralık – 22 Ocak · Final bölümü';
       const titleText = unlocked ? '26 Günlük Büyük Final Açıldı' : '26 Günlük Büyük Final';
       const subText = unlocked
-        ? '78 blok ve 122,4 saatlik program eksiksiz kapatıldı. Bonus XP, puan ve kapanış özeti hazır.'
+        ? `${total} blok ve ${formatHours(totalHrs)} saatlik program eksiksiz kapatıldı. Bonus XP, puan ve kapanış özeti hazır.`
         : 'Sütun yüksekliği o günün saat yükünü gösterir. 26 günün tamamı dolunca final özeti ve Altın Efsane teması açılır.';
       const actionsHtml = unlocked
         ? `<button type="button" class="btn-ghost" onclick="copyGrandFinaleSummary()">Kopyala</button><button type="button" class="btn-gold" onclick="openGrandFinale(true)">Özeti aç</button>`
