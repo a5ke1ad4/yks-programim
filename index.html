@@ -2873,7 +2873,13 @@ create policy "users_manage_own_plan_state"
   on public.user_plan_state
   for all
   using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);</pre>
+  with check (auth.uid() = user_id);
+
+do $$
+begin
+  alter publication supabase_realtime add table public.user_plan_state;
+exception when duplicate_object then null;
+end $$;</pre>
       </div>
     </section>
 
@@ -2889,13 +2895,13 @@ create policy "users_manage_own_plan_state"
             <div class="metrics-row">
               <div class="metric">
                 <span class="metric-label">Tamamlanan</span>
-                <span class="metric-val" id="doneMetric">0 / 126s</span>
-                <span class="metric-sub" id="doneBlocksSub">0 / 82 blok</span>
+                <span class="metric-val" id="doneMetric">0 / 122,4s</span>
+                <span class="metric-sub" id="doneBlocksSub">0 / 78 blok</span>
               </div>
               <div class="metric">
                 <span class="metric-label">Kalan yük</span>
-                <span class="metric-val" id="leftMetric">126s</span>
-                <span class="metric-sub" id="leftBlocksSub">82 blok kaldı</span>
+                <span class="metric-val" id="leftMetric">122,4s</span>
+                <span class="metric-sub" id="leftBlocksSub">78 blok kaldı</span>
               </div>
               <div class="metric">
                 <span class="metric-label">Kalan gün</span>
@@ -3278,7 +3284,7 @@ create policy "users_manage_own_plan_state"
       {
         title: '1. Hafta · 28 Aralık – 3 Ocak',
         note: 'Yılbaşı kampı dahil',
-        hoursLabel: '43 saat',
+        hoursLabel: '41,2 saat',
         days: [
           {
             date: '28.12 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif gün',
@@ -3302,21 +3308,19 @@ create policy "users_manage_own_plan_state"
             ]
           },
           {
-            date: '31.12 Per', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: 'Yılbaşı akşamı',
+            date: '31.12 Per', meta: 'Okul · 17:00 sonrası · 3,2s', kind: '', tag: 'Yılbaşı akşamı',
             tasks: [
-              { id: 'v3_1_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.2, spd: '1.25x', full: true, text: 'İtme ve Momentum — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_7_5', subj: 'TYT FİZ', cls: 's-fiz', type: 'tyt', hrs: 0.8, spd: '1.25x', text: 'Dalgalar hızlı tekrar (Özcan Aykın)' }
+              { id: 'v3_1_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.2, spd: '1.25x', full: true, text: 'İtme ve Momentum — TÜM videolar (Özcan Aykın)' }
             ]
           },
           {
-            date: '01.01 Cum', meta: 'Boş gün · 10s', kind: 'camp', tag: 'Yılbaşı kampı 1/3',
+            date: '01.01 Cum', meta: 'Boş gün · 9s', kind: 'camp', tag: 'Yılbaşı kampı 1/3',
             tasks: [
               { id: 'v3_2_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'İtme ve Momentum ertesi gün soru (345 kolay–orta)' },
               { id: 'v3_6_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Tepkimelerde Enerji soru (345)' },
               { id: 'v3_7_3', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2, spd: '1.5x', full: true, text: 'Kimyasal Tepkimelerde Hız — TÜM videolar (Ferrum)' },
               { id: 'v3_7_4', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Endokrin Sistem ve Hormonlar — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_7_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2.5, text: 'Türev 1. kısım — okul paraleli (Apotemi LTİ)' },
-              { id: 'v3_9_6', subj: 'TYT FİZ', cls: 's-fiz', type: 'tyt', hrs: 1, text: 'Dalgalar soru çözümü (345 TYT Fizik)' }
+              { id: 'v3_7_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2.5, text: 'Türev 1. kısım — okul paraleli (Apotemi LTİ)' }
             ]
           },
           {
@@ -3344,7 +3348,7 @@ create policy "users_manage_own_plan_state"
       {
         title: '2. Hafta · 4 Ocak – 10 Ocak',
         note: '',
-        hoursLabel: '37 saat',
+        hoursLabel: '35,2 saat',
         days: [
           {
             date: '04.01 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif gün',
@@ -3395,14 +3399,12 @@ create policy "users_manage_own_plan_state"
             ]
           },
           {
-            date: '10.01 Paz', meta: 'Boş gün · 10s', kind: 'camp', tag: 'Toplu analiz 2/3 · Kamp 2/2',
+            date: '10.01 Paz', meta: 'Boş gün · 8,2s', kind: 'camp', tag: 'Toplu analiz 2/3 · Kamp 2/2',
             tasks: [
               { id: 'v3_16_1', subj: 'ANALİZ', cls: 's-anl', type: 'anl', hrs: 1.5, text: 'Biriken 9–12. denemelerin toplu analizi (4 adet · 100+ TYT · 4 kaldı)' },
               { id: 'v3_12_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'Elektrik Alan ve Potansiyel ertesi gün soru (345)' },
               { id: 'v3_14_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 2.3, spd: '1.25x', full: true, text: 'Paralel Levhalar ve Sığa — TÜM videolar (Özcan Aykın)' },
               { id: 'v3_16_3', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2, text: 'Asit-Baz Dengesi ertesi gün soru (345)' },
-              { id: 'v3_15_5', subj: 'TYT FİZ', cls: 's-fiz', type: 'tyt', hrs: 0.8, spd: '1.25x', text: 'Optik hızlı tekrar (Özcan Aykın)' },
-              { id: 'v3_22_3', subj: 'TYT FİZ', cls: 's-fiz', type: 'tyt', hrs: 1, text: 'Optik soru çözümü (345 TYT Fizik)' },
               { id: 'v3_23_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.9, text: 'İntegral kısa pekiştirme (Apotemi LTİ)' }
             ]
           }
@@ -3518,7 +3520,10 @@ create policy "users_manage_own_plan_state"
     ];
 
     const OVERRIDES_KEY = 'yks_program_overrides_v1';
+    const OVERRIDE_TOMBSTONES_KEY = 'yks_program_override_tombstones_v1';
+    const OVERRIDES_DIRTY_KEY = 'yks_program_overrides_dirty_v1';
     const GAME_KEY = 'yks_program_game_v1';
+    const GAME_DIRTY_KEY = 'yks_program_game_dirty_v1';
 
     function safeReadJson(key, fallback) {
       try {
@@ -3529,8 +3534,46 @@ create policy "users_manage_own_plan_state"
       }
     }
 
+    function isReservedOverrideKey(key) {
+      return typeof key === 'string' && key.startsWith('__');
+    }
+
+    function sanitizeOverridesMap(raw) {
+      const clean = {};
+      if (!raw || typeof raw !== 'object') return clean;
+      Object.keys(raw).forEach(k => {
+        if (isReservedOverrideKey(k)) return;
+        const v = raw[k];
+        if (!v || typeof v !== 'object' || Array.isArray(v)) return;
+        const entry = {};
+        if (typeof v.targetDate === 'string' && v.targetDate) entry.targetDate = v.targetDate;
+        if (typeof v.text === 'string' && v.text.trim()) entry.text = v.text.trim();
+        if (typeof v.hrs === 'number' && Number.isFinite(v.hrs)) entry.hrs = v.hrs;
+        if (Number.isFinite(v._ts) && v._ts > 0) entry._ts = v._ts;
+        if (entry.targetDate || entry.text || typeof entry.hrs === 'number') {
+          clean[k] = entry;
+        }
+      });
+      return clean;
+    }
+
+    function sanitizeTombstones(raw) {
+      const clean = {};
+      if (!raw || typeof raw !== 'object') return clean;
+      const cutoff = Date.now() - 30 * 86400000;
+      const entries = Object.entries(raw)
+        .filter(([k, ts]) => !isReservedOverrideKey(k) && Number.isFinite(ts) && ts > cutoff)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 500);
+      entries.forEach(([k, ts]) => { clean[k] = ts; });
+      return clean;
+    }
+
     let checks = safeReadJson(STORAGE_KEY, {});
-    let overrides = safeReadJson(OVERRIDES_KEY, {});
+    let overrides = sanitizeOverridesMap(safeReadJson(OVERRIDES_KEY, {}));
+    let overrideTombstones = sanitizeTombstones(safeReadJson(OVERRIDE_TOMBSTONES_KEY, {}));
+    let overridesDirty = localStorage.getItem(OVERRIDES_DIRTY_KEY) === '1';
+    let gameStateDirty = localStorage.getItem(GAME_DIRTY_KEY) === '1';
     let currentSubject = null;
     let searchQuery = '';
     let editingTaskId = null;
@@ -3673,6 +3716,89 @@ create policy "users_manage_own_plan_state"
     let planStateTableReady = true;
     let syncBusy = false;
     let overridesSyncBusy = false;
+    let fullSyncPromise = null;
+    let lastFullSyncAt = 0;
+    let saveOverridesPromise = null;
+    let saveOverridesNeedsRerun = false;
+    let saveOverridesPendingForceGame = false;
+    let saveOverridesPendingSilent = true;
+    let lastSelfSaveAt = 0;
+
+    function persistOverridesLocal() {
+      try {
+        localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
+        localStorage.setItem(OVERRIDE_TOMBSTONES_KEY, JSON.stringify(overrideTombstones));
+        localStorage.setItem(OVERRIDES_DIRTY_KEY, overridesDirty ? '1' : '0');
+      } catch {}
+    }
+
+    function setGameStateDirty(dirty) {
+      gameStateDirty = !!dirty;
+      try {
+        localStorage.setItem(GAME_DIRTY_KEY, gameStateDirty ? '1' : '0');
+      } catch {}
+    }
+
+    function setOverridesDirty(dirty) {
+      overridesDirty = !!dirty;
+      try {
+        localStorage.setItem(OVERRIDES_DIRTY_KEY, overridesDirty ? '1' : '0');
+      } catch {}
+    }
+
+    function mergeOverrideMaps(localOv, localTomb, cloudOv, cloudTomb, cloudUpdatedMs, isLocalDirty) {
+      const mergedOv = {};
+      const mergedTomb = {};
+      const keys = new Set([
+        ...Object.keys(localOv || {}),
+        ...Object.keys(localTomb || {}),
+        ...Object.keys(cloudOv || {}),
+        ...Object.keys(cloudTomb || {})
+      ]);
+
+      keys.forEach(k => {
+        if (isReservedOverrideKey(k)) return;
+        const lOv = localOv && localOv[k] ? localOv[k] : null;
+        const cOv = cloudOv && cloudOv[k] ? cloudOv[k] : null;
+        const lDelTs = (localTomb && Number.isFinite(localTomb[k])) ? localTomb[k] : 0;
+        const cDelTs = (cloudTomb && Number.isFinite(cloudTomb[k])) ? cloudTomb[k] : 0;
+
+        const lTs = lOv ? (Number.isFinite(lOv._ts) ? lOv._ts : 0) : lDelTs;
+        const cTs = cOv ? (Number.isFinite(cOv._ts) ? cOv._ts : (cloudUpdatedMs || 0)) : cDelTs;
+
+        // Clean pull with no local unsynced override changes: trust cloud strictly
+        if (!isLocalDirty) {
+          if (cOv) {
+            mergedOv[k] = { ...cOv };
+          } else if (cDelTs > 0) {
+            mergedTomb[k] = cDelTs;
+          }
+          return;
+        }
+
+        // Dirty local merge: compare per-task timestamps so moves/reverts from either device survive
+        if (lOv && cOv) {
+          mergedOv[k] = lTs > cTs ? { ...lOv } : { ...cOv };
+        } else if (lOv && !cOv) {
+          if (cDelTs >= lTs && cDelTs > 0) {
+            mergedTomb[k] = cDelTs;
+          } else {
+            mergedOv[k] = { ...lOv };
+          }
+        } else if (!lOv && cOv) {
+          if (lDelTs > cTs && lDelTs > 0) {
+            mergedTomb[k] = lDelTs;
+          } else {
+            mergedOv[k] = { ...cOv };
+          }
+        } else {
+          const maxDel = Math.max(lDelTs, cDelTs);
+          if (maxDel > 0) mergedTomb[k] = maxDel;
+        }
+      });
+
+      return { overrides: mergedOv, tombstones: sanitizeTombstones(mergedTomb) };
+    }
 
     function formatHours(num) {
       const rounded = Math.round(num * 10) / 10;
@@ -3817,8 +3943,8 @@ create policy "users_manage_own_plan_state"
       setCloudStatus('Çıkış yapıldı. Bu cihazdaki yerel ilerleme korunuyor.');
     }
 
-    async function loadCloudProgress() {
-      if (!currentUser) return;
+    async function loadCloudProgress(skipRender = false) {
+      if (!currentUser) return false;
       const { data, error } = await supabaseClient
         .from('task_progress')
         .select('task_id, completed')
@@ -3847,14 +3973,19 @@ create policy "users_manage_own_plan_state"
         checks = cloudChecks;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(checks));
       }
-      render();
+      if (!skipRender) {
+        const changed = reconcileGameAwards();
+        if (changed) saveGameStateLocal(false);
+        render();
+      }
+      return true;
     }
 
-    async function loadCloudOverrides() {
-      if (!currentUser) return;
+    async function loadCloudOverrides(skipRender = false) {
+      if (!currentUser) return false;
       const { data, error } = await supabaseClient
         .from('user_plan_state')
-        .select('overrides')
+        .select('overrides, updated_at')
         .eq('user_id', currentUser.id)
         .maybeSingle();
 
@@ -3862,7 +3993,7 @@ create policy "users_manage_own_plan_state"
         if (isMissingTableError(error)) {
           planStateTableReady = false;
           showSqlBox(true);
-          return;
+          return false;
         }
         throw error;
       }
@@ -3870,20 +4001,163 @@ create policy "users_manage_own_plan_state"
       planStateTableReady = true;
       showSqlBox(false);
 
-      if (!data && (Object.keys(overrides).length > 0 || hasCustomGameData())) {
-        await saveCloudOverrides(true);
-      } else if (data && data.overrides && typeof data.overrides === 'object') {
-        applyCloudPayload(data.overrides);
-        render();
+      if (!data) {
+        if (Object.keys(overrides).length > 0 || hasCustomGameData()) {
+          await saveCloudOverrides(true);
+        }
+        return true;
       }
+
+      if (data.overrides && typeof data.overrides === 'object') {
+        const cloudUpdatedMs = data.updated_at ? Date.parse(data.updated_at) || 0 : 0;
+        const localWasDirty = overridesDirty || gameStateDirty;
+        applyCloudPayload(data.overrides, cloudUpdatedMs, { keepLocalIfNewer: true });
+        if (localWasDirty) {
+          await saveCloudOverrides(true);
+        }
+      }
+      if (!skipRender) render();
+      return true;
     }
 
-    async function saveCloudOverrides(silent = false) {
-      localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
-      localStorage.setItem(GAME_KEY, JSON.stringify(gameState));
-      if (!currentUser || !planStateTableReady) return;
-      overridesSyncBusy = true;
-      const payload = { ...overrides, __gameState: gameState };
+    async function syncFromCloud(silent = true) {
+      if (!currentUser) return;
+      if (fullSyncPromise) return fullSyncPromise;
+      fullSyncPromise = (async () => {
+        try {
+          if (!silent) setCloudStatus('Bulut verileri eşitleniyor...');
+          await loadCloudProgress(true);
+          await loadCloudOverrides(true);
+          const changed = reconcileGameAwards();
+          if (changed) {
+            saveGameStateLocal(false);
+          }
+          render();
+          lastFullSyncAt = Date.now();
+          if (!silent) {
+            setCloudStatus(planStateTableReady
+              ? 'Tüm cihaz verileri eşitlendi.'
+              : 'Tikler eşitlendi · Taşıma/düzenleme için aşağıdaki SQL tablosunu oluştur.', 'ok');
+          }
+        } catch (error) {
+          if (!isMissingTableError(error) && !silent) {
+            setCloudStatus('Eşitleme hatası: ' + error.message, 'error');
+          }
+        } finally {
+          fullSyncPromise = null;
+        }
+      })();
+      return fullSyncPromise;
+    }
+
+    async function manualCloudSync() {
+      if (!currentUser) return;
+      await syncFromCloud(false);
+    }
+
+    async function flushCloudOverridesOnce(silent, forceGameState) {
+      const readStartTs = Date.now();
+      const startGameTs = Number.isFinite(gameState.updatedAt) ? gameState.updatedAt : 0;
+      const startLocalOv = sanitizeOverridesMap(overrides);
+      const startLocalTomb = sanitizeTombstones(overrideTombstones);
+      const startOvDirty = overridesDirty;
+      const startGameDirty = gameStateDirty;
+
+      // Pull-before-push merge so stale desktop state never wipes a move made on mobile
+      const { data: existing, error: readErr } = await supabaseClient
+        .from('user_plan_state')
+        .select('overrides, updated_at')
+        .eq('user_id', currentUser.id)
+        .maybeSingle();
+
+      if (readErr) {
+        if (isMissingTableError(readErr)) {
+          planStateTableReady = false;
+          showSqlBox(true);
+          if (!silent) setCloudStatus('Taşıma/düzenleme yerelde kaydedildi. Bulut eşitlemesi için SQL tablosunu bir kez oluştur.', 'ok');
+          return;
+        }
+        throw readErr;
+      }
+
+      planStateTableReady = true;
+      showSqlBox(false);
+
+      if (existing && existing.overrides && typeof existing.overrides === 'object') {
+        const cloudRaw = existing.overrides;
+        const cloudUpdatedMs = existing.updated_at ? Date.parse(existing.updated_at) || 0 : 0;
+        const cloudMeta = (cloudRaw.__meta && typeof cloudRaw.__meta === 'object') ? cloudRaw.__meta : {};
+        const cloudOv = sanitizeOverridesMap(cloudRaw);
+        const cloudTomb = sanitizeTombstones(cloudMeta.tombstones);
+
+        const merged = mergeOverrideMaps(
+          startLocalOv,
+          startLocalTomb,
+          cloudOv,
+          cloudTomb,
+          cloudUpdatedMs,
+          startOvDirty
+        );
+        // Overlay only brand-new local edits/reverts created while the SELECT was in flight
+        const nextOv = { ...merged.overrides };
+        const nextTomb = { ...merged.tombstones };
+        Object.entries(overrides || {}).forEach(([k, v]) => {
+          if (isReservedOverrideKey(k) || !v || typeof v !== 'object') return;
+          if (Number.isFinite(v._ts) && v._ts >= readStartTs) {
+            nextOv[k] = { ...v };
+            delete nextTomb[k];
+          }
+        });
+        Object.entries(overrideTombstones || {}).forEach(([k, ts]) => {
+          if (isReservedOverrideKey(k) || !Number.isFinite(ts) || ts < readStartTs) return;
+          const curTs = nextOv[k] && Number.isFinite(nextOv[k]._ts) ? nextOv[k]._ts : 0;
+          if (ts >= curTs) {
+            delete nextOv[k];
+            nextTomb[k] = ts;
+          }
+        });
+        overrides = sanitizeOverridesMap(nextOv);
+        overrideTombstones = sanitizeTombstones(nextTomb);
+        persistOverridesLocal();
+
+        if (!forceGameState && cloudRaw.__gameState && typeof cloudRaw.__gameState === 'object') {
+          const cloudGameTs = (Number.isFinite(cloudMeta.gameStateTs) && cloudMeta.gameStateTs > 0)
+            ? cloudMeta.gameStateTs
+            : ((Number.isFinite(cloudRaw.__gameState.updatedAt) && cloudRaw.__gameState.updatedAt > 0)
+              ? cloudRaw.__gameState.updatedAt
+              : cloudUpdatedMs);
+          const localGameTs = Number.isFinite(gameState.updatedAt) ? gameState.updatedAt : 0;
+          if (!startGameDirty || cloudGameTs > localGameTs) {
+            gameState = normalizeGameState(cloudRaw.__gameState);
+            if (!Number.isFinite(gameState.updatedAt) || gameState.updatedAt < cloudGameTs) {
+              gameState.updatedAt = cloudGameTs;
+            }
+            saveGameStateLocal(false);
+            updateSoundButton();
+          }
+        }
+      }
+
+      const awardChanged = reconcileGameAwards();
+      if (awardChanged) {
+        saveGameStateLocal(false);
+      }
+
+      const writeGameTs = Number.isFinite(gameState.updatedAt) && gameState.updatedAt > 0
+        ? gameState.updatedAt
+        : Date.now();
+      gameState.updatedAt = writeGameTs;
+      saveGameStateLocal(false);
+
+      const payload = {
+        ...sanitizeOverridesMap(overrides),
+        __gameState: gameState,
+        __meta: {
+          tombstones: sanitizeTombstones(overrideTombstones),
+          gameStateTs: writeGameTs
+        }
+      };
+
       const { error } = await supabaseClient
         .from('user_plan_state')
         .upsert({
@@ -3891,7 +4165,6 @@ create policy "users_manage_own_plan_state"
           overrides: payload,
           updated_at: new Date().toISOString()
         }, { onConflict: 'user_id' });
-      overridesSyncBusy = false;
 
       if (error) {
         if (isMissingTableError(error)) {
@@ -3900,10 +4173,56 @@ create policy "users_manage_own_plan_state"
           if (!silent) setCloudStatus('Taşıma/düzenleme yerelde kaydedildi. Bulut eşitlemesi için SQL tablosunu bir kez oluştur.', 'ok');
           return;
         }
-        if (!silent) setCloudStatus('Düzenleme eşitleme hatası: ' + error.message, 'error');
-      } else if (!silent) {
+        throw error;
+      }
+
+      lastSelfSaveAt = Date.now();
+      lastFullSyncAt = lastSelfSaveAt;
+      // Clear dirty flags only if no newer local edits happened during this network round-trip
+      if (!saveOverridesNeedsRerun) {
+        setOverridesDirty(false);
+        if ((gameState.updatedAt || 0) <= Math.max(startGameTs, writeGameTs)) {
+          setGameStateDirty(false);
+        }
+      }
+      render();
+      if (!silent) {
         setCloudStatus('Düzenleme buluta kaydedildi.', 'ok');
       }
+    }
+
+    async function saveCloudOverrides(silent = false, opts = {}) {
+      persistOverridesLocal();
+      saveGameStateLocal(false);
+      if (!currentUser || !planStateTableReady) return;
+
+      saveOverridesPendingSilent = saveOverridesPendingSilent && silent;
+      if (opts.forceGameState) saveOverridesPendingForceGame = true;
+
+      if (saveOverridesPromise) {
+        saveOverridesNeedsRerun = true;
+        return saveOverridesPromise;
+      }
+
+      saveOverridesPromise = (async () => {
+        overridesSyncBusy = true;
+        try {
+          do {
+            saveOverridesNeedsRerun = false;
+            const runSilent = saveOverridesPendingSilent;
+            const runForceGame = saveOverridesPendingForceGame;
+            saveOverridesPendingSilent = true;
+            saveOverridesPendingForceGame = false;
+            await flushCloudOverridesOnce(runSilent, runForceGame);
+          } while (saveOverridesNeedsRerun && currentUser && planStateTableReady);
+        } catch (error) {
+          if (!silent) setCloudStatus('Düzenleme eşitleme hatası: ' + error.message, 'error');
+        } finally {
+          overridesSyncBusy = false;
+          saveOverridesPromise = null;
+        }
+      })();
+      return saveOverridesPromise;
     }
 
     async function handleSignedIn(user) {
@@ -3911,11 +4230,17 @@ create policy "users_manage_own_plan_state"
       updateCloudButton();
       document.getElementById('authFields').style.display = 'none';
       document.getElementById('authActions').innerHTML =
-        '<span class="cloud-user">' + escapeHtml(user.email) + '</span><button type="button" class="btn-ghost" onclick="signOut()">Çıkış yap</button>';
+        '<span class="cloud-user">' + escapeHtml(user.email) + '</span>' +
+        '<button type="button" class="btn-ghost" onclick="manualCloudSync()">Şimdi eşitle</button>' +
+        '<button type="button" class="btn-ghost" onclick="signOut()">Çıkış yap</button>';
       setCloudStatus('Hesap bağlandı. Bulut verileri yükleniyor...');
       try {
-        await loadCloudProgress();
-        await loadCloudOverrides();
+        await loadCloudProgress(true);
+        await loadCloudOverrides(true);
+        const changed = reconcileGameAwards();
+        if (changed) saveGameStateLocal(false);
+        render();
+        lastFullSyncAt = Date.now();
         if (planStateTableReady) {
           setCloudStatus('Bulut senkronizasyonu aktif · ' + user.email, 'ok');
         } else {
@@ -3940,23 +4265,9 @@ create policy "users_manage_own_plan_state"
           filter: 'user_id=eq.' + currentUser.id
         }, async () => {
           if (syncBusy) return;
-          try {
-            const { data, error } = await supabaseClient
-              .from('task_progress')
-              .select('task_id, completed')
-              .eq('user_id', currentUser.id);
-            if (error) throw error;
-            const cloudChecks = {};
-            (data || []).forEach(row => {
-              if (row.completed) cloudChecks[row.task_id] = true;
-            });
-            checks = cloudChecks;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(checks));
-            render();
-            setCloudStatus('Değişiklikler diğer cihazdan senkronize edildi.', 'ok');
-          } catch (error) {
-            setCloudStatus('Senkronizasyon hatası: ' + error.message, 'error');
-          }
+          // Always pull BOTH checks and plan overrides so moved tasks stay aligned with checkmarks
+          await syncFromCloud(true);
+          setCloudStatus('Değişiklikler diğer cihazdan senkronize edildi.', 'ok');
         })
         .subscribe();
     }
@@ -3972,24 +4283,9 @@ create policy "users_manage_own_plan_state"
           table: 'user_plan_state',
           filter: 'user_id=eq.' + currentUser.id
         }, async () => {
-          if (overridesSyncBusy) return;
-          try {
-            const { data, error } = await supabaseClient
-              .from('user_plan_state')
-              .select('overrides')
-              .eq('user_id', currentUser.id)
-              .maybeSingle();
-            if (error) throw error;
-            if (data && data.overrides && typeof data.overrides === 'object') {
-              applyCloudPayload(data.overrides);
-              render();
-              setCloudStatus('Değişiklikler diğer cihazdan senkronize edildi.', 'ok');
-            }
-          } catch (error) {
-            if (!isMissingTableError(error)) {
-              setCloudStatus('Düzenleme senkronizasyon hatası: ' + error.message, 'error');
-            }
-          }
+          if (overridesSyncBusy || Date.now() - lastSelfSaveAt < 1200) return;
+          await syncFromCloud(true);
+          setCloudStatus('Taşıma ve puanlar diğer cihazdan senkronize edildi.', 'ok');
         })
         .subscribe();
     }
@@ -4140,15 +4436,28 @@ create policy "users_manage_own_plan_state"
       const orig = TASK_ORIGIN_BY_ID[taskId];
       if (!orig) return;
       const next = { ...(overrides[taskId] || {}), ...patch };
+      delete next._ts;
       if (!next.targetDate || next.targetDate === orig.origDateIso) delete next.targetDate;
       if (typeof next.text !== 'string' || !next.text.trim() || next.text.trim() === orig.text) delete next.text;
       else next.text = next.text.trim();
       if (typeof next.hrs !== 'number' || !Number.isFinite(next.hrs) || Math.abs(next.hrs - orig.hrs) < 0.001) delete next.hrs;
 
+      const nowTs = Date.now();
       if (Object.keys(next).length === 0) {
         delete overrides[taskId];
+        overrideTombstones[taskId] = nowTs;
       } else {
+        next._ts = nowTs;
         overrides[taskId] = next;
+        delete overrideTombstones[taskId];
+      }
+      setOverridesDirty(true);
+      persistOverridesLocal();
+    }
+
+    function reconcileAfterMove() {
+      if (reconcileGameAwards()) {
+        saveGameStateLocal(true);
       }
     }
 
@@ -4159,6 +4468,7 @@ create policy "users_manage_own_plan_state"
       const nextIso = getNextDayIso(curIso);
       if (!nextIso) return;
       setTaskOverride(taskId, { targetDate: nextIso });
+      reconcileAfterMove();
       editingTaskId = null;
       editorError = '';
       render();
@@ -4195,6 +4505,7 @@ create policy "users_manage_own_plan_state"
         hrs: Math.round(hrsVal * 10) / 10,
         targetDate: dateVal
       });
+      reconcileAfterMove();
       editingTaskId = null;
       editorError = '';
       render();
@@ -4206,6 +4517,10 @@ create policy "users_manage_own_plan_state"
 
     async function revertTask(taskId) {
       delete overrides[taskId];
+      overrideTombstones[taskId] = Date.now();
+      setOverridesDirty(true);
+      persistOverridesLocal();
+      reconcileAfterMove();
       editingTaskId = null;
       editorError = '';
       render();
@@ -4227,6 +4542,7 @@ create policy "users_manage_own_plan_state"
         }
       });
       if (moved === 0) return;
+      reconcileAfterMove();
       editingTaskId = null;
       render();
       await saveCloudOverrides();
@@ -4271,9 +4587,9 @@ create policy "users_manage_own_plan_state"
       gameState.nightTaskCompleted = false;
       reconcileGameAwards();
       localStorage.removeItem(STORAGE_KEY);
-      saveGameStateLocal();
+      saveGameStateLocal(true);
       render();
-      saveCloudOverrides(true);
+      await saveCloudOverrides(true, { forceGameState: true });
 
       if (currentUser) {
         const { error } = await supabaseClient
@@ -4789,8 +5105,8 @@ create policy "users_manage_own_plan_state"
         discountLabel: 'Tüm mağazada ekstra -%10',
         quests: [
           {
-            id: 'ny_q1', title: 'Yılbaşı akşamı 4s kapat', xp: 150, coins: 75,
-            eval: () => { const ids = ['v3_1_1', 'v3_7_5']; return { cur: ids.filter(i => checks[i]).length, max: ids.length }; }
+            id: 'ny_q1', title: 'Yılbaşı akşamı İtme ve Momentum kapat', xp: 150, coins: 75,
+            eval: () => { const ids = ['v3_1_1']; return { cur: ids.filter(i => checks[i]).length, max: ids.length }; }
           },
           {
             id: 'ny_q2', title: 'Kampın 1 gününü %100 bitir', xp: 200, coins: 100,
@@ -5218,15 +5534,20 @@ create policy "users_manage_own_plan_state"
         rewards: migrateRewardsIfNeeded(raw),
         claimLog: Array.isArray(raw.claimLog) ? raw.claimLog : [],
         nightTaskIds,
-        nightTaskCompleted: nightTaskIds.length > 0 || !!raw.nightTaskCompleted
+        nightTaskCompleted: nightTaskIds.length > 0 || !!raw.nightTaskCompleted,
+        updatedAt: Number.isFinite(raw.updatedAt) ? raw.updatedAt : 0
       };
     }
 
     let gameState = normalizeGameState(safeReadJson(GAME_KEY, null));
     reconcileGameAwards();
-    saveGameStateLocal();
+    saveGameStateLocal(false);
 
-    function saveGameStateLocal() {
+    function saveGameStateLocal(bumpTs = true) {
+      if (bumpTs && gameState) {
+        gameState.updatedAt = Date.now();
+        setGameStateDirty(true);
+      }
       try {
         localStorage.setItem(GAME_KEY, JSON.stringify(gameState));
       } catch {}
@@ -5241,16 +5562,46 @@ create policy "users_manage_own_plan_state"
         || !!gameState.grandFinaleAwarded;
     }
 
-    function applyCloudPayload(rawOverrides) {
-      const copy = { ...rawOverrides };
-      if (copy.__gameState && typeof copy.__gameState === 'object') {
-        gameState = normalizeGameState(copy.__gameState);
-        saveGameStateLocal();
-        updateSoundButton();
-        delete copy.__gameState;
+    function applyCloudPayload(rawOverrides, cloudUpdatedMs = 0, opts = {}) {
+      const copy = { ...(rawOverrides || {}) };
+      const cloudMeta = (copy.__meta && typeof copy.__meta === 'object') ? copy.__meta : {};
+      const cloudGame = (copy.__gameState && typeof copy.__gameState === 'object') ? copy.__gameState : null;
+      const cloudTomb = sanitizeTombstones(cloudMeta.tombstones);
+      const cloudOv = sanitizeOverridesMap(copy);
+
+      const merged = mergeOverrideMaps(
+        overrides,
+        overrideTombstones,
+        cloudOv,
+        cloudTomb,
+        cloudUpdatedMs,
+        overridesDirty
+      );
+      overrides = merged.overrides;
+      overrideTombstones = merged.tombstones;
+      persistOverridesLocal();
+
+      if (cloudGame) {
+        const cloudGameTs = (Number.isFinite(cloudMeta.gameStateTs) && cloudMeta.gameStateTs > 0)
+          ? cloudMeta.gameStateTs
+          : ((Number.isFinite(cloudGame.updatedAt) && cloudGame.updatedAt > 0)
+            ? cloudGame.updatedAt
+            : cloudUpdatedMs);
+        const localGameTs = Number.isFinite(gameState.updatedAt) ? gameState.updatedAt : 0;
+        const shouldTakeCloud = !opts.keepLocalIfNewer || !gameStateDirty || cloudGameTs >= localGameTs;
+        if (shouldTakeCloud) {
+          gameState = normalizeGameState(cloudGame);
+          if (!Number.isFinite(gameState.updatedAt) || gameState.updatedAt < cloudGameTs) {
+            gameState.updatedAt = cloudGameTs;
+          }
+          setGameStateDirty(false);
+          saveGameStateLocal(false);
+          updateSoundButton();
+        }
       }
-      overrides = copy;
-      localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
+      if (!overridesDirty) {
+        setOverridesDirty(false);
+      }
     }
 
     function getEffectiveTaskById(id) {
@@ -5318,33 +5669,40 @@ create policy "users_manage_own_plan_state"
     }
 
     function reconcileGameAwards() {
-      if (!gameState) return;
+      if (!gameState) return false;
+      let changed = false;
       const ctx = computeGameContext();
       // Roll back day-clear bonus if day is no longer 100% completed
-      gameState.dayClearAwarded = (gameState.dayClearAwarded || []).filter(iso => {
+      const prevDays = gameState.dayClearAwarded || [];
+      const nextDays = prevDays.filter(iso => {
         const entry = ctx.dayEntries.find(d => d.iso === iso);
         return entry && entry.totalCnt > 0 && entry.doneCnt === entry.totalCnt;
       });
+      if (nextDays.length !== prevDays.length) {
+        gameState.dayClearAwarded = nextDays;
+        changed = true;
+      }
       // Roll back badges whose condition is no longer satisfied
       if (gameState.unlockedBadges && typeof gameState.unlockedBadges === 'object') {
         Object.keys(gameState.unlockedBadges).forEach(bid => {
           const def = BADGE_DEFS.find(b => b.id === bid);
-          if (!def) { delete gameState.unlockedBadges[bid]; return; }
+          if (!def) { delete gameState.unlockedBadges[bid]; changed = true; return; }
           const prog = def.eval(ctx);
           if (prog.cur < prog.max) {
             delete gameState.unlockedBadges[bid];
+            changed = true;
           }
         });
       }
       // Clean orphan comboAwarded & eventAwarded entries for unchecked tasks
       if (gameState.comboAwarded && typeof gameState.comboAwarded === 'object') {
         Object.keys(gameState.comboAwarded).forEach(tid => {
-          if (!checks[tid]) delete gameState.comboAwarded[tid];
+          if (!checks[tid]) { delete gameState.comboAwarded[tid]; changed = true; }
         });
       }
       if (gameState.eventAwarded && typeof gameState.eventAwarded === 'object') {
         Object.keys(gameState.eventAwarded).forEach(tid => {
-          if (!checks[tid]) delete gameState.eventAwarded[tid];
+          if (!checks[tid]) { delete gameState.eventAwarded[tid]; changed = true; }
         });
       }
       // Roll back event mini-quests if condition is no longer satisfied
@@ -5354,18 +5712,22 @@ create policy "users_manage_own_plan_state"
           const qDef = allQuests.find(q => q.id === qid);
           if (!qDef || qDef.eval(ctx).cur < qDef.eval(ctx).max) {
             delete gameState.eventQuestsAwarded[qid];
+            changed = true;
           }
         });
       }
       // Roll back Grand Finale bonus if program drops below 100%
       if (ctx.totalCnt === 0 || ctx.doneCnt < ctx.totalCnt) {
+        if (gameState.grandFinaleAwarded || gameState.grandFinaleDate) changed = true;
         gameState.grandFinaleAwarded = false;
         gameState.grandFinaleDate = '';
       }
       if (ctx.doneCnt === 0) {
+        if ((gameState.nightTaskIds || []).length > 0 || gameState.nightTaskCompleted) changed = true;
         gameState.nightTaskIds = [];
         gameState.nightTaskCompleted = false;
       }
+      return changed;
     }
 
     function computeGameStats() {
@@ -5699,14 +6061,14 @@ create policy "users_manage_own_plan_state"
 
       vaultDefaultReadoutHtml = unlocked
         ? `<strong>${total}/${total}</strong> blok · <strong>${formatHours(doneHrs)}s</strong> · <span class="gold-txt">Altın Efsane aktif</span> · Bir güne tıklayıp incele`
-        : `<strong>${done}</strong>/${total} blok · <strong>${formatHours(doneHrs)}</strong>/126s · Finalde <span class="gold-txt">+2.500 XP · +1.250 p</span>`;
+        : `<strong>${done}</strong>/${total} blok · <strong>${formatHours(doneHrs)}</strong>/122,4s · Finalde <span class="gold-txt">+2.500 XP · +1.250 p</span>`;
 
       const kickerText = unlocked
         ? `Sezon tamamlandı · ${escapeHtml(dStr)}`
         : '28 Aralık – 22 Ocak · Final bölümü';
       const titleText = unlocked ? '26 Günlük Büyük Final Açıldı' : '26 Günlük Büyük Final';
       const subText = unlocked
-        ? '82 blok ve 126 saatlik program eksiksiz kapatıldı. Bonus XP, puan ve kapanış özeti hazır.'
+        ? '78 blok ve 122,4 saatlik program eksiksiz kapatıldı. Bonus XP, puan ve kapanış özeti hazır.'
         : 'Sütun yüksekliği o günün saat yükünü gösterir. 26 günün tamamı dolunca final özeti ve Altın Efsane teması açılır.';
       const actionsHtml = unlocked
         ? `<button type="button" class="btn-ghost" onclick="copyGrandFinaleSummary()">Kopyala</button><button type="button" class="btn-gold" onclick="openGrandFinale(true)">Özeti aç</button>`
@@ -6518,6 +6880,18 @@ create policy "users_manage_own_plan_state"
     updateSoundButton();
     render();
     updateFocusUI();
+
+    // Sekme odağı veya internet geri geldiğinde her iki tabloyu birlikte eşitle.
+    function triggerResumeSync(force = false) {
+      if (!currentUser) return;
+      if (!force && !overridesDirty && !gameStateDirty && Date.now() - lastFullSyncAt < 2500) return;
+      syncFromCloud(true);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') triggerResumeSync(false);
+    });
+    window.addEventListener('focus', () => triggerResumeSync(false));
+    window.addEventListener('online', () => triggerResumeSync(true));
 
     // Geri gelen kullanıcı oturumunu otomatik aç.
     (async function initializeCloudAuth() {
