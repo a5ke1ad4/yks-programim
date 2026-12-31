@@ -12,7 +12,7 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <title>YKS Programım · 28 Aralık – 22 Ocak</title>
+  <title>YKS Programım · 31 Aralık – 22 Ocak</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1209,7 +1209,7 @@
 
     .cal-grid {
       display: grid;
-      grid-template-columns: repeat(27, minmax(0, 1fr));
+      grid-template-columns: repeat(23, minmax(0, 1fr));
       gap: 4px;
     }
 
@@ -1700,6 +1700,176 @@
       background: var(--surface-hover);
     }
 
+    /* Sabah Rutini overlay */
+    .morning-card {
+      width: min(520px, 100%);
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 24px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    .morning-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .morning-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--done);
+      margin-bottom: 4px;
+    }
+    .morning-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin: 0;
+    }
+    .morning-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 4px 0 0;
+      line-height: 1.45;
+    }
+    .morning-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .morning-close:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .morning-prog-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .morning-prog-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-inset);
+      overflow: hidden;
+    }
+    .morning-prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--done);
+      transition: width 220ms var(--ease);
+    }
+    .morning-prog-txt {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .morning-group-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 2px 0 6px;
+    }
+    .morning-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .morning-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-inset);
+      cursor: pointer;
+      transition: border-color 140ms var(--ease), background 140ms var(--ease);
+    }
+    .morning-item:hover {
+      border-color: var(--border-strong);
+    }
+    .morning-item.done {
+      border-color: rgba(56, 168, 121, 0.35);
+      background: rgba(56, 168, 121, 0.08);
+    }
+    .morning-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--done);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .morning-item-label {
+      flex: 1;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .morning-item.done .morning-item-label {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .morning-item-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .plank-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .plank-btn.running {
+      border-color: var(--done);
+      color: var(--done);
+    }
+    .morning-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+    .morning-reset-link {
+      background: transparent;
+      border: 0;
+      padding: 4px 0;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .morning-reset-link:hover { color: var(--text-2); }
+
     /* Responsive */
     @media (max-width: 960px) {
       .subjects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1714,7 +1884,7 @@
       .overview-top { grid-template-columns: 1fr; gap: 16px; }
       .metrics-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
       .subjects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .cal-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; }
+      .cal-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
       .cal-cell { height: 22px; }
       .search-wrap { flex: 1 1 100%; }
       .day-block { grid-template-columns: 1fr; gap: 10px; padding: 18px 0; }
@@ -2814,7 +2984,7 @@
     }
     .vault-chart {
       display: grid;
-      grid-template-columns: repeat(26, minmax(0, 1fr));
+      grid-template-columns: repeat(23, minmax(0, 1fr));
       gap: 5px;
       height: 108px;
       align-items: end;
@@ -2889,7 +3059,7 @@
     }
     .vault-axis {
       display: grid;
-      grid-template-columns: repeat(26, minmax(0, 1fr));
+      grid-template-columns: repeat(23, minmax(0, 1fr));
       gap: 5px;
       margin-top: 8px;
       min-height: 18px;
@@ -3088,9 +3258,9 @@
       <div>
         <h1>15 Tatile Kadar Çalışma Programı</h1>
         <div class="page-meta">
-          <span class="mono">28 Ara 2026 – 22 Oca 2027</span>
+          <span class="mono">31 Ara 2026 – 22 Oca 2027</span>
           <span aria-hidden="true">·</span>
-          <span>26 gün</span>
+          <span>23 gün · 20 ana gün</span>
         </div>
       </div>
       <div class="page-tools">
@@ -3172,7 +3342,7 @@ end $$;</pre>
               </div>
               <div class="metric">
                 <span class="metric-label">Kalan gün</span>
-                <span class="metric-val" id="daysLeftMetric">26 gün</span>
+                <span class="metric-val" id="daysLeftMetric">23 gün</span>
                 <span class="metric-sub" id="daysLeftSub">22 Oca hedef</span>
               </div>
               <div class="metric">
@@ -3198,10 +3368,6 @@ end $$;</pre>
             </div>
           </div>
           <div class="game-stats-right">
-            <div class="g-stat" id="comboStatBox">
-              <span class="g-stat-label">Kombo</span>
-              <span class="g-stat-val combo" id="comboVal">x1.0</span>
-            </div>
             <div class="g-stat">
               <span class="g-stat-label">Puan</span>
               <button type="button" class="g-stat-btn" onclick="openRewardsTab()" title="Ödül mağazasını aç">
@@ -3218,16 +3384,16 @@ end $$;</pre>
         </div>
         <div class="event-strip" id="eventStrip" aria-live="polite"></div>
         <div class="subjects-grid" id="subjectStrip" aria-label="Ders bazlı ilerleme"></div>
-        <div class="cal-strip" aria-label="26 günlük hedef takvimi">
+        <div class="cal-strip" aria-label="23 günlük hedef takvimi">
           <div class="cal-head">
             <div class="cal-title-wrap">
-              <span class="cal-title">26 günlük hedef takvimi</span>
+              <span class="cal-title">23 günlük hedef takvimi</span>
               <span class="cal-readout" id="calReadout"></span>
             </div>
             <div class="cal-stats">
               <span><strong id="streakVal">0</strong> gün seri</span>
               <span aria-hidden="true">·</span>
-              <span><strong id="completedDaysVal">0</strong> / 26 gün</span>
+              <span><strong id="completedDaysVal">0</strong> / 23 gün</span>
             </div>
           </div>
           <div class="cal-grid" id="calGrid"></div>
@@ -3242,6 +3408,8 @@ end $$;</pre>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             <span id="toolbarFocusLabel">Odak</span>
           </button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="jump-link" id="toolbarMorningBtn" onclick="openMorningRoutine()">Sabah</button>
           <span aria-hidden="true">·</span>
           <button type="button" class="jump-link" onclick="jumpToWeek(0)">1. Hafta</button>
           <button type="button" class="jump-link" onclick="jumpToWeek(1)">2. Hafta</button>
@@ -3290,11 +3458,11 @@ end $$;</pre>
               </tr>
             </thead>
             <tbody>
-              <tr><td>İş ve Enerji</td><td class="num">~3,0s</td><td class="num">2,4s</td><td class="num strong">2,8s</td><td class="mono">29.12 Sal</td><td>30.12 Çar (1,0s)</td></tr>
-              <tr><td>İtme ve Momentum</td><td class="num">~3,5s</td><td class="num">2,8s</td><td class="num strong">3,2s</td><td class="mono">31.12 Per</td><td>01.01 Cum (1,5s)</td></tr>
-              <tr><td>Kuvvet, Tork ve Denge</td><td class="num">~3,5s</td><td class="num">2,8s</td><td class="num strong">3,2s</td><td class="mono">02.01 Cmt</td><td>03.01 Paz (1,5s)</td></tr>
-              <tr><td>Kütle / Ağırlık Merkezi</td><td class="num">~2,2s</td><td class="num">1,8s</td><td class="num strong">2,0s</td><td class="mono">05.01 Sal</td><td>06.01 Çar (1,0s)</td></tr>
-              <tr><td>Basit Makineler</td><td class="num">~2,2s</td><td class="num">1,8s</td><td class="num strong">2,0s</td><td class="mono">07.01 Per</td><td>08.01 Cum (1,0s)</td></tr>
+              <tr><td>İş ve Enerji</td><td class="num">~3,0s</td><td class="num">2,4s</td><td class="num strong">2,8s</td><td class="mono">31.12 Per</td><td>01.01 Cum (1,0s)</td></tr>
+              <tr><td>İtme ve Momentum</td><td class="num">~3,5s</td><td class="num">2,8s</td><td class="num strong">3,2s</td><td class="mono">01.01 Cum</td><td>02.01 Cmt (1,5s)</td></tr>
+              <tr><td>Kuvvet, Tork ve Denge</td><td class="num">~3,5s</td><td class="num">2,8s</td><td class="num strong">3,2s</td><td class="mono">03.01 Paz</td><td>05.01 Sal (1,5s)</td></tr>
+              <tr><td>Kütle / Ağırlık Merkezi</td><td class="num">~2,2s</td><td class="num">1,8s</td><td class="num strong">2,0s</td><td class="mono">06.01 Çar</td><td>07.01 Per (1,0s)</td></tr>
+              <tr><td>Basit Makineler</td><td class="num">~2,2s</td><td class="num">1,8s</td><td class="num strong">2,0s</td><td class="mono">15.01 Cum</td><td>19.01 Sal (1,0s)</td></tr>
               <tr><td>Elektrik Alan ve Potansiyel</td><td class="num">~4,0s</td><td class="num">3,2s</td><td class="num strong">3,7s</td><td class="mono">09.01 Cmt</td><td>10.01 Paz (1,5s)</td></tr>
               <tr><td>Paralel Levhalar ve Sığa</td><td class="num">~2,5s</td><td class="num">2,0s</td><td class="num strong">2,3s</td><td class="mono">10.01 Paz</td><td>11.01 Pzt (1,0s)</td></tr>
               <tr><td>Manyetik Alan ve Kuvvet</td><td class="num">~4,0s</td><td class="num">3,2s</td><td class="num strong">3,7s</td><td class="mono">14.01 Per</td><td>15.01 Cum (1,0s)</td></tr>
@@ -3324,9 +3492,9 @@ end $$;</pre>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Kimyasal Tepkimelerde Enerji</td><td class="num">~2,0s</td><td class="num">1,3s</td><td class="num strong">1,5s</td><td class="mono">30.12 Çar</td><td>01.01 Cum (1,5s)</td></tr>
-              <tr><td>Kimyasal Tepkimelerde Hız</td><td class="num">~2,5s</td><td class="num">1,7s</td><td class="num strong">2,0s</td><td class="mono">01.01 Cum</td><td>02.01 Cmt (1,5s)</td></tr>
-              <tr><td>Kimyasal Tepkimelerde Denge</td><td class="num">~3,5s</td><td class="num">2,3s</td><td class="num strong">2,7s</td><td class="mono">03.01 Paz</td><td>06.01 Çar (2,0s)</td></tr>
+              <tr><td>Kimyasal Tepkimelerde Enerji</td><td class="num">~2,0s</td><td class="num">1,3s</td><td class="num strong">1,5s</td><td class="mono">01.01 Cum</td><td>02.01 Cmt (1,5s)</td></tr>
+              <tr><td>Kimyasal Tepkimelerde Hız</td><td class="num">~2,5s</td><td class="num">1,7s</td><td class="num strong">2,0s</td><td class="mono">02.01 Cmt</td><td>03.01 Paz (1,5s)</td></tr>
+              <tr><td>Kimyasal Tepkimelerde Denge</td><td class="num">~3,5s</td><td class="num">2,3s</td><td class="num strong">2,7s</td><td class="mono">07.01 Per</td><td>08.01 Cum (2,0s)</td></tr>
               <tr><td>Asit-Baz Dengesi</td><td class="num">~4,0s</td><td class="num">2,7s</td><td class="num strong">3,1s</td><td class="mono">09.01 Cmt</td><td>10.01 Paz (2,0s)</td></tr>
               <tr><td>Çözünürlük Dengesi (KÇÇ)</td><td class="num">~2,5s</td><td class="num">1,7s</td><td class="num strong">2,0s</td><td class="mono">12.01 Sal</td><td>13.01 Çar (1,5s)</td></tr>
               <tr class="total-row"><td>11. Sınıf Toplam</td><td class="num">~14,5s</td><td class="num">9,7s</td><td class="num">11,3s</td><td colspan="2">Bölünmeden tek günde + ertesi gün 345</td></tr>
@@ -3353,9 +3521,9 @@ end $$;</pre>
               </tr>
             </thead>
             <tbody>
-              <tr><td>2. Dereceden Denklemler</td><td class="num">~1,5s</td><td class="num">1,0s</td><td class="num strong">1,2s</td><td class="mono">01.01 Cum</td><td>02.01 Cmt (1,0s)</td></tr>
-              <tr><td>Parabol</td><td class="num">~1,5s</td><td class="num">1,0s</td><td class="num strong">1,2s</td><td class="mono">03.01 Paz</td><td>05.01 Sal (1,2s)</td></tr>
-              <tr><td>Eşitsizlikler ve Sistemleri</td><td class="num">~1,2s</td><td class="num">0,8s</td><td class="num strong">1,0s</td><td class="mono">07.01 Per</td><td>08.01 Cum (1,0s)</td></tr>
+              <tr><td>2. Dereceden Denklemler</td><td class="num">~1,5s</td><td class="num">1,0s</td><td class="num strong">1,2s</td><td class="mono">02.01 Cmt</td><td>03.01 Paz (1,0s)</td></tr>
+              <tr><td>Parabol</td><td class="num">~1,5s</td><td class="num">1,0s</td><td class="num strong">1,2s</td><td class="mono">05.01 Sal</td><td>06.01 Çar (1,2s)</td></tr>
+              <tr><td>Eşitsizlikler ve Sistemleri</td><td class="num">~1,2s</td><td class="num">0,8s</td><td class="num strong">1,0s</td><td class="mono">13.01 Çar</td><td>20.01 Çar (1,0s)</td></tr>
               <tr><td>Fonksiyon Uygulamaları (zor kısım)</td><td class="num">~2,2s</td><td class="num">1,5s</td><td class="num strong">1,7s</td><td class="mono">10.01 Paz</td><td>12.01 Sal (1,2s)</td></tr>
               <tr class="total-row"><td>11. Sınıf Seçili Toplam</td><td class="num">~6,4s</td><td class="num">4,3s</td><td class="num">5,1s</td><td colspan="2">Öteleme, simetri, ÖSYM/beceri temelli dahil</td></tr>
             </tbody>
@@ -3443,6 +3611,7 @@ end $$;</pre>
             <span class="balance-num" id="shopBalanceNum">0</span>
             <span class="balance-unit">puan</span>
           </div>
+          <div id="coinBreakdownLine" style="margin-top:6px;font-family:var(--font-mono);font-size:11px;color:var(--muted);line-height:1.45;"></div>
         </div>
         <div class="rewards-meta-right">
           <span><strong id="shopLevelVal">Sev. 1</strong> · <span id="shopRankVal">Başlangıç</span></span>
@@ -3495,7 +3664,7 @@ end $$;</pre>
       </div>
     </section>
 
-    <section class="final-vault locked" id="finalVault" aria-label="26 günlük büyük final"></section>
+    <section class="final-vault locked" id="finalVault" aria-label="23 günlük büyük final"></section>
   </main>
 
   <!-- Focus Timer Modal -->
@@ -3503,7 +3672,7 @@ end $$;</pre>
     <div class="focus-modal">
       <div class="focus-head">
         <div>
-          <div class="focus-kicker" id="focusKicker">Odak oturumu · +%50 bonus</div>
+          <div class="focus-kicker" id="focusKicker">Odak oturumu · +%20 bonus</div>
           <div class="focus-title" id="focusTaskTitle">Serbest odak bloğu</div>
         </div>
         <button type="button" class="modal-close" aria-label="Kapat" onclick="closeFocusModal()">×</button>
@@ -3528,6 +3697,12 @@ end $$;</pre>
         <label for="focusCustomMin">Özel dakika:</label>
         <input type="number" id="focusCustomMin" min="1" max="240" value="25" onchange="applyCustomFocusMin(this.value)" />
       </div>
+      <div class="focus-custom-row" id="focusManualLogRow" style="display:none;margin-top:8px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap;justify-content:center;gap:8px;">
+        <label for="focusManualMin">Direkt süre gir (dk):</label>
+        <input type="number" id="focusManualMin" min="1" max="600" value="30" oninput="updateManualFreePreview()" />
+        <span id="focusManualPreview" style="font-family:var(--font-mono);font-size:11px;color:var(--gold);min-width:96px;text-align:left;">+25 p · +50 XP</span>
+        <button type="button" class="btn-gold" style="padding:5px 11px;font-size:12px;" onclick="logManualFreeFocus()">Kaydet</button>
+      </div>
       <div class="focus-controls">
         <button type="button" class="btn-gold" id="focusStartBtn" onclick="toggleFocusTimer()">Başlat</button>
         <button type="button" class="btn-ghost" onclick="resetFocusTimer()">Sıfırla</button>
@@ -3543,9 +3718,9 @@ end $$;</pre>
       <div class="celebrate-title" id="celebrateTitle">Harika iş çıkardın!</div>
       <div class="celebrate-sub" id="celebrateSub">28.12 Pzt bloğunun tamamı kapatıldı.</div>
       <div class="day-celebrate-stats">
-        <div class="cel-stat"><span class="cel-val" id="celXp">+150</span><span class="cel-label">Bonus XP</span></div>
-        <div class="cel-stat"><span class="cel-val" id="celCoins">+80</span><span class="cel-label">Bonus Puan</span></div>
-        <div class="cel-stat"><span class="cel-val" id="celCombo">x1.5</span><span class="cel-label">Kombo</span></div>
+        <div class="cel-stat"><span class="cel-val" id="celXp">+60</span><span class="cel-label">Bonus XP</span></div>
+        <div class="cel-stat"><span class="cel-val" id="celCoins">+25</span><span class="cel-label">Bonus Puan</span></div>
+        <div class="cel-stat"><span class="cel-val" id="celCombo">0</span><span class="cel-label">Blok</span></div>
         <div class="cel-stat"><span class="cel-val green" id="celStreak">1</span><span class="cel-label">Gün seri</span></div>
       </div>
       <div class="celebrate-actions">
@@ -3558,14 +3733,37 @@ end $$;</pre>
   <!-- Grand 26-Day Finale Modal -->
   <div class="game-overlay" id="grandFinaleOverlay" role="dialog" aria-modal="true" aria-labelledby="finaleTitle" onclick="if(event.target===this) closeGrandFinale()">
     <div class="finale-card">
-      <div class="finale-kicker">26 gün · 126 saat · %100 tamamlandı</div>
+      <div class="finale-kicker">23 gün · 132,8 saat · %100 tamamlandı</div>
       <div class="finale-title" id="finaleTitle">Büyük Final Açıldı</div>
-      <div class="finale-sub" id="finaleSub">82 çalışma bloğunun tamamını kapattın. Bu disiplini kolay kolay kimse yakalayamaz.</div>
-      <div class="finale-bonus-line">+2.500 XP · +1.250 puan · Altın Efsane teması açıldı</div>
+      <div class="finale-sub" id="finaleSub">92 çalışma bloğunun tamamını kapattın. Bu disiplini kolay kolay kimse yakalayamaz.</div>
+      <div class="finale-bonus-line">+2.500 XP · +400 puan · Altın Efsane teması açıldı</div>
       <div class="finale-stats-grid" id="finaleStatsGrid"></div>
       <div class="finale-actions">
         <button type="button" class="btn-ghost" onclick="closeGrandFinale()">Kapat</button>
         <button type="button" class="btn-gold" id="copyFinaleBtn" onclick="copyGrandFinaleSummary()">Özeti kopyala</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Morning Routine Modal (auto-opens 06:00–08:00 on camp/free days) -->
+  <div class="game-overlay" id="morningOverlay" role="dialog" aria-modal="true" aria-labelledby="morningTitle" onclick="if(event.target===this) closeMorningRoutine()">
+    <div class="morning-card">
+      <div class="morning-head">
+        <div>
+          <div class="morning-kicker" id="morningKicker">Sabah Rutini · 06:00 – 08:00</div>
+          <h2 class="morning-title" id="morningTitle">Günaydın, temiz başlangıç</h2>
+          <p class="morning-sub">Masaya oturmadan önce kafayı aç, telefonu uzaklaştır ve kısa ev idmanıyla ritmi yakala.</p>
+        </div>
+        <button type="button" class="morning-close" onclick="closeMorningRoutine()" aria-label="Kapat">×</button>
+      </div>
+      <div class="morning-prog-wrap">
+        <div class="morning-prog-bar"><div class="morning-prog-fill" id="morningProgFill"></div></div>
+        <span class="morning-prog-txt" id="morningProgTxt">0 / 13</span>
+      </div>
+      <div id="morningBody"></div>
+      <div class="morning-foot">
+        <button type="button" class="morning-reset-link" onclick="resetMorningRoutineToday()">Bugünü sıfırla</button>
+        <button type="button" class="btn-primary" id="morningEnterBtn" onclick="closeMorningRoutine()">Programa geç →</button>
       </div>
     </div>
   </div>
@@ -3589,251 +3787,236 @@ end $$;</pre>
 
     const PLAN = [
       {
-        title: '1. Hafta · 28 Aralık – 3 Ocak',
-        note: 'Yılbaşı kampı dahil',
-        hoursLabel: '42,2 saat',
+        title: "1. Hafta · 31 Aralık – 3 Ocak",
+        note: "Yılbaşı kampı dahil · 31 Ara tamamlananlar",
+        hoursLabel: "33,8 saat",
         days: [
           {
-            date: '28.12 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif gün',
+            date: "31.12 Per", meta: "Tamamlananlar · 3,8s", kind: "", tag: "Yılbaşı akşamı",
             tasks: [
-              { id: 'v3_4_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1, text: 'Limit eksik kapatma — az az (Apotemi LTİ)' }
+              { id: "v3_4_2", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1, text: "Limit eksik kapatma — az az (Apotemi LTİ)" },
+              { id: "v3_ie_1", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 2.8, spd: "1.25x", full: true, text: "İş ve Enerji — TÜM videolar (Özcan Aykın)" }
             ]
           },
           {
-            date: '29.12 Sal', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
+            date: "01.01 Cum", meta: "Boş gün · 10s", kind: "camp", tag: "Yılbaşı kampı 1/3",
             tasks: [
-              { id: 'v3_ie_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 2.8, spd: '1.25x', full: true, text: 'İş ve Enerji — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_5_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, text: 'Limit kalan kısım bitiriş (Apotemi LTİ)' }
+              { id: "v3_ie_2", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 1, text: "İş ve Enerji ertesi gün soru (345 kolay–orta)" },
+              { id: "v3_5_2", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1.2, text: "Limit kalan kısım bitiriş (Apotemi LTİ)" },
+              { id: "v3_4_1", subj: "AYT KİM", cls: "s-kim", type: "ayt", hrs: 1.5, spd: "1.5x", full: true, text: "Kimyasal Tepkimelerde Enerji — TÜM videolar (Ferrum)" },
+              { id: "v3_4_3", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 1.5, text: "Sinir Sistemi konu + testler (Paraf Sistemler)" },
+              { id: "v3_1_1", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 3.2, spd: "1.25x", full: true, text: "İtme ve Momentum — TÜM videolar (Özcan Aykın)" },
+              { id: "v3_8_6", subj: "GEO", cls: "s-geo", type: "tyt", hrs: 1, text: "TYT Üçgenler eksik kapatma (345 Geometri)" },
+              { id: "v3_prob_1", subj: "TYT", cls: "s-tyt", type: "tyt", hrs: 0.6, text: "Orijinal Problemler (1 tam deneme) + analiz" }
             ]
           },
           {
-            date: '30.12 Çar', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
+            date: "02.01 Cmt", meta: "Boş gün · 10s", kind: "camp", tag: "Yılbaşı kampı 2/3",
             tasks: [
-              { id: 'v3_ie_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'İş ve Enerji ertesi gün soru (345 kolay–orta)' },
-              { id: 'v3_4_1', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, spd: '1.5x', full: true, text: 'Kimyasal Tepkimelerde Enerji — TÜM videolar (Ferrum)' },
-              { id: 'v3_4_3', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, text: 'Sinir Sistemi konu + testler (Paraf Sistemler)' }
+              { id: "v3_2_2", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 1.5, text: "İtme ve Momentum ertesi gün soru (345 kolay–orta)" },
+              { id: "v3_6_2", subj: "AYT KİM", cls: "s-kim", type: "ayt", hrs: 1.5, text: "Tepkimelerde Enerji soru (345)" },
+              { id: "v3_7_1", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 2.3, text: "Türev — okul paraleli, geldiğin yere kadar eksik kapatma (Apotemi LTİ)" },
+              { id: "v3_7_4", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 1.5, full: true, text: "Endokrin Sistem ve Hormonlar — TÜM konu (Paraf Sistemler)" },
+              { id: "v3_7_3", subj: "AYT KİM", cls: "s-kim", type: "ayt", hrs: 2, spd: "1.5x", full: true, text: "Kimyasal Tepkimelerde Hız — TÜM videolar (Ferrum)" },
+              { id: "v3_eyup_2d", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1.2, spd: "1.5x", full: true, text: "2. Dereceden Denklemler — TÜM konu anlatımı (Eyüp B)" }
             ]
           },
           {
-            date: '31.12 Per', meta: 'Okul · 17:00 sonrası · 3,2s', kind: '', tag: 'Yılbaşı akşamı',
+            date: "03.01 Paz", meta: "Boş gün · 10s", kind: "camp", tag: "Toplu analiz 1/3 (8'li) · Kamp 3/3",
             tasks: [
-              { id: 'v3_1_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.2, spd: '1.25x', full: true, text: 'İtme ve Momentum — TÜM videolar (Özcan Aykın)' }
-            ]
-          },
-          {
-            date: '01.01 Cum', meta: 'Boş gün · 10s', kind: 'camp', tag: 'Yılbaşı kampı 1/3',
-            tasks: [
-              { id: 'v3_2_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'İtme ve Momentum ertesi gün soru (345 kolay–orta)' },
-              { id: 'v3_6_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Tepkimelerde Enerji soru (345)' },
-              { id: 'v3_7_3', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2, spd: '1.5x', full: true, text: 'Kimyasal Tepkimelerde Hız — TÜM videolar (Ferrum)' },
-              { id: 'v3_7_4', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Endokrin Sistem ve Hormonlar — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_7_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 2.3, text: 'Türev — okul paraleli, geldiğin yere kadar eksik kapatma (Apotemi LTİ)' },
-              { id: 'v3_eyup_2d', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, spd: '1.5x', full: true, text: '2. Dereceden Denklemler — TÜM konu anlatımı (Eyüp B)' }
-            ]
-          },
-          {
-            date: '02.01 Cmt', meta: 'Boş gün · 10s', kind: 'camp', tag: 'Yılbaşı kampı 2/3',
-            tasks: [
-              { id: 'v3_5_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.2, spd: '1.25x', full: true, text: 'Kuvvet, Tork ve Denge — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_8_4', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Tepkimelerde Hız ertesi gün soru (345)' },
-              { id: 'v3_8_5', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Duyu Organları — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_8_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.8, text: 'Türev — okul paraleli, geldiğin yere kadar soru (Apotemi LTİ)' },
-              { id: 'v3_eyup_2d_q', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1, text: '2. Dereceden Denklemler ertesi gün soru (Orijinal AYT Mat)' },
-              { id: 'v3_8_6', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'TYT Üçgenler eksik kapatma (345 Geometri)' }
-            ]
-          },
-          {
-            date: '03.01 Paz', meta: 'Boş gün · 10s', kind: 'camp', tag: "Toplu analiz 1/3 (8'li) · Kamp 3/3",
-            tasks: [
-              { id: 'v3_9_1', subj: 'ANALİZ', cls: 's-anl', type: 'anl', hrs: 2.5, text: 'Biriken 1–8. denemelerin toplu analizi (8 adet · 100+ TYT · 8 kaldı)' },
-              { id: 'v3_6_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'Kuvvet, Tork ve Denge ertesi gün soru (345 kolay–orta)' },
-              { id: 'v3_9_3', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2.7, spd: '1.5x', full: true, text: 'Kimyasal Tepkimelerde Denge — TÜM videolar (Ferrum)' },
-              { id: 'v3_9_4', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Destek ve Hareket Sistemi — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_9_5', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, spd: '1.5x', full: true, text: 'Parabol — TÜM konu anlatımı (Eyüp B)' },
-              { id: 'v3_prob_1', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 0.6, text: 'Orijinal Problemler (1 tam deneme) + analiz' }
+              { id: "v3_9_1", subj: "ANALİZ", cls: "s-anl", type: "anl", hrs: 2.5, text: "Biriken 1–8. denemelerin toplu analizi (8 adet · 100+ TYT · 8 kaldı)" },
+              { id: "v3_5_1", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 3.2, spd: "1.25x", full: true, text: "Kuvvet, Tork ve Denge — TÜM videolar (Özcan Aykın)" },
+              { id: "v3_8_4", subj: "AYT KİM", cls: "s-kim", type: "ayt", hrs: 1.5, text: "Tepkimelerde Hız ertesi gün soru (345)" },
+              { id: "v3_8_5", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 1.5, full: true, text: "Duyu Organları — TÜM konu (Paraf Sistemler)" },
+              { id: "v3_eyup_2d_q", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1, text: "2. Dereceden Denklemler ertesi gün soru (Orijinal AYT Mat)" },
+              { id: "v3_11_2", subj: "GEO", cls: "s-geo", type: "tyt", hrs: 0.3, text: "Kısa TYT Üçgenler ısınma (345 Geometri)" }
             ]
           }
         ]
       },
       {
-        title: '2. Hafta · 4 Ocak – 10 Ocak',
-        note: '',
-        hoursLabel: '34,7 saat',
+        title: "2. Hafta · 4 Ocak – 10 Ocak",
+        note: "",
+        hoursLabel: "38,4 saat",
         days: [
           {
-            date: '04.01 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif gün',
+            date: "04.01 Pzt", meta: "Okul + Dershane · 21:00 sonrası · 1s", kind: "light", tag: "Hafif gün",
             tasks: [
-              { id: 'v3_10_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.5, text: 'Logaritma tekrar — 1–2 test (Orijinal Log-Dizi Fasikülü)' },
-              { id: 'v3_10_2', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 0.5, text: 'Apotemi Sosyal (1 tam branş denemesi) + analiz' }
+              { id: "v3_10_1", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 0.5, text: "Logaritma tekrar — 1–2 test (Orijinal Log-Dizi Fasikülü)" },
+              { id: "v3_10_2", subj: "TYT", cls: "s-tyt", type: "tyt", hrs: 0.5, text: "Apotemi Sosyal (1 tam branş denemesi) + analiz" }
             ]
           },
           {
-            date: '05.01 Sal', meta: 'Okul · 17:00 sonrası · 3,9s', kind: '', tag: '',
+            date: "05.01 Sal", meta: "Okul · 17:00 sonrası · 4,2s", kind: "", tag: "",
             tasks: [
-              { id: 'v3_7_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 2, spd: '1.25x', full: true, text: 'Kütle / Ağırlık Merkezi — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_20_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, text: 'Parabol ertesi gün soru çözümü (Orijinal AYT Mat)' },
-              { id: 'v3_bio_end_q', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 0.7, text: 'Endokrin Sistem kalan testler ve hormon tekrarı (Paraf)' }
+              { id: "v3_6_1", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 1.5, text: "Kuvvet, Tork ve Denge ertesi gün soru (345 kolay–orta)" },
+              { id: "v3_9_4", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 1.5, full: true, text: "Destek ve Hareket Sistemi — TÜM konu (Paraf Sistemler)" },
+              { id: "v3_9_5", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1.2, spd: "1.5x", full: true, text: "Parabol — TÜM konu anlatımı (Eyüp B)" }
             ]
           },
           {
-            date: '06.01 Çar', meta: 'Okul · 17:00 sonrası · 4s', kind: '', tag: '',
+            date: "06.01 Çar", meta: "Okul · 17:00 sonrası · 4,2s", kind: "", tag: "",
             tasks: [
-              { id: 'v3_8_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'Kütle / Ağırlık Merkezi ertesi gün soru (345)' },
-              { id: 'v3_12_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2, text: 'Kimyasal Tepkimelerde Denge soru çözümü (345)' },
-              { id: 'v3_bio_duyu_dh_q', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1, text: 'Duyu Organları + Destek ve Hareket soru/test bitirme (Paraf)' }
+              { id: "v3_7_2", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 2, spd: "1.25x", full: true, text: "Kütle / Ağırlık Merkezi — TÜM videolar (Özcan Aykın)" },
+              { id: "v3_20_2", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1.2, text: "Parabol ertesi gün soru çözümü (Orijinal AYT Mat)" },
+              { id: "v3_bio_duyu_dh_q", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 1, text: "Duyu Organları + Destek ve Hareket soru/test bitirme (Paraf)" }
             ]
           },
           {
-            date: '07.01 Per', meta: 'Okul · 17:00 sonrası · 3s', kind: '', tag: '',
+            date: "07.01 Per", meta: "Okul · 17:00 sonrası · 4,4s", kind: "", tag: "",
             tasks: [
-              { id: 'v3_8_3', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 2, spd: '1.25x', full: true, text: 'Basit Makineler — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_23_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1, spd: '1.5x', full: true, text: 'Eşitsizlikler ve Sistemleri — TÜM konu anlatımı (Eyüp B)' }
+              { id: "v3_8_2", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 1, text: "Kütle / Ağırlık Merkezi ertesi gün soru (345)" },
+              { id: "v3_9_3", subj: "AYT KİM", cls: "s-kim", type: "ayt", hrs: 2.7, spd: "1.5x", full: true, text: "Kimyasal Tepkimelerde Denge — TÜM videolar (Ferrum)" },
+              { id: "v3_bio_end_q", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 0.7, text: "Endokrin Sistem kalan testler ve hormon tekrarı (Paraf)" }
             ]
           },
           {
-            date: '08.01 Cum', meta: 'Okul · 17:00 sonrası · 2,8s', kind: '', tag: '',
+            date: "08.01 Cum", meta: "Okul · 17:00 sonrası · 4,6s", kind: "", tag: "",
             tasks: [
-              { id: 'v3_9_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'Basit Makineler ertesi gün soru (345)' },
-              { id: 'v3_22_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1, text: 'Eşitsizlikler ertesi gün soru çözümü (Orijinal AYT Mat)' },
-              { id: 'v3_6_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.8, text: 'Nokta ve Doğrunun Analitiği kalan %20 bitiriş (Apotemi Analitik)' }
+              { id: "v3_12_2", subj: "AYT KİM", cls: "s-kim", type: "ayt", hrs: 2, text: "Kimyasal Tepkimelerde Denge soru çözümü (345)" },
+              { id: "v3_6_3", subj: "GEO", cls: "s-geo", type: "tyt", hrs: 0.8, text: "Nokta ve Doğrunun Analitiği kalan %20 bitiriş (Apotemi Analitik)" },
+              { id: "v3_8_1", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1.8, text: "Türev — okul paraleli, geldiğin yere kadar soru (Apotemi LTİ)" }
             ]
           },
           {
-            date: '09.01 Cmt', meta: 'Boş gün · 10s', kind: 'camp', tag: 'Hafta sonu kampı 1/2',
+            date: "09.01 Cmt", meta: "Boş gün · 10s", kind: "camp", tag: "Hafta sonu kampı 1/2",
             tasks: [
-              { id: 'v3_11_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.7, spd: '1.25x', full: true, text: 'Elektrik Alan ve Potansiyel — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_15_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 3.1, spd: '1.5x', full: true, text: 'Asit-Baz Dengesi — TÜM videolar (Ferrum)' },
-              { id: 'v3_15_4', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 2, full: true, text: 'Dolaşım ve Bağışıklık — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_13_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, text: 'Türev — okul paraleli, geldiğin yere kadar tekrar (Apotemi LTİ)' }
+              { id: "v3_11_1", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 3.7, spd: "1.25x", full: true, text: "Elektrik Alan ve Potansiyel — TÜM videolar (Özcan Aykın)" },
+              { id: "v3_15_2", subj: "AYT KİM", cls: "s-kim", type: "ayt", hrs: 3.1, spd: "1.5x", full: true, text: "Asit-Baz Dengesi — TÜM videolar (Ferrum)" },
+              { id: "v3_15_4", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 2, full: true, text: "Dolaşım ve Bağışıklık — TÜM konu (Paraf Sistemler)" },
+              { id: "v3_13_1", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1.2, text: "Türev — okul paraleli, geldiğin yere kadar tekrar (Apotemi LTİ)" }
             ]
           },
           {
-            date: '10.01 Paz', meta: 'Boş gün · 10s', kind: 'camp', tag: 'Toplu analiz 2/3 · Kamp 2/2',
+            date: "10.01 Paz", meta: "Boş gün · 10s", kind: "camp", tag: "Toplu analiz 2/3 · Kamp 2/2",
             tasks: [
-              { id: 'v3_16_1', subj: 'ANALİZ', cls: 's-anl', type: 'anl', hrs: 1.5, text: 'Biriken 9–12. denemelerin toplu analizi (4 adet · 100+ TYT · 4 kaldı)' },
-              { id: 'v3_12_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'Elektrik Alan ve Potansiyel ertesi gün soru (345)' },
-              { id: 'v3_14_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 2.3, spd: '1.25x', full: true, text: 'Paralel Levhalar ve Sığa — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_16_3', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2, text: 'Asit-Baz Dengesi ertesi gün soru (345)' },
-              { id: 'v3_eyup_fonk', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.7, spd: '1.5x', full: true, text: 'Fonksiyon Uygulamaları (zor kısım: öteleme, simetri, ÖSYM) — Eyüp B' },
-              { id: 'v3_prob_2', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 1, text: 'BS Türkçe (1 tam branş denemesi) + analiz' }
+              { id: "v3_16_1", subj: "ANALİZ", cls: "s-anl", type: "anl", hrs: 1.5, text: "Biriken 9–12. denemelerin toplu analizi (4 adet · 100+ TYT · 4 kaldı)" },
+              { id: "v3_12_1", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 1.5, text: "Elektrik Alan ve Potansiyel ertesi gün soru (345)" },
+              { id: "v3_16_3", subj: "AYT KİM", cls: "s-kim", type: "ayt", hrs: 2, text: "Asit-Baz Dengesi ertesi gün soru (345)" },
+              { id: "v3_eyup_fonk", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1.7, spd: "1.5x", full: true, text: "Fonksiyon Uygulamaları (zor kısım: öteleme, simetri, ÖSYM) — Eyüp B" },
+              { id: "v3_14_1", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 2.3, spd: "1.25x", full: true, text: "Paralel Levhalar ve Sığa — TÜM videolar (Özcan Aykın)" },
+              { id: "v3_prob_2", subj: "TYT", cls: "s-tyt", type: "tyt", hrs: 1, text: "BS Türkçe (1 tam branş denemesi) + analiz" }
             ]
           }
         ]
       },
       {
-        title: '3. Hafta · 11 Ocak – 17 Ocak',
-        note: '',
-        hoursLabel: '27,7 saat',
+        title: "3. Hafta · 11 Ocak – 17 Ocak",
+        note: "",
+        hoursLabel: "30,7 saat",
         days: [
           {
-            date: '11.01 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif gün',
+            date: "11.01 Pzt", meta: "Okul + Dershane · 21:00 sonrası · 1s", kind: "light", tag: "Hafif gün",
             tasks: [
-              { id: 'v3_15_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'Paralel Levhalar ve Sığa ertesi gün hafif soru (345)' }
+              { id: "v3_15_1", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 1, text: "Paralel Levhalar ve Sığa ertesi gün hafif soru (345)" }
             ]
           },
           {
-            date: '12.01 Sal', meta: 'Okul · 17:00 sonrası · 4,2s', kind: '', tag: '',
+            date: "12.01 Sal", meta: "Okul · 17:00 sonrası · 4,2s", kind: "", tag: "",
             tasks: [
-              { id: 'v3_18_1', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 2, spd: '1.5x', full: true, text: 'Çözünürlük Dengesi (KÇÇ) — TÜM videolar (Ferrum)' },
-              { id: 'v3_25_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, text: 'Fonksiyon Uygulamaları (zor kısım) ertesi gün soru (Orijinal AYT Mat)' },
-              { id: 'v3_bio_dol_q', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1, text: 'Dolaşım ve Bağışıklık kalan testler + yanlış analizi (Paraf)' }
+              { id: "v3_18_1", subj: "AYT KİM", cls: "s-kim", type: "ayt", hrs: 2, spd: "1.5x", full: true, text: "Çözünürlük Dengesi (KÇÇ) — TÜM videolar (Ferrum)" },
+              { id: "v3_25_2", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1.2, text: "Fonksiyon Uygulamaları (zor kısım) ertesi gün soru (Orijinal AYT Mat)" },
+              { id: "v3_bio_dol_q", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 1, text: "Dolaşım ve Bağışıklık kalan testler + yanlış analizi (Paraf)" }
             ]
           },
           {
-            date: '13.01 Çar', meta: 'Okul · 17:00 sonrası · 3,5s', kind: '', tag: '',
+            date: "13.01 Çar", meta: "Okul · 17:00 sonrası · 4,5s", kind: "", tag: "",
             tasks: [
-              { id: 'v3_19_1', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Çözünürlük Dengesi (KÇÇ) ertesi gün soru (345)' },
-              { id: 'v3_13_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'Analitik Geometri — okul paraleli, geldiğin yere kadar (Apotemi Analitik)' },
-              { id: 'v3_bio_sind_konu', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1, text: 'Sindirim Sistemi konu çalışması (Paraf Sistemler)' }
+              { id: "v3_19_1", subj: "AYT KİM", cls: "s-kim", type: "ayt", hrs: 1.5, text: "Çözünürlük Dengesi (KÇÇ) ertesi gün soru (345)" },
+              { id: "v3_13_3", subj: "GEO", cls: "s-geo", type: "tyt", hrs: 1, text: "Analitik Geometri — okul paraleli, geldiğin yere kadar (Apotemi Analitik)" },
+              { id: "v3_bio_sind_konu", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 1, text: "Sindirim Sistemi konu çalışması (Paraf Sistemler)" },
+              { id: "v3_23_3", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1, spd: "1.5x", full: true, text: "Eşitsizlikler ve Sistemleri — TÜM konu anlatımı (Eyüp B)" }
             ]
           },
           {
-            date: '14.01 Per', meta: 'Okul · 17:00 sonrası · 3,7s', kind: '', tag: '',
+            date: "14.01 Per", meta: "Okul · 17:00 sonrası · 4,5s", kind: "", tag: "",
             tasks: [
-              { id: 'v3_16_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.7, spd: '1.25x', full: true, text: 'Manyetik Alan ve Kuvvet — TÜM videolar (Özcan Aykın)' }
+              { id: "v3_16_2", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 3.7, spd: "1.25x", full: true, text: "Manyetik Alan ve Kuvvet — TÜM videolar (Özcan Aykın)" },
+              { id: "v3_bio_urin_pre", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 0.8, text: "Üriner (Boşaltım) Sistemi ön hazırlık ve notlar (Paraf)" }
             ]
           },
           {
-            date: '15.01 Cum', meta: 'Okul · 17:00 sonrası · 3,3s', kind: '', tag: '',
+            date: "15.01 Cum", meta: "Okul · 17:00 sonrası · 4,5s", kind: "", tag: "",
             tasks: [
-              { id: 'v3_17_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'Manyetik Alan ve Kuvvet ertesi gün soru (345)' },
-              { id: 'v3_15_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.5, text: 'Türev — okul paraleli, geldiğin yere kadar soru (Apotemi LTİ)' },
-              { id: 'v3_bio_urin_pre', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 0.8, text: 'Üriner (Boşaltım) Sistemi ön hazırlık ve notlar (Paraf)' }
+              { id: "v3_17_1", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 1, text: "Manyetik Alan ve Kuvvet ertesi gün soru (345)" },
+              { id: "v3_15_3", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1.5, text: "Türev — okul paraleli, geldiğin yere kadar soru (Apotemi LTİ)" },
+              { id: "v3_8_3", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 2, spd: "1.25x", full: true, text: "Basit Makineler — TÜM videolar (Özcan Aykın)" }
             ]
           },
           {
-            date: '16.01 Cmt', meta: 'Muhtemel deneme · ~6s', kind: 'exam', tag: 'Muhtemel deneme',
+            date: "16.01 Cmt", meta: "Muhtemel deneme · ~6s", kind: "exam", tag: "Muhtemel deneme",
             tasks: [
-              { id: 'v3_22_1', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 1.5, text: 'Günün denemesi / kısa bakış' },
-              { id: 'v3_20_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 2.3, spd: '1.25x', full: true, text: 'İndüksiyon, AC ve Transformatör — TÜM videolar (Özcan Aykın)' },
-              { id: 'v3_16_4', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Solunum Sistemi — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_22_4', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.7, text: 'TYT Dörtgenler eksik kapatma (345 Geometri)' }
+              { id: "v3_22_1", subj: "TYT", cls: "s-tyt", type: "tyt", hrs: 1.5, text: "Günün denemesi / kısa bakış" },
+              { id: "v3_20_1", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 2.3, spd: "1.25x", full: true, text: "İndüksiyon, AC ve Transformatör — TÜM videolar (Özcan Aykın)" },
+              { id: "v3_16_4", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 1.5, full: true, text: "Solunum Sistemi — TÜM konu (Paraf Sistemler)" },
+              { id: "v3_22_4", subj: "GEO", cls: "s-geo", type: "tyt", hrs: 0.7, text: "TYT Dörtgenler eksik kapatma (345 Geometri)" }
             ]
           },
           {
-            date: '17.01 Paz', meta: 'Muhtemel deneme · ~6s', kind: 'exam', tag: 'Toplu analiz 3/3',
+            date: "17.01 Paz", meta: "Muhtemel deneme · ~6s", kind: "exam", tag: "Toplu analiz 3/3",
             tasks: [
-              { id: 'v3_23_1', subj: 'ANALİZ', cls: 's-anl', type: 'anl', hrs: 1.5, text: 'Biriken 13–16. denemelerin toplu analizi (4 adet · 100+ TYT · 0 kaldı)' },
-              { id: 'v3_21_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'İndüksiyon, AC ve Transf. ertesi gün soru (345)' },
-              { id: 'v3_23_2', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 3.5, spd: '1.25x', full: true, text: 'Düzgün Çembersel Hareket — TÜM videolar (Özcan Aykın)' }
+              { id: "v3_21_1", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 1, text: "İndüksiyon, AC ve Transf. ertesi gün soru (345)" },
+              { id: "v3_23_1", subj: "ANALİZ", cls: "s-anl", type: "anl", hrs: 1.5, text: "Biriken 13–16. denemelerin toplu analizi (4 adet · 100+ TYT · 0 kaldı)" },
+              { id: "v3_23_2", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 3.5, spd: "1.25x", full: true, text: "Düzgün Çembersel Hareket — TÜM videolar (Özcan Aykın)" }
             ]
           }
         ]
       },
       {
-        title: '4. Hafta · 18 Ocak – 22 Ocak',
-        note: 'Karne haftası',
-        hoursLabel: '28,2 saat',
+        title: "4. Hafta · 18 Ocak – 22 Ocak",
+        note: "Karne haftası",
+        hoursLabel: "29,9 saat",
         days: [
           {
-            date: '18.01 Pzt', meta: 'Okul + Dershane · 21:00 sonrası · 1s', kind: 'light', tag: 'Hafif gün',
+            date: "18.01 Pzt", meta: "Okul + Dershane · 21:00 sonrası · 1s", kind: "light", tag: "Hafif gün",
             tasks: [
-              { id: 'v3_24_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1, text: 'Anıl Hoca AYT İlk 10 (1 deneme) + analiz' }
+              { id: "v3_24_1", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1, text: "Anıl Hoca AYT İlk 10 (1 deneme) + analiz" }
             ]
           },
           {
-            date: '19.01 Sal', meta: 'Okul · 17:00 sonrası · 3,7s', kind: '', tag: '',
+            date: "19.01 Sal", meta: "Okul · 17:00 sonrası · 4,6s", kind: "", tag: "",
             tasks: [
-              { id: 'v3_25_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1.5, text: 'Düzgün Çembersel Hareket soru (345)' },
-              { id: 'v3_18_2', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.5, text: 'Türev — geldiğin yere kadar seçme sorular (Orijinal AYT Mat)' },
-              { id: 'v3_bio_sol_q', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 0.7, text: 'Solunum Sistemi kalan testler ve not tekrarı (Paraf)' }
+              { id: "v3_25_1", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 1.5, text: "Düzgün Çembersel Hareket soru (345)" },
+              { id: "v3_18_2", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1.5, text: "Türev — geldiğin yere kadar seçme sorular (Orijinal AYT Mat)" },
+              { id: "v3_9_2", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 1, text: "Basit Makineler ertesi gün soru (345)" },
+              { id: "v3_prob_3", subj: "TYT", cls: "s-tyt", type: "tyt", hrs: 0.6, text: "Orijinal Problemler (1 tam deneme) + analiz" }
             ]
           },
           {
-            date: '20.01 Çar', meta: 'Okul · 17:00 sonrası · 3,5s', kind: '', tag: '',
+            date: "20.01 Çar", meta: "Okul · 17:00 sonrası · 4,5s", kind: "", tag: "",
             tasks: [
-              { id: 'v3_26_1', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 2, text: 'Tüm Sistemler işaretli sorular + Üreme ön tekrar (Paraf)' },
-              { id: 'v3_26_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Kimya ve Elektrik tekrar (345)' }
+              { id: "v3_26_1", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 2, text: "Tüm Sistemler işaretli sorular + Üreme ön tekrar (Paraf)" },
+              { id: "v3_26_2", subj: "AYT KİM", cls: "s-kim", type: "ayt", hrs: 1.5, text: "Kimya ve Elektrik tekrar (345)" },
+              { id: "v3_22_2", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1, text: "Eşitsizlikler ertesi gün soru çözümü (Orijinal AYT Mat)" }
             ]
           },
           {
-            date: '21.01 Per', meta: 'Okul yok (e-Okul kapalı) · 10s', kind: 'camp', tag: 'Boş gün',
+            date: "21.01 Per", meta: "Okul yok (e-Okul kapalı) · 9,8s", kind: "camp", tag: "Boş gün",
             tasks: [
-              { id: 'v3_27_1', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1.2, text: 'Logaritma & Diziler tekrar — 2 test (Orijinal Log-Dizi Fasikülü)' },
-              { id: 'v3_18_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.8, text: 'Diziler tekrar — 1–2 test (Orijinal Log-Dizi Fasikülü)' },
-              { id: 'v3_27_4', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.8, text: 'Trigonometri 1–2 işaretli sorular (Apotemi Fasikülü)' },
-              { id: 'v3_26_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'Analitik Geometri — okul paraleli, geldiğin yere kadar (Apotemi Analitik)' },
-              { id: 'v3_19_3', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 1, text: 'TYT Üçgenler ve Dörtgenler karma eksik kapatma (345 Geometri)' },
-              { id: 'v3_geo_ucgen_dortgen', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.8, text: 'TYT Üçgenler & Dörtgenler işaretli sorular (345 Geometri)' },
-              { id: 'v3_11_2', subj: 'GEO', cls: 's-geo', type: 'tyt', hrs: 0.3, text: 'Kısa TYT Üçgenler ısınma (345 Geometri)' },
-              { id: 'v3_19_2', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Üriner (Boşaltım) Sistemi — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_27_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1, text: '11. Sınıf Kimya işaretli yanlışlara dönüş' },
-              { id: 'v3_27_3', subj: 'TYT FİZ', cls: 's-fiz', type: 'tyt', hrs: 1, text: 'Özcan Aykın TYT Fizik (2 branş)' },
-              { id: 'v3_prob_3', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 0.6, text: 'Orijinal Problemler (1 tam deneme) + analiz' }
+              { id: "v3_27_1", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1.2, text: "Logaritma & Diziler tekrar — 2 test (Orijinal Log-Dizi Fasikülü)" },
+              { id: "v3_26_3", subj: "GEO", cls: "s-geo", type: "tyt", hrs: 1, text: "Analitik Geometri — okul paraleli, geldiğin yere kadar (Apotemi Analitik)" },
+              { id: "v3_19_2", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 1.5, full: true, text: "Üriner (Boşaltım) Sistemi — TÜM konu (Paraf Sistemler)" },
+              { id: "v3_18_3", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 0.8, text: "Diziler tekrar — 1–2 test (Orijinal Log-Dizi Fasikülü)" },
+              { id: "v3_19_3", subj: "GEO", cls: "s-geo", type: "tyt", hrs: 1, text: "TYT Üçgenler ve Dörtgenler karma eksik kapatma (345 Geometri)" },
+              { id: "v3_27_2", subj: "AYT KİM", cls: "s-kim", type: "ayt", hrs: 1, text: "11. Sınıf Kimya işaretli yanlışlara dönüş" },
+              { id: "v3_27_4", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 0.8, text: "Trigonometri 1–2 işaretli sorular (Apotemi Fasikülü)" },
+              { id: "v3_geo_ucgen_dortgen", subj: "GEO", cls: "s-geo", type: "tyt", hrs: 0.8, text: "TYT Üçgenler & Dörtgenler işaretli sorular (345 Geometri)" },
+              { id: "v3_27_3", subj: "TYT FİZ", cls: "s-fiz", type: "tyt", hrs: 1, text: "Özcan Aykın TYT Fizik (2 branş)" },
+              { id: "v3_bio_sol_q", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 0.7, text: "Solunum Sistemi kalan testler ve not tekrarı (Paraf)" }
             ]
           },
           {
-            date: '22.01 Cum', meta: 'Okul yok (Karne günü) · 10s', kind: 'camp', tag: 'Karne günü',
+            date: "22.01 Cum", meta: "Okul yok (Karne günü) · 10s", kind: "camp", tag: "Karne günü",
             tasks: [
-              { id: 'v3_28_1', subj: 'AYT FİZ', cls: 's-fiz', type: 'ayt', hrs: 1, text: 'İlk AYT Fizik Branş Denemesi (Özcan Aykın)' },
-              { id: 'v3_28_2', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1, text: 'Canlılarda Enerji Dönüşümleri okul tekrarı' },
-              { id: 'v3_28_3', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 1, text: 'Barış PKOB (1 branş)' },
-              { id: 'v3_13_2', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1, full: true, text: 'Sindirim Sistemi testler ve bitiriş (Paraf Sistemler)' },
-              { id: 'v3_21_2', subj: 'AYT BİYO', cls: 's-bio', type: 'ayt', hrs: 1.5, full: true, text: 'Üreme & Embriyonik Gelişim — TÜM konu (Paraf Sistemler)' },
-              { id: 'v3_14_2', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Organik okul tekrarı (BS + 345)' },
-              { id: 'v3_21_3', subj: 'AYT KİM', cls: 's-kim', type: 'ayt', hrs: 1.5, text: 'Organik Kimya genel tarama (Bilgi Sarmal)' },
-              { id: 'v3_turev_final', subj: 'AYT MAT', cls: 's-mat', type: 'ayt', hrs: 0.5, text: 'Türev — işaretli sorular ve genel kontrol (Apotemi LTİ)' },
-              { id: 'v3_28_4', subj: 'TYT', cls: 's-tyt', type: 'tyt', hrs: 1, text: '15 tatil kamp kontrolü (Dönme→BHH→Modern Fizik + 15 tatil AYT Mat planı + Bitki)' }
+              { id: "v3_28_1", subj: "AYT FİZ", cls: "s-fiz", type: "ayt", hrs: 1, text: "İlk AYT Fizik Branş Denemesi (Özcan Aykın)" },
+              { id: "v3_28_2", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 1, text: "Canlılarda Enerji Dönüşümleri okul tekrarı" },
+              { id: "v3_14_2", subj: "AYT KİM", cls: "s-kim", type: "ayt", hrs: 1.5, text: "Organik okul tekrarı (BS + 345)" },
+              { id: "v3_28_3", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 1, text: "Barış PKOB (1 branş)" },
+              { id: "v3_13_2", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 1, full: true, text: "Sindirim Sistemi testler ve bitiriş (Paraf Sistemler)" },
+              { id: "v3_21_3", subj: "AYT KİM", cls: "s-kim", type: "ayt", hrs: 1.5, text: "Organik Kimya genel tarama (Bilgi Sarmal)" },
+              { id: "v3_turev_final", subj: "AYT MAT", cls: "s-mat", type: "ayt", hrs: 0.5, text: "Türev — işaretli sorular ve genel kontrol (Apotemi LTİ)" },
+              { id: "v3_21_2", subj: "AYT BİYO", cls: "s-bio", type: "ayt", hrs: 1.5, full: true, text: "Üreme & Embriyonik Gelişim — TÜM konu (Paraf Sistemler)" },
+              { id: "v3_28_4", subj: "TYT", cls: "s-tyt", type: "tyt", hrs: 1, text: "15 tatil kamp kontrolü (Dönme→BHH→Modern Fizik + 15 tatil AYT Mat planı + Bitki)" }
             ]
           }
         ]
@@ -4902,6 +5085,7 @@ end $$;</pre>
       gameState.focusSessions = 0;
       gameState.focusMinutes = 0;
       gameState.freeFocusCount = 0;
+      gameState.freeFocusMinutes = 0;
       gameState.dayClearAwarded = [];
       gameState.unlockedBadges = {};
       gameState.claimLog = [];
@@ -4943,12 +5127,12 @@ end $$;</pre>
       let gameChanged = false;
       if (nextDone && !wasDone) {
         gameChanged = true;
-        const mult = bumpComboOnComplete();
+        const mult = 1;
         const baseXp = Math.round((taskObj ? taskObj.hrs : 1) * 100);
         const baseCoins = Math.round((taskObj ? taskObj.hrs : 1) * 50);
-        const comboExtraXp = Math.round(baseXp * (mult - 1));
-        const comboExtraCoins = Math.round(baseCoins * (mult - 1));
-        gameState.comboAwarded[id] = { xp: comboExtraXp, coins: comboExtraCoins };
+        const comboExtraXp = 0;
+        const comboExtraCoins = 0;
+        delete gameState.comboAwarded[id];
 
         const nowHour = new Date().getHours();
         if (nowHour >= 21 || nowHour < 4) {
@@ -4972,8 +5156,8 @@ end $$;</pre>
           delete gameState.eventAwarded[id];
         }
 
-        const totalXpGain = baseXp + comboExtraXp + (focusBonusHit ? Math.round(baseXp * 0.5) : 0) + evExtraXp;
-        const totalCoinGain = baseCoins + comboExtraCoins + (focusBonusHit ? Math.round(baseCoins * 0.5) : 0) + evExtraCoins;
+        const totalXpGain = baseXp + comboExtraXp + (focusBonusHit ? Math.round(baseXp * 0.2) : 0) + evExtraXp;
+        const totalCoinGain = baseCoins + comboExtraCoins + (focusBonusHit ? Math.round(baseCoins * 0.2) : 0) + evExtraCoins;
 
         if (!opts.silentFx) {
           playCheckSound(mult);
@@ -4986,6 +5170,9 @@ end $$;</pre>
         }
         if (gameState.eventAwarded && gameState.eventAwarded[id]) {
           delete gameState.eventAwarded[id];
+        }
+        if (Array.isArray(gameState.focusBonusIds) && gameState.focusBonusIds.includes(id)) {
+          gameState.focusBonusIds = gameState.focusBonusIds.filter(tid => tid !== id);
         }
         if (Array.isArray(gameState.nightTaskIds)) {
           gameState.nightTaskIds = gameState.nightTaskIds.filter(tid => tid !== id);
@@ -5062,13 +5249,13 @@ end $$;</pre>
     }
 
     function computeDaysRemaining() {
-      const start = new Date(2026, 11, 28);
+      const start = new Date(2026, 11, 31);
       const end = new Date(2027, 0, 22);
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const msDay = 86400000;
       if (today < start) {
-        return { days: 26, label: '28 Ara başlangıç' };
+        return { days: 23, label: '31 Ara başlangıç' };
       }
       if (today > end) {
         return { days: 0, label: 'program tamamlandı' };
@@ -5270,8 +5457,8 @@ end $$;</pre>
                 </div>`;
             }
 
-            const hasFocusBonus = gameState.focusBonusIds.includes(t.id);
-            if (hasFocusBonus) metaParts.push(`<span style="color:var(--gold)">+%50 odak</span>`);
+            const hasFocusBonus = isDone && gameState.focusBonusIds.includes(t.id);
+            if (hasFocusBonus) metaParts.push(`<span style="color:var(--gold)">+%20 odak</span>`);
             return `
               <div class="task-item ${isEditing ? 'editing' : ''}">
                 <div class="task-row">
@@ -5285,7 +5472,7 @@ end $$;</pre>
                     <span class="task-hrs">${formatHours(t.hrs)}s</span>
                   </label>
                   <div class="task-actions">
-                    <button type="button" class="task-focus-btn ${hasFocusBonus ? 'has-bonus' : ''}" title="Odak sayacını başlat (+%50 bonus)" aria-label="Odak sayacını başlat" onclick="openFocusModal('${t.id}', event)">${playSvg}</button>
+                    <button type="button" class="task-focus-btn ${hasFocusBonus ? 'has-bonus' : ''}" title="Odak sayacını başlat (+%20 bonus)" aria-label="Odak sayacını başlat" onclick="openFocusModal('${t.id}', event)">${playSvg}</button>
                     <button type="button" class="task-edit-btn" title="Taşı veya düzenle" aria-label="Görevi taşı veya düzenle" onclick="openTaskEditor('${t.id}', event)">${editSvg}</button>
                   </div>
                 </div>
@@ -5587,12 +5774,12 @@ end $$;</pre>
     // ──────────────────────────────────────────────────────────────────
     // GAMIFICATION & DOPAMINE ENGINE
     // ──────────────────────────────────────────────────────────────────
-    const REWARDS_VERSION = 5;
+    const REWARDS_VERSION = 7;
     const DEFAULT_REWARDS = [
-      { id: 'rw_music', title: '15 dk müzik / edit molası', cost: 90, note: 'Kulaklık tak, kafa sıfırla', createdAt: 1 },
-      { id: 'rw_game', title: '30 dk oyun veya YouTube', cost: 220, note: 'Adet artırınca 1 sa, 1.5 sa olur · toplu alımda indirimli', createdAt: 2 },
-      { id: 'rw_anime', title: 'Anime bölümü', cost: 350, note: 'Adet seçerek 2–5 bölüm birden indirimli aç · ~1 dolu kamp günü ≈ 2 bölüm', createdAt: 3 },
-      { id: 'rw_film', title: 'Film', cost: 1200, note: 'Hafta sonu kampını %100 kapatınca hakkın', createdAt: 4 }
+      { id: 'rw_music', title: '15 dk müzik / edit molası', cost: 120, note: 'Kulaklık tak, kafa sıfırla · ~2 sa ders', createdAt: 1 },
+      { id: 'rw_game', title: '30 dk oyun veya YouTube', cost: 300, note: 'Adet artırınca 1 sa, 1.5 sa olur · ~1 okul günü', createdAt: 2 },
+      { id: 'rw_anime', title: 'Anime bölümü', cost: 500, note: '~10 sa ders (kamp gününde rahat 1 bölüm)', createdAt: 3 },
+      { id: 'rw_film', title: 'Film', cost: 2500, note: 'Hafta sonu kampı / 1 hafta tam disiplin ≈ 1 film', createdAt: 4 }
     ];
 
     const RANK_LEVELS = [
@@ -5618,7 +5805,7 @@ end $$;</pre>
 
     // ── Automatic Date-Driven Seasonal Events ──
     const FINALE_BONUS_XP = 2500;
-    const FINALE_BONUS_COINS = 1250;
+    const FINALE_BONUS_COINS = 400;
     const MAX_COMBINED_DISCOUNT_PCT = 35;
 
     function isDayFull(ctx, iso) {
@@ -5634,23 +5821,23 @@ end $$;</pre>
         windowLabel: '31 Ara – 03 Oca',
         start: '2026-12-31',
         end: '2027-01-03',
-        mult: 1.25,
-        multLabel: '+%25 XP & puan',
+        mult: 1.15,
+        multLabel: '+%15 XP & puan',
         ambient: 'snow',
         discountPct: 10,
         discountRule: 'all',
         discountLabel: 'Tüm mağazada ekstra -%10',
         quests: [
           {
-            id: 'ny_q1', title: 'Yılbaşı akşamı İtme ve Momentum kapat', xp: 150, coins: 75,
+            id: 'ny_q1', title: 'Yılbaşı kampında İtme ve Momentum kapat', xp: 150, coins: 30,
             eval: () => { const ids = ['v3_1_1']; return { cur: ids.filter(i => checks[i]).length, max: ids.length }; }
           },
           {
-            id: 'ny_q2', title: 'Kampın 1 gününü %100 bitir', xp: 200, coins: 100,
+            id: 'ny_q2', title: 'Kampın 1 gününü %100 bitir', xp: 200, coins: 40,
             eval: (ctx) => ({ cur: ['2027-01-01', '2027-01-02', '2027-01-03'].some(iso => isDayFull(ctx, iso)) ? 1 : 0, max: 1 })
           },
           {
-            id: 'ny_q3', title: "8'li toplu deneme analizini kapat", xp: 180, coins: 90,
+            id: 'ny_q3', title: "8'li toplu deneme analizini kapat", xp: 180, coins: 35,
             eval: () => ({ cur: checks['v3_9_1'] ? 1 : 0, max: 1 })
           }
         ]
@@ -5670,15 +5857,15 @@ end $$;</pre>
         discountLabel: '2+ adet alımda ekstra -%10',
         quests: [
           {
-            id: 'c2_q1', title: 'Elektrik Alan & Asit-Baz bitir', xp: 180, coins: 90,
+            id: 'c2_q1', title: 'Elektrik Alan & Asit-Baz bitir', xp: 180, coins: 35,
             eval: () => { const ids = ['v3_11_1', 'v3_15_2']; return { cur: ids.filter(i => checks[i]).length, max: ids.length }; }
           },
           {
-            id: 'c2_q2', title: '2/3 toplu analizi kapat', xp: 160, coins: 80,
+            id: 'c2_q2', title: '2/3 toplu analizi kapat', xp: 160, coins: 30,
             eval: () => ({ cur: checks['v3_16_1'] ? 1 : 0, max: 1 })
           },
           {
-            id: 'c2_q3', title: 'Paralel Levhalar & Asit-Baz 345', xp: 160, coins: 80,
+            id: 'c2_q3', title: 'Paralel Levhalar & Asit-Baz 345', xp: 160, coins: 30,
             eval: () => { const ids = ['v3_14_1', 'v3_16_3']; return { cur: ids.filter(i => checks[i]).length, max: ids.length }; }
           }
         ]
@@ -5699,15 +5886,15 @@ end $$;</pre>
         discountLabel: 'Film ve Anime’de ekstra -%10',
         quests: [
           {
-            id: 'ex_q1', title: 'Günün denemesini tamamla', xp: 140, coins: 70,
+            id: 'ex_q1', title: 'Günün denemesini tamamla', xp: 140, coins: 30,
             eval: () => ({ cur: checks['v3_22_1'] ? 1 : 0, max: 1 })
           },
           {
-            id: 'ex_q2', title: '13–16. analizleri bitir (0 kaldı!)', xp: 200, coins: 100,
+            id: 'ex_q2', title: '13–16. analizleri bitir (0 kaldı!)', xp: 200, coins: 40,
             eval: () => ({ cur: checks['v3_23_1'] ? 1 : 0, max: 1 })
           },
           {
-            id: 'ex_q3', title: 'İndüksiyon + Çembersel bitir', xp: 180, coins: 90,
+            id: 'ex_q3', title: 'İndüksiyon + Çembersel bitir', xp: 180, coins: 35,
             eval: () => { const ids = ['v3_20_1', 'v3_23_2']; return { cur: ids.filter(i => checks[i]).length, max: ids.length }; }
           }
         ]
@@ -5719,19 +5906,19 @@ end $$;</pre>
         windowLabel: '22 Oca',
         start: '2027-01-22',
         end: '2027-01-22',
-        mult: 1.5,
-        multLabel: '+%50 Final XP & puan',
+        mult: 1.25,
+        multLabel: '+%25 Final XP & puan',
         ambient: 'horizon',
         discountPct: 15,
         discountRule: 'all',
         discountLabel: 'Tüm mağazada ekstra -%15',
         quests: [
           {
-            id: 'kr_q1', title: 'Karne günü 4 bloğu kapat', xp: 220, coins: 110,
+            id: 'kr_q1', title: 'Karne günü 4 bloğu kapat', xp: 220, coins: 45,
             eval: () => { const ids = ['v3_28_1', 'v3_28_2', 'v3_28_3', 'v3_28_4']; return { cur: ids.filter(i => checks[i]).length, max: ids.length }; }
           },
           {
-            id: 'kr_q2', title: 'Son günü %100 tamamla', xp: 260, coins: 130,
+            id: 'kr_q2', title: 'Son günü %100 tamamla', xp: 260, coins: 50,
             eval: (ctx) => ({ cur: isDayFull(ctx, '2027-01-22') ? 1 : 0, max: 1 })
           }
         ]
@@ -5776,88 +5963,88 @@ end $$;</pre>
 
     const BADGE_DEFS = [
       {
-        id: 'first_spark', title: 'İlk Kıvılcım', desc: 'İlk görevini tamamla.', bonusXp: 80, bonusCoins: 40, icon: 'spark',
+        id: 'first_spark', title: 'İlk Kıvılcım', desc: 'İlk görevini tamamla.', bonusXp: 80, bonusCoins: 15, icon: 'spark',
         eval: (ctx) => ({ cur: ctx.doneCnt > 0 ? 1 : 0, max: 1 })
       },
       {
-        id: 'blocks_5', title: 'Isınma Turu', desc: 'Toplam 5 çalışma bloğunu kapat.', bonusXp: 100, bonusCoins: 50, icon: 'target',
+        id: 'blocks_5', title: 'Isınma Turu', desc: 'Toplam 5 çalışma bloğunu kapat.', bonusXp: 100, bonusCoins: 15, icon: 'target',
         eval: (ctx) => ({ cur: Math.min(5, ctx.doneCnt), max: 5 })
       },
       {
-        id: 'blocks_20', title: 'Ritim Tuttu', desc: 'Toplam 20 çalışma bloğunu kapat.', bonusXp: 200, bonusCoins: 100, icon: 'flame',
+        id: 'blocks_20', title: 'Ritim Tuttu', desc: 'Toplam 20 çalışma bloğunu kapat.', bonusXp: 200, bonusCoins: 35, icon: 'flame',
         eval: (ctx) => ({ cur: Math.min(20, ctx.doneCnt), max: 20 })
       },
       {
-        id: 'blocks_50', title: 'Yarı Yolu Aştın', desc: 'Toplam 50 çalışma bloğunu tamamla.', bonusXp: 350, bonusCoins: 175, icon: 'award',
+        id: 'blocks_50', title: 'Yarı Yolu Aştın', desc: 'Toplam 50 çalışma bloğunu tamamla.', bonusXp: 350, bonusCoins: 60, icon: 'award',
         eval: (ctx) => ({ cur: Math.min(50, ctx.doneCnt), max: 50 })
       },
       {
-        id: 'hours_10', title: '10 Saat Barajı', desc: 'İlk 10 saatlik çalışmayı bitir.', bonusXp: 120, bonusCoins: 60, icon: 'clock',
+        id: 'hours_10', title: '10 Saat Barajı', desc: 'İlk 10 saatlik çalışmayı bitir.', bonusXp: 120, bonusCoins: 20, icon: 'clock',
         eval: (ctx) => ({ cur: Math.min(10, Math.floor(ctx.doneHrs)), max: 10 })
       },
       {
-        id: 'hours_50', title: '50 Saat Barajı', desc: '50 saatlik sağlam çalışma biriktir.', bonusXp: 300, bonusCoins: 150, icon: 'clock',
+        id: 'hours_50', title: '50 Saat Barajı', desc: '50 saatlik sağlam çalışma biriktir.', bonusXp: 300, bonusCoins: 50, icon: 'clock',
         eval: (ctx) => ({ cur: Math.min(50, Math.floor(ctx.doneHrs)), max: 50 })
       },
       {
-        id: 'hours_100', title: '100 Saat Kulübü', desc: '100 saati devirip zirveye yaklaş.', bonusXp: 500, bonusCoins: 250, icon: 'trophy',
+        id: 'hours_100', title: '100 Saat Kulübü', desc: '100 saati devirip zirveye yaklaş.', bonusXp: 500, bonusCoins: 85, icon: 'trophy',
         eval: (ctx) => ({ cur: Math.min(100, Math.floor(ctx.doneHrs)), max: 100 })
       },
       {
-        id: 'limit_open', title: 'Limit Açılışı', desc: 'İlk günlerin Limit bloklarını bitir.', bonusXp: 120, bonusCoins: 60, icon: 'target',
+        id: 'limit_open', title: 'Limit Açılışı', desc: 'İlk günlerin Limit bloklarını bitir.', bonusXp: 120, bonusCoins: 20, icon: 'target',
         eval: () => {
           const ids = ['v3_4_2', 'v3_5_2'];
           return { cur: ids.filter(id => checks[id]).length, max: ids.length };
         }
       },
       {
-        id: 'energy_master', title: 'İş ve Enerji Fatihi', desc: 'İş ve Enerji video + 345 bloklarını kapat.', bonusXp: 160, bonusCoins: 80, icon: 'bolt',
+        id: 'energy_master', title: 'İş ve Enerji Fatihi', desc: 'İş ve Enerji video + 345 bloklarını kapat.', bonusXp: 160, bonusCoins: 25, icon: 'bolt',
         eval: () => {
           const ids = ['v3_ie_1', 'v3_ie_2'];
           return { cur: ids.filter(id => checks[id]).length, max: ids.length };
         }
       },
       {
-        id: 'momentum_hero', title: 'Momentum Kırıcı', desc: 'İtme ve Momentum video + 345 bitir.', bonusXp: 160, bonusCoins: 80, icon: 'bolt',
+        id: 'momentum_hero', title: 'Momentum Kırıcı', desc: 'İtme ve Momentum video + 345 bitir.', bonusXp: 160, bonusCoins: 25, icon: 'bolt',
         eval: () => {
           const ids = ['v3_1_1', 'v3_2_2'];
           return { cur: ids.filter(id => checks[id]).length, max: ids.length };
         }
       },
       {
-        id: 'turev_crush', title: 'Türev Canavarı', desc: 'Tüm Türev bloklarını tamamla.', bonusXp: 300, bonusCoins: 150, icon: 'target',
+        id: 'turev_crush', title: 'Türev Canavarı', desc: 'Tüm Türev bloklarını tamamla.', bonusXp: 300, bonusCoins: 50, icon: 'target',
         eval: () => ({ cur: TUREV_IDS.filter(id => checks[id]).length, max: TUREV_IDS.length })
       },
       {
-        id: 'integral_start', title: 'AYT Mat 11 Ustası', desc: 'Eyüp B 11. sınıf konu ve Orijinal soru bloklarını bitir.', bonusXp: 300, bonusCoins: 150, icon: 'layers',
+        id: 'integral_start', title: 'AYT Mat 11 Ustası', desc: 'Eyüp B 11. sınıf konu ve Orijinal soru bloklarını bitir.', bonusXp: 300, bonusCoins: 50, icon: 'layers',
         eval: () => ({ cur: INTEGRAL_IDS.filter(id => checks[id]).length, max: INTEGRAL_IDS.length })
       },
       {
-        id: 'bio_systems', title: 'Sistemler Ustası', desc: 'Paraf tüm sistem konularını bitir.', bonusXp: 350, bonusCoins: 175, icon: 'award',
+        id: 'bio_systems', title: 'Sistemler Ustası', desc: 'Paraf tüm sistem konularını bitir.', bonusXp: 350, bonusCoins: 60, icon: 'award',
         eval: () => ({ cur: BIO_SYS_IDS.filter(id => checks[id]).length, max: BIO_SYS_IDS.length })
       },
       {
-        id: 'geo_hunter', title: 'Geo Avcısı', desc: 'Geo eksik kapatma ve analitik bloklarını kapat.', bonusXp: 250, bonusCoins: 125, icon: 'target',
+        id: 'geo_hunter', title: 'Geo Avcısı', desc: 'Geo eksik kapatma ve analitik bloklarını kapat.', bonusXp: 250, bonusCoins: 40, icon: 'target',
         eval: () => ({ cur: GEO_IDS.filter(id => checks[id]).length, max: GEO_IDS.length })
       },
       {
-        id: 'focus_start', title: 'Odak Çırağı', desc: 'İlk odak sayacı oturumunu tamamla.', bonusXp: 120, bonusCoins: 60, icon: 'clock',
+        id: 'focus_start', title: 'Odak Çırağı', desc: 'İlk odak sayacı oturumunu tamamla.', bonusXp: 120, bonusCoins: 20, icon: 'clock',
         eval: () => ({ cur: Math.min(1, gameState.focusSessions || 0), max: 1 })
       },
       {
-        id: 'focus_120', title: 'Derin Odak (120 dk)', desc: 'Odak sayacıyla toplam 120 dk çalış.', bonusXp: 260, bonusCoins: 130, icon: 'clock',
+        id: 'focus_120', title: 'Derin Odak (120 dk)', desc: 'Odak sayacıyla toplam 120 dk çalış.', bonusXp: 260, bonusCoins: 45, icon: 'clock',
         eval: () => ({ cur: Math.min(120, gameState.focusMinutes || 0), max: 120 })
       },
       {
-        id: 'combo_king', title: 'Kombo Ustası', desc: 'x2.0 kombo çarpanına ulaş.', bonusXp: 180, bonusCoins: 90, icon: 'flame',
-        eval: () => ({ cur: (gameState.comboPeak || 1) >= 2.0 ? 1 : 0, max: 1 })
+        id: 'focus_sessions_10', title: 'Odak Ustası', desc: 'Toplam 10 odak oturumu tamamla.', bonusXp: 180, bonusCoins: 30, icon: 'flame',
+        eval: () => ({ cur: Math.min(10, gameState.focusSessions || 0), max: 10 })
       },
       {
-        id: 'night_owl', title: 'Gece Kuşu', desc: '21:00 sonrası bir görevi tamamla.', bonusXp: 120, bonusCoins: 60, icon: 'moon',
+        id: 'night_owl', title: 'Gece Kuşu', desc: '21:00 sonrası bir görevi tamamla.', bonusXp: 120, bonusCoins: 20, icon: 'moon',
         eval: () => ({ cur: gameState.nightTaskCompleted ? 1 : 0, max: 1 })
       },
       {
-        id: 'camp_hero', title: 'Yılbaşı Kampı', desc: '01–03 Ocak günlerinin tamamını %100 bitir.', bonusXp: 350, bonusCoins: 180, icon: 'award',
+        id: 'camp_hero', title: 'Yılbaşı Kampı', desc: '01–03 Ocak günlerinin tamamını %100 bitir.', bonusXp: 350, bonusCoins: 60, icon: 'award',
         eval: (ctx) => {
           const campIsos = ['2027-01-01', '2027-01-02', '2027-01-03'];
           const cur = campIsos.filter(iso => {
@@ -5868,143 +6055,143 @@ end $$;</pre>
         }
       },
       {
-        id: 'exam_batch', title: "8'li Analiz Ustası", desc: '03.01 toplu deneme analizini (1–8) kapat.', bonusXp: 200, bonusCoins: 100, icon: 'layers',
+        id: 'exam_batch', title: "8'li Analiz Ustası", desc: '03.01 toplu deneme analizini (1–8) kapat.', bonusXp: 200, bonusCoins: 35, icon: 'layers',
         eval: () => ({ cur: checks['v3_9_1'] ? 1 : 0, max: 1 })
       },
       {
-        id: 'all_exams', title: '16 Deneme Fatihi', desc: 'Üç toplu deneme analiz gününü de bitir.', bonusXp: 350, bonusCoins: 175, icon: 'layers',
+        id: 'all_exams', title: '16 Deneme Fatihi', desc: 'Üç toplu deneme analiz gününü de bitir.', bonusXp: 350, bonusCoins: 60, icon: 'layers',
         eval: () => ({ cur: EXAM_ALL_IDS.filter(id => checks[id]).length, max: EXAM_ALL_IDS.length })
       },
       {
-        id: 'streak_3', title: '3 Gün Seri', desc: 'Üst üste 3 gün en az bir blok tamamla.', bonusXp: 150, bonusCoins: 75, icon: 'flame',
+        id: 'streak_3', title: '3 Gün Seri', desc: 'Üst üste 3 gün en az bir blok tamamla.', bonusXp: 150, bonusCoins: 25, icon: 'flame',
         eval: (ctx) => ({ cur: Math.min(3, ctx.bestStreak), max: 3 })
       },
       {
-        id: 'streak_7', title: '7 Gün Seri', desc: 'Bir hafta boyunca seriyi koparma.', bonusXp: 300, bonusCoins: 150, icon: 'flame',
+        id: 'streak_7', title: '7 Gün Seri', desc: 'Bir hafta boyunca seriyi koparma.', bonusXp: 300, bonusCoins: 50, icon: 'flame',
         eval: (ctx) => ({ cur: Math.min(7, ctx.bestStreak), max: 7 })
       },
       {
-        id: 'streak_14', title: '14 Gün Seri', desc: 'İki hafta aralıksız devam et.', bonusXp: 500, bonusCoins: 250, icon: 'flame',
+        id: 'streak_14', title: '14 Gün Seri', desc: 'İki hafta aralıksız devam et.', bonusXp: 500, bonusCoins: 85, icon: 'flame',
         eval: (ctx) => ({ cur: Math.min(14, ctx.bestStreak), max: 14 })
       },
       {
-        id: 'fiz_11', title: 'Fizik 11 Videoları Tam', desc: 'Özcan Aykın 11. sınıf tüm video blokları.', bonusXp: 400, bonusCoins: 200, icon: 'bolt',
+        id: 'fiz_11', title: 'Fizik 11 Videoları Tam', desc: 'Özcan Aykın 11. sınıf tüm video blokları.', bonusXp: 400, bonusCoins: 65, icon: 'bolt',
         eval: () => ({ cur: FIZ_11_IDS.filter(id => checks[id]).length, max: FIZ_11_IDS.length })
       },
       {
-        id: 'kim_ferrum', title: 'Ferrum AYT Kimya Tam', desc: 'Tüm Ferrum 11. sınıf video blokları.', bonusXp: 300, bonusCoins: 150, icon: 'award',
+        id: 'kim_ferrum', title: 'Ferrum AYT Kimya Tam', desc: 'Tüm Ferrum 11. sınıf video blokları.', bonusXp: 300, bonusCoins: 50, icon: 'award',
         eval: () => ({ cur: KIM_FERRUM_IDS.filter(id => checks[id]).length, max: KIM_FERRUM_IDS.length })
       },
       {
-        id: 'reward_buyer', title: 'Kendini Ödüllendir', desc: 'İlk kişisel ödülünü puanla aç.', bonusXp: 100, bonusCoins: 50, icon: 'gift',
+        id: 'reward_buyer', title: 'Kendini Ödüllendir', desc: 'İlk kişisel ödülünü puanla aç.', bonusXp: 100, bonusCoins: 15, icon: 'gift',
         eval: () => ({ cur: Math.min(1, (gameState.claimLog || []).length), max: 1 })
       },
       {
-        id: 'legend_26', title: '26 Gün Efsanesi', desc: '126 saatlik tüm programı %100 tamamla.', bonusXp: 1000, bonusCoins: 500, icon: 'trophy',
+        id: 'legend_26', title: '23 Gün Efsanesi', desc: '132,8 saatlik tüm programı %100 tamamla.', bonusXp: 1000, bonusCoins: 165, icon: 'trophy',
         eval: (ctx) => ({ cur: ctx.doneCnt, max: ctx.totalCnt })
       },
       // +10 new permanent YKS milestone badges
       {
-        id: 'monday_warrior', title: 'Pazartesi Savaşçısı', desc: 'Tüm 4 Pazartesi 21:00 sonrası görevini bitir.', bonusXp: 280, bonusCoins: 140, icon: 'moon',
+        id: 'monday_warrior', title: 'Pazartesi Savaşçısı', desc: 'Tüm 3 Pazartesi 21:00 sonrası görevini bitir.', bonusXp: 280, bonusCoins: 45, icon: 'moon',
         eval: () => {
-          const ids = ['v3_4_2', 'v3_10_1', 'v3_10_2', 'v3_15_1', 'v3_24_1'];
+          const ids = ['v3_10_1', 'v3_10_2', 'v3_15_1', 'v3_24_1'];
           return { cur: ids.filter(id => checks[id]).length, max: ids.length };
         }
       },
       {
-        id: 'focus_sessions_5', title: 'Beş Odak Serisi', desc: 'Odak sayacıyla 5 oturum tamamla.', bonusXp: 220, bonusCoins: 110, icon: 'clock',
+        id: 'focus_sessions_5', title: 'Beş Odak Serisi', desc: 'Odak sayacıyla 5 oturum tamamla.', bonusXp: 220, bonusCoins: 35, icon: 'clock',
         eval: () => ({ cur: Math.min(5, gameState.focusSessions || 0), max: 5 })
       },
       {
-        id: 'focus_300', title: 'Derin Odak (300 dk)', desc: 'Odak sayacıyla toplam 300 dk çalış.', bonusXp: 420, bonusCoins: 210, icon: 'clock',
+        id: 'focus_300', title: 'Derin Odak (300 dk)', desc: 'Odak sayacıyla toplam 300 dk çalış.', bonusXp: 420, bonusCoins: 70, icon: 'clock',
         eval: () => ({ cur: Math.min(300, gameState.focusMinutes || 0), max: 300 })
       },
       {
-        id: 'bulk_saver', title: 'Toplu Alım Ustası', desc: 'Mağazadan 2+ adet indirimli ödül al.', bonusXp: 160, bonusCoins: 80, icon: 'gift',
+        id: 'bulk_saver', title: 'Toplu Alım Ustası', desc: 'Mağazadan 2+ adet indirimli ödül al.', bonusXp: 160, bonusCoins: 25, icon: 'gift',
         eval: () => ({ cur: (gameState.claimLog || []).some(c => (c.qty || 1) >= 2) ? 1 : 0, max: 1 })
       },
       {
-        id: 'reward_3', title: 'Dengeli Motivasyon', desc: 'Ödül mağazasından 3 kez ödül aç.', bonusXp: 180, bonusCoins: 90, icon: 'gift',
+        id: 'reward_3', title: 'Dengeli Motivasyon', desc: 'Ödül mağazasından 3 kez ödül aç.', bonusXp: 180, bonusCoins: 30, icon: 'gift',
         eval: () => ({ cur: Math.min(3, (gameState.claimLog || []).length), max: 3 })
       },
       {
-        id: 'day_clear_5', title: '5 Kusursuz Gün', desc: '5 farklı günü eksiksiz %100 kapat.', bonusXp: 300, bonusCoins: 150, icon: 'award',
+        id: 'day_clear_5', title: '5 Kusursuz Gün', desc: '5 farklı günü eksiksiz %100 kapat.', bonusXp: 300, bonusCoins: 50, icon: 'award',
         eval: (ctx) => ({ cur: Math.min(5, ctx.dayEntries.filter(d => d.totalCnt > 0 && d.doneCnt === d.totalCnt).length), max: 5 })
       },
       {
-        id: 'day_clear_15', title: '15 Kusursuz Gün', desc: '15 farklı günü eksiksiz %100 kapat.', bonusXp: 600, bonusCoins: 300, icon: 'trophy',
+        id: 'day_clear_15', title: '15 Kusursuz Gün', desc: '15 farklı günü eksiksiz %100 kapat.', bonusXp: 600, bonusCoins: 100, icon: 'trophy',
         eval: (ctx) => ({ cur: Math.min(15, ctx.dayEntries.filter(d => d.totalCnt > 0 && d.doneCnt === d.totalCnt).length), max: 15 })
       },
       {
-        id: 'chem_denge', title: 'Denge & KÇÇ Ustası', desc: 'Asit-Baz ve KÇÇ video + 345 bloklarını kapat.', bonusXp: 280, bonusCoins: 140, icon: 'layers',
+        id: 'chem_denge', title: 'Denge & KÇÇ Ustası', desc: 'Asit-Baz ve KÇÇ video + 345 bloklarını kapat.', bonusXp: 280, bonusCoins: 45, icon: 'layers',
         eval: () => {
           const ids = ['v3_15_2', 'v3_16_3', 'v3_18_1', 'v3_19_1'];
           return { cur: ids.filter(id => checks[id]).length, max: ids.length };
         }
       },
       {
-        id: 'fiz_elektrik', title: 'Elektrik & Manyetizma', desc: 'Elektrik, Levha ve Manyetizma bloklarını bitir.', bonusXp: 340, bonusCoins: 170, icon: 'bolt',
+        id: 'fiz_elektrik', title: 'Elektrik & Manyetizma', desc: 'Elektrik, Levha ve Manyetizma bloklarını bitir.', bonusXp: 340, bonusCoins: 55, icon: 'bolt',
         eval: () => {
           const ids = ['v3_11_1', 'v3_12_1', 'v3_14_1', 'v3_15_1', 'v3_16_2', 'v3_17_1'];
           return { cur: ids.filter(id => checks[id]).length, max: ids.length };
         }
       },
       {
-        id: 'early_week', title: 'İlk Hafta Tamam', desc: '1. Haftanın tüm 7 gününü %100 bitir.', bonusXp: 380, bonusCoins: 190, icon: 'award',
+        id: 'early_week', title: 'İlk Hafta Tamam', desc: '1. Haftanın tüm 4 gününü %100 bitir.', bonusXp: 380, bonusCoins: 65, icon: 'award',
         eval: (ctx) => {
-          const w1 = ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'];
-          return { cur: w1.filter(iso => isDayFull(ctx, iso)).length, max: 7 };
+          const w1 = ['2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'];
+          return { cur: w1.filter(iso => isDayFull(ctx, iso)).length, max: 4 };
         }
       },
       // +10 seasonal event-exclusive badges (only earnable during their real event dates)
       {
         id: 'ev_ny_eve', eventId: 'newyear', eventWindow: '31 Ara – 03 Oca',
-        title: 'Gece Yarısı İradesi', desc: 'Yılbaşı akşamı görevlerini %100 kapat.', bonusXp: 200, bonusCoins: 100, icon: 'moon',
+        title: 'Gece Yarısı İradesi', desc: 'Yılbaşı akşamı görevlerini %100 kapat.', bonusXp: 200, bonusCoins: 35, icon: 'moon',
         eval: (ctx) => ({ cur: isDayFull(ctx, '2026-12-31') ? 1 : 0, max: 1 })
       },
       {
         id: 'ev_ny_jan1', eventId: 'newyear', eventWindow: '31 Ara – 03 Oca',
-        title: 'İlk Gün Fırtınası', desc: '01 Ocak 10s kamp gününü %100 bitir.', bonusXp: 240, bonusCoins: 120, icon: 'flame',
+        title: 'İlk Gün Fırtınası', desc: '01 Ocak 10s kamp gününü %100 bitir.', bonusXp: 240, bonusCoins: 40, icon: 'flame',
         eval: (ctx) => ({ cur: isDayFull(ctx, '2027-01-01') ? 1 : 0, max: 1 })
       },
       {
         id: 'ev_ny_trio', eventId: 'newyear', eventWindow: '31 Ara – 03 Oca',
-        title: 'Yılbaşı Üçlüsü', desc: '01–03 Ocak üçlü kampını %100 kapat.', bonusXp: 360, bonusCoins: 180, icon: 'trophy',
+        title: 'Yılbaşı Üçlüsü', desc: '01–03 Ocak üçlü kampını %100 kapat.', bonusXp: 360, bonusCoins: 60, icon: 'trophy',
         eval: (ctx) => ({ cur: ['2027-01-01', '2027-01-02', '2027-01-03'].filter(iso => isDayFull(ctx, iso)).length, max: 3 })
       },
       {
         id: 'ev_ny_anl', eventId: 'newyear', eventWindow: '31 Ara – 03 Oca',
-        title: 'Yeni Yıl İlk Analiz', desc: "03.01 tarihli 8'li toplu analizi tamamla.", bonusXp: 200, bonusCoins: 100, icon: 'layers',
+        title: 'Yeni Yıl İlk Analiz', desc: "03.01 tarihli 8'li toplu analizi tamamla.", bonusXp: 200, bonusCoins: 35, icon: 'layers',
         eval: () => ({ cur: checks['v3_9_1'] ? 1 : 0, max: 1 })
       },
       {
         id: 'ev_c2_day1', eventId: 'camp2', eventWindow: '09 – 10 Oca',
-        title: 'Cumartesi Makinesi', desc: '09 Ocak 10s kamp gününü %100 bitir.', bonusXp: 260, bonusCoins: 130, icon: 'bolt',
+        title: 'Cumartesi Makinesi', desc: '09 Ocak 10s kamp gününü %100 bitir.', bonusXp: 260, bonusCoins: 45, icon: 'bolt',
         eval: (ctx) => ({ cur: isDayFull(ctx, '2027-01-09') ? 1 : 0, max: 1 })
       },
       {
         id: 'ev_c2_full', eventId: 'camp2', eventWindow: '09 – 10 Oca',
-        title: 'İkili Kamp Fatihi', desc: '09–10 Ocak hafta sonu kampını %100 kapat.', bonusXp: 380, bonusCoins: 190, icon: 'trophy',
+        title: 'İkili Kamp Fatihi', desc: '09–10 Ocak hafta sonu kampını %100 kapat.', bonusXp: 380, bonusCoins: 65, icon: 'trophy',
         eval: (ctx) => ({ cur: ['2027-01-09', '2027-01-10'].filter(iso => isDayFull(ctx, iso)).length, max: 2 })
       },
       {
         id: 'ev_ex_zero', eventId: 'exam', eventWindow: '16 – 17 Oca',
-        title: 'Sıfır Birikmiş Deneme', desc: 'Günün denemesi ve son toplu analizi bitir.', bonusXp: 260, bonusCoins: 130, icon: 'layers',
+        title: 'Sıfır Birikmiş Deneme', desc: 'Günün denemesi ve son toplu analizi bitir.', bonusXp: 260, bonusCoins: 45, icon: 'layers',
         eval: () => { const ids = ['v3_22_1', 'v3_23_1']; return { cur: ids.filter(id => checks[id]).length, max: ids.length }; }
       },
       {
         id: 'ev_ex_phys', eventId: 'exam', eventWindow: '16 – 17 Oca',
-        title: 'Final Fizik Dalgası', desc: 'İndüksiyon, soru ve Çembersel bloklarını kapat.', bonusXp: 280, bonusCoins: 140, icon: 'bolt',
+        title: 'Final Fizik Dalgası', desc: 'İndüksiyon, soru ve Çembersel bloklarını kapat.', bonusXp: 280, bonusCoins: 45, icon: 'bolt',
         eval: () => { const ids = ['v3_20_1', 'v3_21_1', 'v3_23_2']; return { cur: ids.filter(id => checks[id]).length, max: ids.length }; }
       },
       {
         id: 'ev_kr_finish', eventId: 'karne', eventWindow: '22 Oca',
-        title: 'Karne Günü Şampiyonu', desc: '22 Ocak final gününü %100 kapat.', bonusXp: 320, bonusCoins: 160, icon: 'trophy',
+        title: 'Karne Günü Şampiyonu', desc: '22 Ocak final gününü %100 kapat.', bonusXp: 320, bonusCoins: 55, icon: 'trophy',
         eval: (ctx) => ({ cur: isDayFull(ctx, '2027-01-22') ? 1 : 0, max: 1 })
       },
       {
         id: 'ev_kr_clean', eventId: 'karne', eventWindow: '22 Oca',
-        title: 'Final Kapanışı', desc: 'Karne gününün 4 bloğunu eksiksiz tamamla.', bonusXp: 240, bonusCoins: 120, icon: 'award',
+        title: 'Final Kapanışı', desc: 'Karne gününün 4 bloğunu eksiksiz tamamla.', bonusXp: 240, bonusCoins: 40, icon: 'award',
         eval: () => { const ids = ['v3_28_1', 'v3_28_2', 'v3_28_3', 'v3_28_4']; return { cur: ids.filter(id => checks[id]).length, max: ids.length }; }
       }
     ];
@@ -6024,6 +6211,7 @@ end $$;</pre>
         focusSessions: 0,
         focusMinutes: 0,
         freeFocusCount: 0,
+        freeFocusMinutes: 0,
         dayClearAwarded: [],
         unlockedBadges: {},
         rewardsVersion: REWARDS_VERSION,
@@ -6065,6 +6253,7 @@ end $$;</pre>
         focusSessions: Number.isFinite(raw.focusSessions) ? raw.focusSessions : 0,
         focusMinutes: Number.isFinite(raw.focusMinutes) ? raw.focusMinutes : 0,
         freeFocusCount: Number.isFinite(raw.freeFocusCount) ? raw.freeFocusCount : 0,
+        freeFocusMinutes: Number.isFinite(raw.freeFocusMinutes) ? raw.freeFocusMinutes : (Number.isFinite(raw.freeFocusCount) ? raw.freeFocusCount * 12 : 0),
         dayClearAwarded: Array.isArray(raw.dayClearAwarded) ? raw.dayClearAwarded : [],
         unlockedBadges: raw.unlockedBadges && typeof raw.unlockedBadges === 'object' ? raw.unlockedBadges : {},
         rewardsVersion: REWARDS_VERSION,
@@ -6242,6 +6431,13 @@ end $$;</pre>
           if (!checks[tid]) { delete gameState.eventAwarded[tid]; changed = true; }
         });
       }
+      if (Array.isArray(gameState.focusBonusIds)) {
+        const nextFocusIds = gameState.focusBonusIds.filter(tid => !!checks[tid]);
+        if (nextFocusIds.length !== gameState.focusBonusIds.length) {
+          gameState.focusBonusIds = nextFocusIds;
+          changed = true;
+        }
+      }
       // Roll back event mini-quests if condition is no longer satisfied
       if (gameState.eventQuestsAwarded && typeof gameState.eventQuestsAwarded === 'object') {
         const allQuests = EVENT_DEFS.flatMap(ev => ev.quests);
@@ -6278,27 +6474,32 @@ end $$;</pre>
         taskCoins += bCoins;
         const ca = gameState.comboAwarded[t.id];
         if (ca) {
-          comboXp += ca.xp || 0;
-          comboCoins += ca.coins || 0;
+          // Kombo sistemi kapatıldı: ekstra kombo puan/XP yazılmaz.
         }
         const ea = gameState.eventAwarded && gameState.eventAwarded[t.id];
         if (ea) {
-          eventXp += ea.xp || 0;
-          eventCoins += ea.coins || 0;
+          eventXp += Math.min(ea.xp || 0, Math.round(bXp * 0.25));
+          eventCoins += Math.min(ea.coins || 0, Math.round(bCoins * 0.2));
         }
         if (gameState.focusBonusIds.includes(t.id)) {
-          focusXp += Math.round(bXp * 0.5);
-          focusCoins += Math.round(bCoins * 0.5);
+          focusXp += Math.round(bXp * 0.2);
+          focusCoins += Math.round(bCoins * 0.2);
         }
       })));
       const eventQuestXp = Object.values(gameState.eventQuestsAwarded || {}).reduce((s, q) => s + (q.xp || 0), 0);
-      const eventQuestCoins = Object.values(gameState.eventQuestsAwarded || {}).reduce((s, q) => s + (q.coins || 0), 0);
+      const allEvQuestsMap = {};
+      EVENT_DEFS.forEach(ev => ev.quests.forEach(q => { allEvQuestsMap[q.id] = q; }));
+      const eventQuestCoins = Object.entries(gameState.eventQuestsAwarded || {}).reduce((s, [qid, q]) => {
+        const def = allEvQuestsMap[qid];
+        return s + (def ? Math.min(q.coins || 0, def.coins) : Math.round((q.coins || 0) * 0.4));
+      }, 0);
       const finaleXp = gameState.grandFinaleAwarded ? FINALE_BONUS_XP : 0;
       const finaleCoins = gameState.grandFinaleAwarded ? FINALE_BONUS_COINS : 0;
-      const freeXp = (gameState.freeFocusCount || 0) * 40;
-      const freeCoins = (gameState.freeFocusCount || 0) * 20;
-      const dayClearXp = (gameState.dayClearAwarded || []).length * 150;
-      const dayClearCoins = (gameState.dayClearAwarded || []).length * 80;
+      const freeMins = Math.max(0, Number.isFinite(gameState.freeFocusMinutes) ? gameState.freeFocusMinutes : (gameState.freeFocusCount || 0) * 12);
+      const freeXp = freeMins > 0 ? Math.max(2, Math.round((freeMins / 60) * 100)) : 0;
+      const freeCoins = freeMins > 0 ? Math.max(1, Math.round((freeMins / 60) * 50)) : 0;
+      const dayClearXp = (gameState.dayClearAwarded || []).length * 60;
+      const dayClearCoins = (gameState.dayClearAwarded || []).length * 25;
 
       let badgeXp = 0, badgeCoins = 0;
       BADGE_DEFS.forEach(b => {
@@ -6308,8 +6509,27 @@ end $$;</pre>
         }
       });
 
-      const totalXp = taskXp + comboXp + focusXp + eventXp + eventQuestXp + finaleXp + freeXp + dayClearXp + badgeXp;
-      const earnedCoins = taskCoins + comboCoins + focusCoins + eventCoins + eventQuestCoins + finaleCoins + freeCoins + dayClearCoins + badgeCoins;
+      const MORNING_ITEM_COINS = {
+        mr_bed: 3, mr_water: 3,
+        mr_pullup: 5, mr_pushup: 5, mr_row: 10, mr_curl: 10,
+        mr_squat: 8, mr_crunch: 5, mr_legraise: 5, mr_plank: 8,
+        mr_shower: 5, mr_snack: 2, mr_phone: 5
+      };
+      let morningCoins = 0;
+      const mMap = safeReadJson('yks_morning_checks_v1', {});
+      if (mMap && typeof mMap === 'object') {
+        Object.values(mMap).forEach(dayObj => {
+          if (dayObj && typeof dayObj === 'object') {
+            Object.entries(dayObj).forEach(([k, v]) => {
+              if (v) morningCoins += MORNING_ITEM_COINS[k] || 3;
+            });
+          }
+        });
+      }
+      const morningXp = morningCoins * 2;
+
+      const totalXp = taskXp + comboXp + focusXp + eventXp + eventQuestXp + finaleXp + freeXp + dayClearXp + badgeXp + morningXp;
+      const earnedCoins = taskCoins + comboCoins + focusCoins + eventCoins + eventQuestCoins + finaleCoins + freeCoins + dayClearCoins + badgeCoins + morningCoins;
       const spentCoins = (gameState.claimLog || []).reduce((sum, c) => sum + (c.cost || 0), 0);
       const coins = Math.max(0, earnedCoins - spentCoins);
 
@@ -6336,7 +6556,8 @@ end $$;</pre>
         nextMinXp: nextRank ? nextRank.minXp : curRank.minXp,
         isMaxLevel: !nextRank,
         xpRatio,
-        comboMult: getActiveComboMult()
+        comboMult: 1,
+        breakdown: { taskCoins, morningCoins, dayClearCoins, comboCoins: 0, focusCoins, eventCoins: eventCoins + eventQuestCoins, badgeCoins, finaleCoins, freeCoins }
       };
     }
 
@@ -6405,9 +6626,9 @@ end $$;</pre>
       return {
         iso: dayEntry.iso,
         date: dayEntry.date,
-        xpBonus: 150,
-        coinBonus: 80,
-        combo: getActiveComboMult(),
+        xpBonus: 60,
+        coinBonus: 25,
+        blocksDone: dayEntry.totalCnt,
         streak: ctx.calData.currentStreak
       };
     }
@@ -6422,7 +6643,6 @@ end $$;</pre>
         ? `${s.totalXp} XP · Maks`
         : `${s.totalXp} / ${s.nextMinXp} XP`;
       document.getElementById('xpFill').style.transform = `scaleX(${s.xpRatio.toFixed(4)})`;
-      document.getElementById('comboVal').textContent = 'x' + s.comboMult.toFixed(s.comboMult % 1 === 0 ? 1 : 2).replace(/0$/, '');
       document.getElementById('coinsVal').textContent = s.coins;
       const unlockedCnt = BADGE_DEFS.filter(b => gameState.unlockedBadges[b.id]).length;
       document.getElementById('badgesCountVal').textContent = `${unlockedCnt} / ${BADGE_DEFS.length}`;
@@ -6508,7 +6728,7 @@ end $$;</pre>
         el.innerHTML = `
           <div class="event-strip-head">
             <span class="event-strip-title">Tüm sezon etkinlikleri tamamlandı</span>
-            <span class="event-strip-meta">Büyük final için 26 günü %100 kapat</span>
+            <span class="event-strip-meta">Büyük final için 23 günü %100 kapat</span>
           </div>`;
       }
     }
@@ -6582,7 +6802,7 @@ end $$;</pre>
       }).join('');
 
       const axisHtml = ctx.dayEntries.map((entry, idx) => {
-        if (idx === 0) return `<span class="vault-tick">28 Ara</span>`;
+        if (idx === 0) return `<span class="vault-tick">31 Ara</span>`;
         if (idx === totalDays - 1) return `<span class="vault-tick end">22 Oca</span>`;
         const evLbl = evStartLabel.get(entry.iso);
         if (evLbl) return `<span class="vault-tick ev">${escapeHtml(evLbl)}</span>`;
@@ -6594,20 +6814,20 @@ end $$;</pre>
 
       const dStr = gameState.grandFinaleDate
         ? gameState.grandFinaleDate.split('-').reverse().join('.')
-        : '28 Ara – 22 Oca';
+        : '31 Ara – 22 Oca';
 
       const totalHrs = ctx.dayEntries.reduce((s, d) => s + (d.totalHrs || 0), 0);
       vaultDefaultReadoutHtml = unlocked
         ? `<strong>${total}/${total}</strong> blok · <strong>${formatHours(doneHrs)}s</strong> · <span class="gold-txt">Altın Efsane aktif</span> · Bir güne tıklayıp incele`
-        : `<strong>${done}</strong>/${total} blok · <strong>${formatHours(doneHrs)}</strong>/${formatHours(totalHrs)}s · Finalde <span class="gold-txt">+2.500 XP · +1.250 p</span>`;
+        : `<strong>${done}</strong>/${total} blok · <strong>${formatHours(doneHrs)}</strong>/${formatHours(totalHrs)}s · Finalde <span class="gold-txt">+2.500 XP · +400 p</span>`;
 
       const kickerText = unlocked
         ? `Sezon tamamlandı · ${escapeHtml(dStr)}`
-        : '28 Aralık – 22 Ocak · Final bölümü';
-      const titleText = unlocked ? '26 Günlük Büyük Final Açıldı' : '26 Günlük Büyük Final';
+        : '31 Aralık – 22 Ocak · Final bölümü';
+      const titleText = unlocked ? '23 Günlük Büyük Final Açıldı' : '23 Günlük Büyük Final';
       const subText = unlocked
         ? `${total} blok ve ${formatHours(totalHrs)} saatlik program eksiksiz kapatıldı. Bonus XP, puan ve kapanış özeti hazır.`
-        : 'Sütun yüksekliği o günün saat yükünü gösterir. 26 günün tamamı dolunca final özeti ve Altın Efsane teması açılır.';
+        : 'Sütun yüksekliği o günün saat yükünü gösterir. 23 günün tamamı dolunca final özeti ve Altın Efsane teması açılır.';
       const actionsHtml = unlocked
         ? `<button type="button" class="btn-ghost" onclick="copyGrandFinaleSummary()">Kopyala</button><button type="button" class="btn-gold" onclick="openGrandFinale(true)">Özeti aç</button>`
         : `<button type="button" class="btn-ghost" onclick="onFinalVaultClick()">Kalanı göster</button>`;
@@ -6625,7 +6845,7 @@ end $$;</pre>
           </div>
         </div>
         <div class="vault-chart-wrap">
-          <div class="vault-chart" role="group" aria-label="26 günlük çalışma yükü ve ilerleme grafiği">${colsHtml}</div>
+          <div class="vault-chart" role="group" aria-label="23 günlük çalışma yükü ve ilerleme grafiği">${colsHtml}</div>
           <div class="vault-axis" aria-hidden="true">${axisHtml}</div>
         </div>
         <div class="vault-foot">
@@ -6695,7 +6915,7 @@ end $$;</pre>
         <div class="finale-stat"><span class="finale-stat-val">${formatHours(ctx.doneHrs)}s</span><span class="finale-stat-lbl">Çalışma süresi</span></div>
         <div class="finale-stat"><span class="finale-stat-val done">${unlockedCnt}/${BADGE_DEFS.length}</span><span class="finale-stat-lbl">Açılan rozet</span></div>
         <div class="finale-stat"><span class="finale-stat-val">${gameState.focusMinutes || 0} dk</span><span class="finale-stat-lbl">Odak süresi</span></div>
-        <div class="finale-stat"><span class="finale-stat-val">x${(gameState.comboPeak || 1).toFixed(2).replace(/\.?0+$/, '')}</span><span class="finale-stat-lbl">Zirve kombo</span></div>
+        <div class="finale-stat"><span class="finale-stat-val">${gameState.focusSessions || 0}</span><span class="finale-stat-lbl">Odak oturumu</span></div>
         <div class="finale-stat"><span class="finale-stat-val done">${ctx.bestStreak} gün</span><span class="finale-stat-lbl">En uzun seri</span></div>
         <div class="finale-stat"><span class="finale-stat-val">Sev. ${s.level}</span><span class="finale-stat-lbl">${escapeHtml(s.rank)}</span></div>`;
       overlay.classList.add('open');
@@ -6716,7 +6936,7 @@ end $$;</pre>
       const unlockedCnt = BADGE_DEFS.filter(b => gameState.unlockedBadges[b.id]).length;
       const dStr = gameState.grandFinaleDate ? gameState.grandFinaleDate.split('-').reverse().join('.') : toLocalIso(new Date()).split('-').reverse().join('.');
       const txt = [
-        'YKS 26 Günlük Program — %100 TAMAMLANDI',
+        'YKS 23 Günlük Program — %100 TAMAMLANDI',
         `Bitiş: ${dStr} | ${formatHours(ctx.doneHrs)} saat · ${ctx.doneCnt}/${ctx.totalCnt} blok`,
         `Seviye: Sev. ${s.level} (${s.rank}) | Toplam XP: ${s.totalXp}`,
         `Rozet: ${unlockedCnt}/${BADGE_DEFS.length} | Odak: ${gameState.focusMinutes || 0} dk | En uzun seri: ${ctx.bestStreak} gün`
@@ -6900,7 +7120,7 @@ end $$;</pre>
       document.getElementById('celebrateSub').textContent = 'Bugünün tüm çalışma bloklarını kapattın.';
       document.getElementById('celXp').textContent = '+' + info.xpBonus;
       document.getElementById('celCoins').textContent = '+' + info.coinBonus;
-      document.getElementById('celCombo').textContent = 'x' + info.combo.toFixed(info.combo % 1 === 0 ? 1 : 2).replace(/0$/, '');
+      document.getElementById('celCombo').textContent = info.blocksDone ?? 0;
       document.getElementById('celStreak').textContent = info.streak;
       const nextIso = getNextDayIso(info.iso);
       document.getElementById('celNextDayBtn').style.display = nextIso ? '' : 'none';
@@ -6954,15 +7174,66 @@ end $$;</pre>
       const taskObj = focusState.taskId ? getEffectiveTaskById(focusState.taskId) : null;
       document.getElementById('focusTaskTitle').textContent = taskObj ? taskObj.text : 'Serbest odak bloğu';
       document.getElementById('focusKicker').textContent = taskObj
-        ? `${taskObj.subj} · ${formatHours(taskObj.hrs)}s · tamamlarsan +%50 bonus`
-        : 'Serbest odak · bitirince +40 XP / +20 puan';
+        ? `${taskObj.subj} · ${formatHours(taskObj.hrs)}s · tamamlarsan +%20 bonus`
+        : 'Serbest odak · 60 dk = 50 p / 100 XP (sayaç veya manuel)';
       const taskBtn = document.getElementById('presetTaskBtn');
       taskBtn.disabled = !taskObj;
       taskBtn.style.opacity = taskObj ? '' : '0.4';
       taskBtn.textContent = taskObj ? `${Math.round(taskObj.hrs * 60)} dk` : 'Görev';
 
+      const manualRow = document.getElementById('focusManualLogRow');
+      if (manualRow) {
+        manualRow.style.display = taskObj ? 'none' : 'flex';
+        if (!taskObj) updateManualFreePreview();
+      }
+      const completeBtn = document.getElementById('focusCompleteBtn');
+      if (completeBtn) {
+        completeBtn.textContent = taskObj ? 'Bitir & Bonus al' : 'Sayacı Bitir & Kaydet';
+      }
+
       document.getElementById('focusOverlay').classList.add('open');
       updateFocusUI();
+    }
+
+    function calcFreeFocusReward(mins) {
+      const m = Math.max(1, Math.min(600, Math.round(mins)));
+      return {
+        mins: m,
+        xp: Math.max(2, Math.round((m / 60) * 100)),
+        coins: Math.max(1, Math.round((m / 60) * 50))
+      };
+    }
+
+    function updateManualFreePreview() {
+      const inp = document.getElementById('focusManualMin');
+      const prev = document.getElementById('focusManualPreview');
+      if (!inp || !prev) return;
+      const r = calcFreeFocusReward(parseInt(inp.value, 10) || 1);
+      prev.textContent = `+${r.coins} p · +${r.xp} XP`;
+    }
+
+    function logManualFreeFocus() {
+      const inp = document.getElementById('focusManualMin');
+      const mins = Math.max(1, Math.min(600, parseInt(inp && inp.value, 10) || 0));
+      if (!mins) return;
+      const r = calcFreeFocusReward(mins);
+      if (focusState.running) pauseFocusTimer();
+      resetFocusTimer();
+      gameState.focusSessions = (gameState.focusSessions || 0) + 1;
+      gameState.focusMinutes = (gameState.focusMinutes || 0) + mins;
+      gameState.freeFocusCount = (gameState.freeFocusCount || 0) + 1;
+      gameState.freeFocusMinutes = (gameState.freeFocusMinutes || 0) + mins;
+      playFocusCompleteSound();
+      saveGameStateLocal();
+      closeFocusModal();
+      const newBadges = checkAndUnlockBadges();
+      render();
+      showToast('Serbest odak kaydedildi!', `${mins} dk çalışma eklendi`, `+${r.xp} XP · +${r.coins} p`, 'level');
+      newBadges.forEach(b => {
+        playBadgeSound();
+        showToast('Rozet açıldı: ' + b.title, b.desc, '+' + b.bonusCoins + ' puan', 'badge');
+      });
+      saveCloudOverrides(true);
     }
 
     function closeFocusModal() {
@@ -7110,13 +7381,15 @@ end $$;</pre>
       if (attachedTaskId) {
         saveGameStateLocal();
         toggleTask(attachedTaskId, { forceDone: true, fromFocus: true });
-        showToast('Odak oturumu tamamlandı!', `${loggedMin} dk odak · +%50 görev bonusu eklendi`, 'Odak +50%', 'level');
+        showToast('Odak oturumu tamamlandı!', `${loggedMin} dk odak · +%20 görev bonusu eklendi`, 'Odak +20%', 'level');
       } else {
+        const r = calcFreeFocusReward(loggedMin);
         gameState.freeFocusCount = (gameState.freeFocusCount || 0) + 1;
+        gameState.freeFocusMinutes = (gameState.freeFocusMinutes || 0) + loggedMin;
         saveGameStateLocal();
         const newBadges = checkAndUnlockBadges();
         render();
-        showToast('Serbest odak tamamlandı!', `${loggedMin} dk çalışma kaydedildi`, '+40 XP · +20 p', 'level');
+        showToast('Serbest odak tamamlandı!', `${loggedMin} dk çalışma kaydedildi`, `+${r.xp} XP · +${r.coins} p`, 'level');
         newBadges.forEach(b => {
           playBadgeSound();
           showToast('Rozet açıldı: ' + b.title, b.desc, '+' + b.bonusCoins + ' puan', 'badge');
@@ -7264,6 +7537,22 @@ end $$;</pre>
       document.getElementById('shopRankVal').textContent = stats.rank;
       document.getElementById('shopTotalXp').textContent = stats.totalXp;
       document.getElementById('shopFocusSessions').textContent = gameState.focusSessions || 0;
+      const bdEl = document.getElementById('coinBreakdownLine');
+      if (bdEl && stats.breakdown) {
+        const b = stats.breakdown;
+        const parts = [
+          `Görev ${b.taskCoins}`,
+          `Sabah ${b.morningCoins}`,
+          `Gün ${b.dayClearCoins}`,
+          `Odak ${b.focusCoins}`,
+          `Etkinlik ${b.eventCoins}`,
+          `Rozet ${b.badgeCoins}`
+        ];
+        if (b.freeCoins > 0) parts.push(`Serbest ${b.freeCoins}`);
+        if (b.finaleCoins > 0) parts.push(`Final ${b.finaleCoins}`);
+        if (stats.spentCoins > 0) parts.push(`Harcanan -${stats.spentCoins}`);
+        bdEl.textContent = parts.join(' · ');
+      }
 
       const evState = getActiveEventState();
       const evBannerSlot = document.getElementById('eventRewardsBannerSlot');
@@ -7407,17 +7696,227 @@ end $$;</pre>
       }).join('');
     }
 
+    // ── Sabah Rutini (06:00–08:00 boş/kamp günleri otomatik açılır) ──
+    const MORNING_CHECKS_KEY = 'yks_morning_checks_v1';
+    const MORNING_SEEN_KEY = 'yks_morning_seen_v1';
+    const MORNING_GROUPS = [
+      {
+        label: 'Başlangıç',
+        items: [
+          { id: 'mr_bed', text: 'Yatağı toparla', coins: 3 },
+          { id: 'mr_water', text: '1 büyük bardak su iç', coins: 3 }
+        ]
+      },
+      {
+        label: 'Ev İdmanı',
+        items: [
+          { id: 'mr_pullup', text: '5 barfiks', meta: 'kontrollü', coins: 5 },
+          { id: 'mr_pushup', text: '5 şınav', meta: 'yavaş iniş', coins: 5 },
+          { id: 'mr_row', text: "20'şer dumbbell row", meta: 'sağ + sol', coins: 10 },
+          { id: 'mr_curl', text: "20'şer dumbbell curl", meta: 'sağ + sol', coins: 10 },
+          { id: 'mr_squat', text: '20 squat', meta: 'kontrollü', coins: 8 },
+          { id: 'mr_crunch', text: '15 mekik', coins: 5 },
+          { id: 'mr_legraise', text: '10 leg raise', meta: 'beli koru', coins: 5 },
+          { id: 'mr_plank', text: '1 dk plank', plank: true, coins: 8 }
+        ]
+      },
+      {
+        label: 'Toparlanma',
+        items: [
+          { id: 'mr_shower', text: 'Duş al (soğuk veya ılık)', coins: 5 },
+          { id: 'mr_snack', text: 'Ufak atıştırma', coins: 2 },
+          { id: 'mr_phone', text: 'Telefonu çalışma alanından uzaklaştır', coins: 5 }
+        ]
+      }
+    ];
+    const MORNING_ITEM_MAP = {};
+    MORNING_GROUPS.forEach(g => g.items.forEach(it => { MORNING_ITEM_MAP[it.id] = it; }));
+    const MORNING_TOTAL = Object.keys(MORNING_ITEM_MAP).length;
+
+    let plankTimerId = null;
+    let plankSecsLeft = 60;
+
+    function getMorningIso() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function readMorningMap() {
+      const raw = safeReadJson(MORNING_CHECKS_KEY, {});
+      return raw && typeof raw === 'object' ? raw : {};
+    }
+
+    function getTodayMorningChecks() {
+      const map = readMorningMap();
+      const iso = getMorningIso();
+      return map[iso] && typeof map[iso] === 'object' ? map[iso] : {};
+    }
+
+    function setTodayMorningCheck(itemId, val) {
+      const map = readMorningMap();
+      const iso = getMorningIso();
+      const cur = map[iso] && typeof map[iso] === 'object' ? { ...map[iso] } : {};
+      cur[itemId] = !!val;
+      map[iso] = cur;
+      try { localStorage.setItem(MORNING_CHECKS_KEY, JSON.stringify(map)); } catch {}
+    }
+
+    function formatPlankTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderMorningRoutine() {
+      const bodyEl = document.getElementById('morningBody');
+      if (!bodyEl) return;
+      const doneMap = getTodayMorningChecks();
+      let doneCnt = 0;
+      let doneCoins = 0;
+
+      bodyEl.innerHTML = MORNING_GROUPS.map(g => {
+        const rows = g.items.map(it => {
+          const isDone = !!doneMap[it.id];
+          if (isDone) { doneCnt++; doneCoins += it.coins; }
+          const metaTxt = it.meta ? `${it.meta} · +${it.coins} p` : `+${it.coins} p`;
+          const right = it.plank
+            ? `<span class="morning-item-meta">+${it.coins} p</span><button type="button" class="plank-btn${plankTimerId ? ' running' : ''}" id="plankTimerBtn" onclick="event.preventDefault(); event.stopPropagation(); togglePlankTimer()">${plankTimerId ? 'Durdur · ' : ''}${formatPlankTime(plankSecsLeft)}</button>`
+            : `<span class="morning-item-meta">${escapeHtml(metaTxt)}</span>`;
+          return `<label class="morning-item${isDone ? ' done' : ''}">
+            <input type="checkbox" data-mr-id="${it.id}" ${isDone ? 'checked' : ''} onchange="toggleMorningItem('${it.id}', this.checked, this)" />
+            <span class="morning-item-label">${escapeHtml(it.text)}</span>
+            ${right}
+          </label>`;
+        }).join('');
+        return `<div><div class="morning-group-label">${escapeHtml(g.label)}</div><div class="morning-list">${rows}</div></div>`;
+      }).join('');
+
+      const pct = Math.round((doneCnt / MORNING_TOTAL) * 100);
+      const fill = document.getElementById('morningProgFill');
+      const txt = document.getElementById('morningProgTxt');
+      const btn = document.getElementById('morningEnterBtn');
+      const kicker = document.getElementById('morningKicker');
+      if (fill) fill.style.width = `${pct}%`;
+      if (txt) txt.textContent = `${doneCnt} / ${MORNING_TOTAL} · +${doneCoins} p`;
+      if (btn) btn.textContent = doneCnt === MORNING_TOTAL ? 'Harika, programa geç →' : 'Programa geç →';
+      if (kicker) {
+        const todayIso = getMorningIso();
+        const isCampToday = !!DAY_BY_ISO[todayIso] && DAY_BY_ISO[todayIso].kind === 'camp';
+        kicker.textContent = isCampToday ? 'Boş gün · Sabah Rutini (06:00 – 08:00)' : 'Sabah Rutini · Ev idmanı';
+      }
+    }
+
+    function toggleMorningItem(itemId, checked, anchorEl) {
+      const rect = anchorEl ? anchorEl.getBoundingClientRect() : null;
+      setTodayMorningCheck(itemId, checked);
+      if (checked) {
+        const c = (MORNING_ITEM_MAP[itemId] && MORNING_ITEM_MAP[itemId].coins) || 3;
+        playCheckSound(1.0);
+        spawnCheckboxFx(rect, c * 2, c, 1, false, '');
+        const doneMap = getTodayMorningChecks();
+        const doneCnt = Object.keys(MORNING_ITEM_MAP).filter(id => !!doneMap[id]).length;
+        if (doneCnt === MORNING_TOTAL) {
+          showToast('Sabah rutini tamam!', 'Temiz başlangıç — şimdi masaya.', '+74 p', 'level');
+        }
+      }
+      renderMorningRoutine();
+      renderGameStrip();
+      renderRewardsAndBadges();
+    }
+
+    function resetMorningRoutineToday() {
+      stopPlankTimer();
+      plankSecsLeft = 60;
+      const map = readMorningMap();
+      delete map[getMorningIso()];
+      try { localStorage.setItem(MORNING_CHECKS_KEY, JSON.stringify(map)); } catch {}
+      renderMorningRoutine();
+      renderGameStrip();
+      renderRewardsAndBadges();
+    }
+
+    function stopPlankTimer() {
+      if (plankTimerId) {
+        clearInterval(plankTimerId);
+        plankTimerId = null;
+      }
+    }
+
+    function togglePlankTimer() {
+      if (plankTimerId) {
+        stopPlankTimer();
+        renderMorningRoutine();
+        return;
+      }
+      if (plankSecsLeft <= 0) plankSecsLeft = 60;
+      plankTimerId = setInterval(() => {
+        plankSecsLeft--;
+        if (plankSecsLeft <= 0) {
+          plankSecsLeft = 0;
+          stopPlankTimer();
+          const plankEl = document.querySelector('input[data-mr-id="mr_plank"]');
+          const plankRect = plankEl ? plankEl.getBoundingClientRect() : null;
+          setTodayMorningCheck('mr_plank', true);
+          playCheckSound(1.2);
+          spawnCheckboxFx(plankRect, 16, 8, 1.2, false, '');
+          showToast('1 dk plank tamam!', 'Sıradaki işe geçebilirsin.', '+8 p', 'level');
+          plankSecsLeft = 60;
+          renderGameStrip();
+          renderRewardsAndBadges();
+        }
+        renderMorningRoutine();
+      }, 1000);
+      renderMorningRoutine();
+    }
+
+    function openMorningRoutine() {
+      const overlay = document.getElementById('morningOverlay');
+      if (!overlay) return;
+      renderMorningRoutine();
+      overlay.classList.add('open');
+    }
+
+    function closeMorningRoutine() {
+      stopPlankTimer();
+      const overlay = document.getElementById('morningOverlay');
+      if (overlay) overlay.classList.remove('open');
+      try { localStorage.setItem(MORNING_SEEN_KEY, getMorningIso()); } catch {}
+    }
+
+    function maybeAutoOpenMorningRoutine() {
+      const PREVIEW_KEY = 'yks_morning_preview_once_v4';
+      let previewed = '';
+      try { previewed = localStorage.getItem(PREVIEW_KEY) || ''; } catch {}
+      if (!previewed) {
+        try { localStorage.setItem(PREVIEW_KEY, '1'); } catch {}
+        openMorningRoutine();
+        return;
+      }
+      const now = new Date();
+      const hour = now.getHours();
+      if (hour < 6 || hour >= 8) return;
+      const iso = getMorningIso();
+      const dayInfo = DAY_BY_ISO[iso];
+      if (!dayInfo || dayInfo.kind !== 'camp') return;
+      let seen = '';
+      try { seen = localStorage.getItem(MORNING_SEEN_KEY) || ''; } catch {}
+      if (seen === iso) return;
+      openMorningRoutine();
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeFocusModal();
         closeCelebrateModal();
         closeGrandFinale();
+        closeMorningRoutine();
       }
     });
 
     updateSoundButton();
     render();
     updateFocusUI();
+    maybeAutoOpenMorningRoutine();
 
     // Sekme odağı veya internet geri geldiğinde her iki tabloyu birlikte eşitle.
     function triggerResumeSync(force = false) {
