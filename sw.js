@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yks-programim-shell-v2';
+const CACHE_NAME = 'yks-programim-shell-v3';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -29,8 +29,11 @@ self.addEventListener('fetch', event => {
   // Supabase/API and third-party requests always use the network.
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
+  const isHtml = request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html');
+  const fetchReq = isHtml ? new Request(request.url, { cache: 'no-store' }) : request;
+
   event.respondWith(
-    fetch(request).then(response => {
+    fetch(fetchReq).then(response => {
       if (response && response.ok) {
         const copy = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(request, copy));

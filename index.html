@@ -4659,6 +4659,8 @@ end $$;</pre>
         if (localWasDirty || (mergeRes && mergeRes.morningLocalNewer)) {
           await saveCloudOverrides(true);
         }
+      } else if (Object.keys(overrides).length > 0 || hasCustomGameData()) {
+        await saveCloudOverrides(true);
       }
       if (!skipRender) render();
       return true;
@@ -4679,9 +4681,11 @@ end $$;</pre>
           render();
           lastFullSyncAt = Date.now();
           if (!silent) {
+            const st = computeGameStats();
+            const mCoins = st && st.breakdown ? (st.breakdown.morningCoins || 0) : 0;
             setCloudStatus(planStateTableReady
-              ? 'Tüm cihaz verileri eşitlendi.'
-              : 'Tikler eşitlendi · Taşıma/düzenleme için aşağıdaki SQL tablosunu oluştur.', 'ok');
+              ? `Tüm cihaz verileri eşitlendi (Rutin: +${mCoins} p).`
+              : 'Tikler eşitlendi · Rutin/düzenleme için aşağıdaki SQL tablosunu oluştur.', 'ok');
           }
         } catch (error) {
           if (!isMissingTableError(error) && !silent) {
@@ -4875,6 +4879,7 @@ end $$;</pre>
             await flushCloudOverridesOnce(runSilent, runForceGame);
           } while (saveOverridesNeedsRerun && currentUser && planStateTableReady);
         } catch (error) {
+          console.error('saveCloudOverrides error:', error);
           if (!silent) setCloudStatus('Düzenleme eşitleme hatası: ' + error.message, 'error');
         } finally {
           overridesSyncBusy = false;
@@ -8077,7 +8082,7 @@ end $$;</pre>
       renderMorningRoutine();
       renderGameStrip();
       renderRewardsAndBadges();
-      saveCloudOverrides(true);
+      saveCloudOverrides(true).catch(() => {});
     }
 
     function resetMorningRoutineToday() {
