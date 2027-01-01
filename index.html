@@ -4077,6 +4077,111 @@ end $$;</pre>
       return typeof key === 'string' && key.startsWith('__');
     }
 
+    const MORNING_CHECKS_STORAGE_KEY = 'yks_morning_checks_v1';
+    const MORNING_META_STORAGE_KEY = 'yks_morning_meta_v1';
+
+    function sanitizeMorningMap(raw) {
+      const clean = {};
+      if (!raw || typeof raw !== 'object') return clean;
+      Object.entries(raw).forEach(([iso, dayObj]) => {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || !dayObj || typeof dayObj !== 'object' || Array.isArray(dayObj)) return;
+        const entry = {};
+        Object.entries(dayObj).forEach(([itemId, val]) => {
+          if (typeof itemId === 'string' && itemId.startsWith('mr_') && (val === true || val === false)) {
+            entry[itemId] = val;
+          }
+        });
+        if (Object.keys(entry).length > 0) clean[iso] = entry;
+      });
+      return clean;
+    }
+
+    function sanitizeMorningTs(raw) {
+      const clean = {};
+      if (!raw || typeof raw !== 'object') return clean;
+      Object.entries(raw).forEach(([k, ts]) => {
+        if (typeof k === 'string' && /^\d{4}-\d{2}-\d{2}\|mr_/.test(k) && Number.isFinite(ts) && ts > 0) {
+          clean[k] = ts;
+        }
+      });
+      return clean;
+    }
+
+    function readMorningMetaTs() {
+      const raw = safeReadJson(MORNING_META_STORAGE_KEY, {});
+      return raw && typeof raw === 'object' ? sanitizeMorningTs(raw.itemTs) : {};
+    }
+
+    function writeMorningStateLocal(map, itemTs) {
+      try { localStorage.setItem(MORNING_CHECKS_STORAGE_KEY, JSON.stringify(sanitizeMorningMap(map))); } catch {}
+      try { localStorage.setItem(MORNING_META_STORAGE_KEY, JSON.stringify({ itemTs: sanitizeMorningTs(itemTs) })); } catch {}
+    }
+
+    function hasLocalMorningChecks() {
+      const m = sanitizeMorningMap(safeReadJson(MORNING_CHECKS_STORAGE_KEY, {}));
+      return Object.values(m).some(dayObj => Object.values(dayObj).some(Boolean));
+    }
+
+    function mergeMorningStates(localMapRaw, localTsRaw, cloudMapRaw, cloudTsRaw) {
+      const lMap = sanitizeMorningMap(localMapRaw);
+      const cMap = sanitizeMorningMap(cloudMapRaw);
+      const lTs = sanitizeMorningTs(localTsRaw);
+      const cTs = sanitizeMorningTs(cloudTsRaw);
+      const mergedMap = {};
+      const mergedTs = {};
+      const keys = new Set();
+
+      Object.entries(lMap).forEach(([iso, d]) => Object.keys(d).forEach(id => keys.add(`${iso}|${id}`)));
+      Object.entries(cMap).forEach(([iso, d]) => Object.keys(d).forEach(id => keys.add(`${iso}|${id}`)));
+      Object.keys(lTs).forEach(k => keys.add(k));
+      Object.keys(cTs).forEach(k => keys.add(k));
+
+      let localHasNewer = false;
+      let changedFromLocal = false;
+
+      keys.forEach(k => {
+        const sep = k.indexOf('|');
+        if (sep < 0) return;
+        const iso = k.slice(0, sep);
+        const itemId = k.slice(sep + 1);
+        const hasL = !!(lMap[iso] && Object.prototype.hasOwnProperty.call(lMap[iso], itemId));
+        const hasC = !!(cMap[iso] && Object.prototype.hasOwnProperty.call(cMap[iso], itemId));
+        const lVal = !!(hasL && lMap[iso][itemId]);
+        const cVal = !!(hasC && cMap[iso][itemId]);
+        const lt = lTs[k] || (lVal ? 1 : 0);
+        const ct = cTs[k] || (cVal ? 1 : 0);
+
+        let winVal, winTs;
+        if (ct > lt) {
+          winVal = cVal;
+          winTs = ct;
+        } else if (lt > ct) {
+          winVal = lVal;
+          winTs = lt;
+          localHasNewer = true;
+        } else {
+          winVal = lVal || cVal;
+          winTs = Math.max(lt, ct);
+          if (lVal !== cVal && lVal) localHasNewer = true;
+        }
+
+        if (!mergedMap[iso]) mergedMap[iso] = {};
+        if (winVal || hasL || hasC || winTs > 0) {
+          mergedMap[iso][itemId] = winVal;
+          if (winTs > 0) mergedTs[k] = winTs;
+        }
+        if (winVal !== lVal || (winTs > 0 && winTs !== (lTs[k] || 0))) {
+          changedFromLocal = true;
+        }
+      });
+
+      Object.keys(mergedMap).forEach(iso => {
+        if (Object.keys(mergedMap[iso]).length === 0) delete mergedMap[iso];
+      });
+
+      return { map: mergedMap, itemTs: mergedTs, localHasNewer, changedFromLocal };
+    }
+
     function sanitizeOverridesMap(raw) {
       const clean = {};
       if (!raw || typeof raw !== 'object') return clean;
@@ -4550,8 +4655,8 @@ end $$;</pre>
       if (data.overrides && typeof data.overrides === 'object') {
         const cloudUpdatedMs = data.updated_at ? Date.parse(data.updated_at) || 0 : 0;
         const localWasDirty = overridesDirty || gameStateDirty;
-        applyCloudPayload(data.overrides, cloudUpdatedMs, { keepLocalIfNewer: true });
-        if (localWasDirty) {
+        const mergeRes = applyCloudPayload(data.overrides, cloudUpdatedMs, { keepLocalIfNewer: true });
+        if (localWasDirty || (mergeRes && mergeRes.morningLocalNewer)) {
           await saveCloudOverrides(true);
         }
       }
@@ -4682,6 +4787,19 @@ end $$;</pre>
         saveGameStateLocal(false);
       }
 
+      const localMorningMap = sanitizeMorningMap(safeReadJson(MORNING_CHECKS_STORAGE_KEY, {}));
+      const localMorningTs = readMorningMetaTs();
+      const cloudMorningRaw = (existing && existing.overrides && typeof existing.overrides === 'object')
+        ? existing.overrides.__morningChecks
+        : null;
+      const cloudMorningTsRaw = (existing && existing.overrides && existing.overrides.__meta && typeof existing.overrides.__meta === 'object')
+        ? existing.overrides.__meta.morningItemTs
+        : null;
+      const morningMerged = mergeMorningStates(localMorningMap, localMorningTs, cloudMorningRaw, cloudMorningTsRaw);
+      if (morningMerged.changedFromLocal) {
+        writeMorningStateLocal(morningMerged.map, morningMerged.itemTs);
+      }
+
       const writeGameTs = Number.isFinite(gameState.updatedAt) && gameState.updatedAt > 0
         ? gameState.updatedAt
         : Date.now();
@@ -4691,9 +4809,11 @@ end $$;</pre>
       const payload = {
         ...sanitizeOverridesMap(overrides),
         __gameState: gameState,
+        __morningChecks: morningMerged.map,
         __meta: {
           tombstones: sanitizeTombstones(overrideTombstones),
-          gameStateTs: writeGameTs
+          gameStateTs: writeGameTs,
+          morningItemTs: morningMerged.itemTs
         }
       };
 
@@ -6320,7 +6440,8 @@ end $$;</pre>
         || Object.keys(gameState.unlockedBadges || {}).length > 0
         || (gameState.dayClearAwarded || []).length > 0
         || Object.keys(gameState.eventQuestsAwarded || {}).length > 0
-        || !!gameState.grandFinaleAwarded;
+        || !!gameState.grandFinaleAwarded
+        || hasLocalMorningChecks();
     }
 
     function applyCloudPayload(rawOverrides, cloudUpdatedMs = 0, opts = {}) {
@@ -6360,9 +6481,24 @@ end $$;</pre>
           updateSoundButton();
         }
       }
+
+      const mRes = mergeMorningStates(
+        safeReadJson(MORNING_CHECKS_STORAGE_KEY, {}),
+        readMorningMetaTs(),
+        copy.__morningChecks,
+        cloudMeta.morningItemTs
+      );
+      if (mRes.changedFromLocal) {
+        writeMorningStateLocal(mRes.map, mRes.itemTs);
+        const morningOverlay = document.getElementById('morningOverlay');
+        if (morningOverlay && morningOverlay.classList.contains('open') && typeof renderMorningRoutine === 'function') {
+          renderMorningRoutine();
+        }
+      }
       if (!overridesDirty) {
         setOverridesDirty(false);
       }
+      return { morningLocalNewer: mRes.localHasNewer };
     }
 
     function getEffectiveTaskById(id) {
@@ -7843,12 +7979,14 @@ end $$;</pre>
     }
 
     function setTodayMorningCheck(itemId, val) {
-      const map = readMorningMap();
+      const map = sanitizeMorningMap(readMorningMap());
+      const itemTs = readMorningMetaTs();
       const iso = getMorningIso();
       const cur = map[iso] && typeof map[iso] === 'object' ? { ...map[iso] } : {};
       cur[itemId] = !!val;
       map[iso] = cur;
-      try { localStorage.setItem(MORNING_CHECKS_KEY, JSON.stringify(map)); } catch {}
+      itemTs[`${iso}|${itemId}`] = Date.now();
+      writeMorningStateLocal(map, itemTs);
     }
 
     function formatPlankTime(secs) {
@@ -7939,23 +8077,27 @@ end $$;</pre>
       renderMorningRoutine();
       renderGameStrip();
       renderRewardsAndBadges();
+      saveCloudOverrides(true);
     }
 
     function resetMorningRoutineToday() {
       stopPlankTimer();
       plankSecsLeft = 60;
-      const map = readMorningMap();
+      const map = sanitizeMorningMap(readMorningMap());
+      const itemTs = readMorningMetaTs();
       const iso = getMorningIso();
-      if (map[iso] && typeof map[iso] === 'object') {
-        const next = { ...map[iso] };
-        getActiveMorningItems().forEach(it => { delete next[it.id]; });
-        if (Object.keys(next).length > 0) map[iso] = next;
-        else delete map[iso];
-      }
-      try { localStorage.setItem(MORNING_CHECKS_KEY, JSON.stringify(map)); } catch {}
+      const nowTs = Date.now();
+      const cur = map[iso] && typeof map[iso] === 'object' ? { ...map[iso] } : {};
+      getActiveMorningItems().forEach(it => {
+        cur[it.id] = false;
+        itemTs[`${iso}|${it.id}`] = nowTs;
+      });
+      map[iso] = cur;
+      writeMorningStateLocal(map, itemTs);
       renderMorningRoutine();
       renderGameStrip();
       renderRewardsAndBadges();
+      saveCloudOverrides(true);
     }
 
     function stopPlankTimer() {
@@ -7987,6 +8129,7 @@ end $$;</pre>
           plankSecsLeft = 60;
           renderGameStrip();
           renderRewardsAndBadges();
+          saveCloudOverrides(true);
         }
         renderMorningRoutine();
       }, 1000);
