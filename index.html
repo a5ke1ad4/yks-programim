@@ -4656,7 +4656,7 @@ end $$;</pre>
         const cloudUpdatedMs = data.updated_at ? Date.parse(data.updated_at) || 0 : 0;
         const localWasDirty = overridesDirty || gameStateDirty;
         const mergeRes = applyCloudPayload(data.overrides, cloudUpdatedMs, { keepLocalIfNewer: true });
-        if (localWasDirty || (mergeRes && mergeRes.morningLocalNewer)) {
+        if (localWasDirty || (mergeRes && (mergeRes.morningLocalNewer || mergeRes.gameLocalNewer))) {
           await saveCloudOverrides(true);
         }
       } else if (Object.keys(overrides).length > 0 || hasCustomGameData()) {
@@ -4674,18 +4674,20 @@ end $$;</pre>
           if (!silent) setCloudStatus('Bulut verileri eşitleniyor...');
           await loadCloudProgress(true);
           await loadCloudOverrides(true);
-          const changed = reconcileGameAwards();
+          const changed = syncDerivedAwardsFromChecks();
           if (changed) {
             saveGameStateLocal(false);
+            if (planStateTableReady) await saveCloudOverrides(true);
           }
           render();
           lastFullSyncAt = Date.now();
           if (!silent) {
             const st = computeGameStats();
-            const mCoins = st && st.breakdown ? (st.breakdown.morningCoins || 0) : 0;
+            const b = st.breakdown || {};
+            const summary = `Toplam ${st.coins} p (Görev ${b.taskCoins || 0} · Rutin ${b.morningCoins || 0} · Gün ${b.dayClearCoins || 0} · Rozet ${b.badgeCoins || 0} · Odak ${(b.focusCoins || 0) + (b.freeCoins || 0)} · Etkinlik ${b.eventCoins || 0}${st.spentCoins > 0 ? ' · Harcanan -' + st.spentCoins : ''})`;
             setCloudStatus(planStateTableReady
-              ? `Tüm cihaz verileri eşitlendi (Rutin: +${mCoins} p).`
-              : 'Tikler eşitlendi · Rutin/düzenleme için aşağıdaki SQL tablosunu oluştur.', 'ok');
+              ? `Eşitlendi · ${summary}`
+              : `Tikler eşitlendi · ${summary} · Rutin/düzenleme için SQL tablosunu oluştur.`, 'ok');
           }
         } catch (error) {
           if (!isMissingTableError(error) && !silent) {
@@ -4775,18 +4777,13 @@ end $$;</pre>
               ? cloudRaw.__gameState.updatedAt
               : cloudUpdatedMs);
           const localGameTs = Number.isFinite(gameState.updatedAt) ? gameState.updatedAt : 0;
-          if (!startGameDirty || cloudGameTs > localGameTs) {
-            gameState = normalizeGameState(cloudRaw.__gameState);
-            if (!Number.isFinite(gameState.updatedAt) || gameState.updatedAt < cloudGameTs) {
-              gameState.updatedAt = cloudGameTs;
-            }
-            saveGameStateLocal(false);
-            updateSoundButton();
-          }
+          gameState = mergeGameStates(gameState, localGameTs, cloudRaw.__gameState, cloudGameTs);
+          saveGameStateLocal(false);
+          updateSoundButton();
         }
       }
 
-      const awardChanged = reconcileGameAwards();
+      const awardChanged = syncDerivedAwardsFromChecks();
       if (awardChanged) {
         saveGameStateLocal(false);
       }
@@ -4901,8 +4898,11 @@ end $$;</pre>
       try {
         await loadCloudProgress(true);
         await loadCloudOverrides(true);
-        const changed = reconcileGameAwards();
-        if (changed) saveGameStateLocal(false);
+        const changed = syncDerivedAwardsFromChecks();
+        if (changed) {
+          saveGameStateLocal(false);
+          if (planStateTableReady) await saveCloudOverrides(true);
+        }
         render();
         lastFullSyncAt = Date.now();
         if (planStateTableReady) {
@@ -6377,6 +6377,7 @@ end $$;</pre>
         rewardsVersion: REWARDS_VERSION,
         rewards: DEFAULT_REWARDS.map(r => ({ ...r })),
         claimLog: [],
+        claimTombstones: {},
         nightTaskIds: [],
         nightTaskCompleted: false
       };
@@ -6419,10 +6420,127 @@ end $$;</pre>
         rewardsVersion: REWARDS_VERSION,
         rewards: migrateRewardsIfNeeded(raw),
         claimLog: Array.isArray(raw.claimLog) ? raw.claimLog : [],
+        claimTombstones: raw.claimTombstones && typeof raw.claimTombstones === 'object' ? raw.claimTombstones : {},
         nightTaskIds,
         nightTaskCompleted: nightTaskIds.length > 0 || !!raw.nightTaskCompleted,
         updatedAt: Number.isFinite(raw.updatedAt) ? raw.updatedAt : 0
       };
+    }
+
+    function mergeGameStates(localRaw, localTs, cloudRaw, cloudTs) {
+      const l = normalizeGameState(localRaw);
+      const c = normalizeGameState(cloudRaw);
+      const cloudNewer = (cloudTs || 0) >= (localTs || 0);
+      const newer = cloudNewer ? c : l;
+
+      const unionArr = (a, b) => Array.from(new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])]));
+
+      // Merge claimTombstones (latest deletion timestamp wins)
+      const mergedClaimTombs = {};
+      Object.entries({ ...(c.claimTombstones || {}), ...(l.claimTombstones || {}) }).forEach(([id, ts]) => {
+        const lt = Number(l.claimTombstones && l.claimTombstones[id]) || 0;
+        const ct = Number(c.claimTombstones && c.claimTombstones[id]) || 0;
+        const maxTs = Math.max(lt, ct, Number(ts) || 0);
+        if (maxTs > 0) mergedClaimTombs[id] = maxTs;
+      });
+
+      // Deduplicated union of claimLog minus tombstoned claims
+      const claimMap = new Map();
+      [...(c.claimLog || []), ...(l.claimLog || [])].forEach(entry => {
+        if (!entry || typeof entry !== 'object') return;
+        const key = entry.id || `${entry.rewardId || ''}|${entry.claimedAt || ''}|${entry.cost || 0}`;
+        const claimedAtMs = Number.isFinite(entry.claimedAt) ? entry.claimedAt : (Date.parse(entry.claimedAt) || 0);
+        const tombTs = mergedClaimTombs[entry.id] || 0;
+        if (tombTs > 0 && tombTs >= claimedAtMs) return;
+        if (!claimMap.has(key)) claimMap.set(key, entry);
+      });
+      const mergedClaimLog = Array.from(claimMap.values()).sort((a, b) => {
+        const ta = Number.isFinite(a.claimedAt) ? a.claimedAt : (Date.parse(a.claimedAt) || 0);
+        const tb = Number.isFinite(b.claimedAt) ? b.claimedAt : (Date.parse(b.claimedAt) || 0);
+        return tb - ta;
+      });
+
+      // Merge eventAwarded deterministically (smaller coin cap wins if same task differs)
+      const mergedEventAwarded = {};
+      const evKeys = new Set([...Object.keys(c.eventAwarded || {}), ...Object.keys(l.eventAwarded || {})]);
+      evKeys.forEach(tid => {
+        const le = l.eventAwarded && l.eventAwarded[tid];
+        const ce = c.eventAwarded && c.eventAwarded[tid];
+        if (le && !ce) mergedEventAwarded[tid] = le;
+        else if (ce && !le) mergedEventAwarded[tid] = ce;
+        else if (le && ce) mergedEventAwarded[tid] = (le.coins || 0) <= (ce.coins || 0) ? le : ce;
+      });
+
+      const mergedNightIds = unionArr(l.nightTaskIds, c.nightTaskIds);
+      const mergedQuests = { ...(c.eventQuestsAwarded || {}), ...(l.eventQuestsAwarded || {}) };
+      const mergedBadges = { ...(c.unlockedBadges || {}), ...(l.unlockedBadges || {}) };
+
+      return normalizeGameState({
+        soundEnabled: newer.soundEnabled,
+        comboCount: 0,
+        comboLastTs: 0,
+        comboPeak: 1.0,
+        comboAwarded: {},
+        eventAwarded: mergedEventAwarded,
+        eventQuestsAwarded: mergedQuests,
+        grandFinaleAwarded: !!(l.grandFinaleAwarded || c.grandFinaleAwarded),
+        grandFinaleDate: l.grandFinaleDate || c.grandFinaleDate || '',
+        focusBonusIds: unionArr(l.focusBonusIds, c.focusBonusIds),
+        focusSessions: Math.max(l.focusSessions || 0, c.focusSessions || 0),
+        focusMinutes: Math.max(l.focusMinutes || 0, c.focusMinutes || 0),
+        freeFocusCount: Math.max(l.freeFocusCount || 0, c.freeFocusCount || 0),
+        freeFocusMinutes: Math.max(l.freeFocusMinutes || 0, c.freeFocusMinutes || 0),
+        dayClearAwarded: unionArr(l.dayClearAwarded, c.dayClearAwarded),
+        unlockedBadges: mergedBadges,
+        rewardsVersion: REWARDS_VERSION,
+        rewards: newer.rewards,
+        claimLog: mergedClaimLog,
+        claimTombstones: mergedClaimTombs,
+        nightTaskIds: mergedNightIds,
+        nightTaskCompleted: !!(l.nightTaskCompleted || c.nightTaskCompleted || mergedNightIds.length > 0),
+        updatedAt: Math.max(Number(localTs) || 0, Number(cloudTs) || 0)
+      });
+    }
+
+    function syncDerivedAwardsFromChecks() {
+      if (!gameState) return false;
+      let changed = reconcileGameAwards();
+      const ctx = computeGameContext();
+      if (!Array.isArray(gameState.dayClearAwarded)) gameState.dayClearAwarded = [];
+      ctx.dayEntries.forEach(d => {
+        if (d.totalCnt > 0 && d.doneCnt === d.totalCnt && !gameState.dayClearAwarded.includes(d.iso)) {
+          gameState.dayClearAwarded.push(d.iso);
+          changed = true;
+        }
+      });
+      if (!gameState.unlockedBadges || typeof gameState.unlockedBadges !== 'object') gameState.unlockedBadges = {};
+      const activeEvent = getActiveEventState().active;
+      BADGE_DEFS.forEach(b => {
+        if (gameState.unlockedBadges[b.id]) return;
+        if (b.eventId && (!activeEvent || activeEvent.id !== b.eventId)) return;
+        const prog = b.eval(ctx);
+        if (prog.cur >= prog.max) {
+          gameState.unlockedBadges[b.id] = Date.now();
+          changed = true;
+        }
+      });
+      if (activeEvent) {
+        if (!gameState.eventQuestsAwarded || typeof gameState.eventQuestsAwarded !== 'object') gameState.eventQuestsAwarded = {};
+        activeEvent.quests.forEach(q => {
+          if (gameState.eventQuestsAwarded[q.id]) return;
+          const prog = q.eval(ctx);
+          if (prog.cur >= prog.max) {
+            gameState.eventQuestsAwarded[q.id] = { xp: q.xp, coins: q.coins, at: Date.now() };
+            changed = true;
+          }
+        });
+      }
+      if (ctx.totalCnt > 0 && ctx.doneCnt === ctx.totalCnt && !gameState.grandFinaleAwarded) {
+        gameState.grandFinaleAwarded = true;
+        if (!gameState.grandFinaleDate) gameState.grandFinaleDate = toLocalIso(new Date());
+        changed = true;
+      }
+      return changed;
     }
 
     let gameState = normalizeGameState(safeReadJson(GAME_KEY, null));
@@ -6468,6 +6586,7 @@ end $$;</pre>
       overrideTombstones = merged.tombstones;
       persistOverridesLocal();
 
+      let gameLocalNewer = false;
       if (cloudGame) {
         const cloudGameTs = (Number.isFinite(cloudMeta.gameStateTs) && cloudMeta.gameStateTs > 0)
           ? cloudMeta.gameStateTs
@@ -6475,16 +6594,19 @@ end $$;</pre>
             ? cloudGame.updatedAt
             : cloudUpdatedMs);
         const localGameTs = Number.isFinite(gameState.updatedAt) ? gameState.updatedAt : 0;
-        const shouldTakeCloud = !opts.keepLocalIfNewer || !gameStateDirty || cloudGameTs >= localGameTs;
-        if (shouldTakeCloud) {
-          gameState = normalizeGameState(cloudGame);
-          if (!Number.isFinite(gameState.updatedAt) || gameState.updatedAt < cloudGameTs) {
-            gameState.updatedAt = cloudGameTs;
-          }
-          setGameStateDirty(false);
+        const prevSnap = JSON.stringify(gameState);
+        const normalizedCloud = normalizeGameState(cloudGame);
+        gameState = mergeGameStates(gameState, localGameTs, cloudGame, cloudGameTs);
+        const mergedDiff = JSON.stringify(gameState) !== prevSnap;
+        const stripTs = (s) => { const c = { ...s }; delete c.updatedAt; return JSON.stringify(c); };
+        gameLocalNewer = stripTs(gameState) !== stripTs(normalizedCloud);
+        if (mergedDiff) {
           saveGameStateLocal(false);
           updateSoundButton();
         }
+        if (!gameLocalNewer) setGameStateDirty(false);
+      } else if (hasCustomGameData()) {
+        gameLocalNewer = true;
       }
 
       const mRes = mergeMorningStates(
@@ -6503,7 +6625,7 @@ end $$;</pre>
       if (!overridesDirty) {
         setOverridesDirty(false);
       }
-      return { morningLocalNewer: mRes.localHasNewer };
+      return { morningLocalNewer: mRes.localHasNewer, gameLocalNewer };
     }
 
     function getEffectiveTaskById(id) {
@@ -7686,6 +7808,8 @@ end $$;</pre>
     }
 
     function undoClaim(claimId) {
+      if (!gameState.claimTombstones || typeof gameState.claimTombstones !== 'object') gameState.claimTombstones = {};
+      if (claimId) gameState.claimTombstones[claimId] = Date.now();
       gameState.claimLog = gameState.claimLog.filter(c => c.id !== claimId);
       saveGameStateLocal();
       render();
