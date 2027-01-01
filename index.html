@@ -1757,6 +1757,37 @@
       color: var(--text);
       border-color: var(--border-strong);
     }
+    .morning-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .morning-mode-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .morning-mode-btn:hover { color: var(--text); }
+    .morning-mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .morning-mode-btn.late.active {
+      color: var(--gold);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
     .morning-prog-wrap {
       display: flex;
       align-items: center;
@@ -3752,9 +3783,13 @@ end $$;</pre>
         <div>
           <div class="morning-kicker" id="morningKicker">Sabah Rutini · 06:00 – 08:00</div>
           <h2 class="morning-title" id="morningTitle">Günaydın, temiz başlangıç</h2>
-          <p class="morning-sub">Masaya oturmadan önce kafayı aç, telefonu uzaklaştır ve kısa ev idmanıyla ritmi yakala.</p>
+          <p class="morning-sub" id="morningSub">Masaya oturmadan önce kafayı aç, telefonu uzaklaştır ve kısa ev idmanıyla ritmi yakala.</p>
         </div>
         <button type="button" class="morning-close" onclick="closeMorningRoutine()" aria-label="Kapat">×</button>
+      </div>
+      <div class="morning-mode-tabs" role="tablist" aria-label="Rutin modu">
+        <button type="button" class="morning-mode-btn active" id="morningTabNormal" role="tab" onclick="setMorningMode('normal')">Normal (06–08)</button>
+        <button type="button" class="morning-mode-btn late" id="morningTabLate" role="tab" onclick="setMorningMode('late')">Geç Uyanış (08:30+)</button>
       </div>
       <div class="morning-prog-wrap">
         <div class="morning-prog-bar"><div class="morning-prog-fill" id="morningProgFill"></div></div>
@@ -6513,7 +6548,11 @@ end $$;</pre>
         mr_bed: 3, mr_water: 3,
         mr_pullup: 5, mr_pushup: 5, mr_row: 10, mr_curl: 10,
         mr_squat: 8, mr_crunch: 5, mr_legraise: 5, mr_plank: 8,
-        mr_shower: 5, mr_snack: 2, mr_phone: 5
+        mr_shower: 5, mr_snack: 2, mr_phone: 5,
+        mr_late_bed: 3, mr_late_water: 3,
+        mr_late_pullup: 5, mr_late_pushup: 5, mr_late_row: 10, mr_late_curl: 10,
+        mr_late_squat: 8, mr_late_crunch: 5, mr_late_legraise: 5, mr_late_plank: 8,
+        mr_late_breakfast: 4, mr_late_phone: 5
       };
       let morningCoins = 0;
       const mMap = safeReadJson('yks_morning_checks_v1', {});
@@ -7729,12 +7768,63 @@ end $$;</pre>
         ]
       }
     ];
+    const MORNING_LATE_GROUPS = [
+      {
+        label: 'Başlangıç',
+        items: [
+          { id: 'mr_late_bed', text: 'Yatağı toparla', coins: 3 },
+          { id: 'mr_late_water', text: '1 büyük bardak su iç', coins: 3 }
+        ]
+      },
+      {
+        label: 'Ev İdmanı',
+        items: [
+          { id: 'mr_late_pullup', text: '5 barfiks', meta: 'kontrollü', coins: 5 },
+          { id: 'mr_late_pushup', text: '5 şınav', meta: 'yavaş iniş', coins: 5 },
+          { id: 'mr_late_row', text: "20'şer dumbbell row", meta: 'sağ + sol', coins: 10 },
+          { id: 'mr_late_curl', text: "20'şer dumbbell curl", meta: 'sağ + sol', coins: 10 },
+          { id: 'mr_late_squat', text: '20 squat', meta: 'kontrollü', coins: 8 },
+          { id: 'mr_late_crunch', text: '15 mekik', coins: 5 },
+          { id: 'mr_late_legraise', text: '10 leg raise', meta: 'beli koru', coins: 5 },
+          { id: 'mr_late_plank', text: '1 dk plank', plank: true, coins: 8 }
+        ]
+      },
+      {
+        label: 'Kahvaltı & Başlangıç',
+        items: [
+          { id: 'mr_late_breakfast', text: 'Kahvaltı yap', coins: 4 },
+          { id: 'mr_late_phone', text: 'Telefonu çalışma alanından uzaklaştır', coins: 5 }
+        ]
+      }
+    ];
     const MORNING_ITEM_MAP = {};
     MORNING_GROUPS.forEach(g => g.items.forEach(it => { MORNING_ITEM_MAP[it.id] = it; }));
-    const MORNING_TOTAL = Object.keys(MORNING_ITEM_MAP).length;
+    MORNING_LATE_GROUPS.forEach(g => g.items.forEach(it => { MORNING_ITEM_MAP[it.id] = it; }));
+    const MORNING_TOTAL = MORNING_GROUPS.reduce((s, g) => s + g.items.length, 0);
+    const MORNING_LATE_TOTAL = MORNING_LATE_GROUPS.reduce((s, g) => s + g.items.length, 0);
 
+    let morningMode = 'normal';
     let plankTimerId = null;
     let plankSecsLeft = 60;
+
+    function getDefaultMorningMode() {
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      return mins >= 510 && mins < 840 ? 'late' : 'normal';
+    }
+
+    function getActiveMorningGroups() {
+      return morningMode === 'late' ? MORNING_LATE_GROUPS : MORNING_GROUPS;
+    }
+
+    function getActiveMorningItems() {
+      return getActiveMorningGroups().flatMap(g => g.items);
+    }
+
+    function setMorningMode(mode) {
+      morningMode = mode === 'late' ? 'late' : 'normal';
+      renderMorningRoutine();
+    }
 
     function getMorningIso() {
       const now = new Date();
@@ -7770,11 +7860,19 @@ end $$;</pre>
     function renderMorningRoutine() {
       const bodyEl = document.getElementById('morningBody');
       if (!bodyEl) return;
+      const isLate = morningMode === 'late';
+      const groups = getActiveMorningGroups();
+      const totalCnt = isLate ? MORNING_LATE_TOTAL : MORNING_TOTAL;
       const doneMap = getTodayMorningChecks();
       let doneCnt = 0;
       let doneCoins = 0;
 
-      bodyEl.innerHTML = MORNING_GROUPS.map(g => {
+      const tabNormal = document.getElementById('morningTabNormal');
+      const tabLate = document.getElementById('morningTabLate');
+      if (tabNormal) tabNormal.classList.toggle('active', !isLate);
+      if (tabLate) tabLate.classList.toggle('active', isLate);
+
+      bodyEl.innerHTML = groups.map(g => {
         const rows = g.items.map(it => {
           const isDone = !!doneMap[it.id];
           if (isDone) { doneCnt++; doneCoins += it.coins; }
@@ -7791,18 +7889,32 @@ end $$;</pre>
         return `<div><div class="morning-group-label">${escapeHtml(g.label)}</div><div class="morning-list">${rows}</div></div>`;
       }).join('');
 
-      const pct = Math.round((doneCnt / MORNING_TOTAL) * 100);
+      const pct = Math.round((doneCnt / totalCnt) * 100);
       const fill = document.getElementById('morningProgFill');
       const txt = document.getElementById('morningProgTxt');
       const btn = document.getElementById('morningEnterBtn');
       const kicker = document.getElementById('morningKicker');
-      if (fill) fill.style.width = `${pct}%`;
-      if (txt) txt.textContent = `${doneCnt} / ${MORNING_TOTAL} · +${doneCoins} p`;
-      if (btn) btn.textContent = doneCnt === MORNING_TOTAL ? 'Harika, programa geç →' : 'Programa geç →';
+      const title = document.getElementById('morningTitle');
+      const sub = document.getElementById('morningSub');
+      if (fill) {
+        fill.style.width = `${pct}%`;
+        fill.style.background = isLate ? 'var(--gold)' : 'var(--done)';
+      }
+      if (txt) txt.textContent = `${doneCnt} / ${totalCnt} · +${doneCoins} p`;
+      if (btn) btn.textContent = doneCnt === totalCnt ? 'Harika, programa geç →' : 'Programa geç →';
+      if (title) title.textContent = isLate ? 'Gün yanmadı, hızlı başla' : 'Günaydın, temiz başlangıç';
+      if (sub) {
+        sub.textContent = isLate
+          ? 'Duşu atla, aynı ev idmanını yap, kahvaltını et ve direkt masaya geç.'
+          : 'Masaya oturmadan önce kafayı aç, telefonu uzaklaştır ve kısa ev idmanıyla ritmi yakala.';
+      }
       if (kicker) {
         const todayIso = getMorningIso();
         const isCampToday = !!DAY_BY_ISO[todayIso] && DAY_BY_ISO[todayIso].kind === 'camp';
-        kicker.textContent = isCampToday ? 'Boş gün · Sabah Rutini (06:00 – 08:00)' : 'Sabah Rutini · Ev idmanı';
+        kicker.style.color = isLate ? 'var(--gold)' : 'var(--done)';
+        kicker.textContent = isLate
+          ? 'Geç Uyanış Protokolü · Duşsuz + Kahvaltı'
+          : (isCampToday ? 'Boş gün · Sabah Rutini (06:00 – 08:00)' : 'Sabah Rutini · Ev idmanı');
       }
     }
 
@@ -7814,9 +7926,14 @@ end $$;</pre>
         playCheckSound(1.0);
         spawnCheckboxFx(rect, c * 2, c, 1, false, '');
         const doneMap = getTodayMorningChecks();
-        const doneCnt = Object.keys(MORNING_ITEM_MAP).filter(id => !!doneMap[id]).length;
-        if (doneCnt === MORNING_TOTAL) {
-          showToast('Sabah rutini tamam!', 'Temiz başlangıç — şimdi masaya.', '+74 p', 'level');
+        const activeItems = getActiveMorningItems();
+        const doneCnt = activeItems.filter(it => !!doneMap[it.id]).length;
+        if (doneCnt === activeItems.length) {
+          const totalC = activeItems.reduce((s, it) => s + it.coins, 0);
+          const msg = morningMode === 'late'
+            ? 'Geç uyanış kurtarıldı — şimdi direkt ilk blok.'
+            : 'Temiz başlangıç — şimdi masaya.';
+          showToast(morningMode === 'late' ? 'Reset tamam!' : 'Sabah rutini tamam!', msg, `+${totalC} p`, 'level');
         }
       }
       renderMorningRoutine();
@@ -7828,7 +7945,13 @@ end $$;</pre>
       stopPlankTimer();
       plankSecsLeft = 60;
       const map = readMorningMap();
-      delete map[getMorningIso()];
+      const iso = getMorningIso();
+      if (map[iso] && typeof map[iso] === 'object') {
+        const next = { ...map[iso] };
+        getActiveMorningItems().forEach(it => { delete next[it.id]; });
+        if (Object.keys(next).length > 0) map[iso] = next;
+        else delete map[iso];
+      }
       try { localStorage.setItem(MORNING_CHECKS_KEY, JSON.stringify(map)); } catch {}
       renderMorningRoutine();
       renderGameStrip();
@@ -7854,9 +7977,10 @@ end $$;</pre>
         if (plankSecsLeft <= 0) {
           plankSecsLeft = 0;
           stopPlankTimer();
-          const plankEl = document.querySelector('input[data-mr-id="mr_plank"]');
+          const plankId = morningMode === 'late' ? 'mr_late_plank' : 'mr_plank';
+          const plankEl = document.querySelector(`input[data-mr-id="${plankId}"]`);
           const plankRect = plankEl ? plankEl.getBoundingClientRect() : null;
-          setTodayMorningCheck('mr_plank', true);
+          setTodayMorningCheck(plankId, true);
           playCheckSound(1.2);
           spawnCheckboxFx(plankRect, 16, 8, 1.2, false, '');
           showToast('1 dk plank tamam!', 'Sıradaki işe geçebilirsin.', '+8 p', 'level');
@@ -7869,9 +7993,10 @@ end $$;</pre>
       renderMorningRoutine();
     }
 
-    function openMorningRoutine() {
+    function openMorningRoutine(forcedMode) {
       const overlay = document.getElementById('morningOverlay');
       if (!overlay) return;
+      morningMode = (forcedMode === 'late' || forcedMode === 'normal') ? forcedMode : getDefaultMorningMode();
       renderMorningRoutine();
       overlay.classList.add('open');
     }
